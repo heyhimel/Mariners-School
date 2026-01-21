@@ -1,0 +1,874 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <meta name="description" content="">
+    <title>Mariners School - Your Maritime Career Partner</title>
+    <style>
+        /* Scoped variables for homepage only */
+        .homepage-content {
+            --brand-color: #003159;
+            --brand-hover: #004a7a;
+            --ocean-blue: #006994;
+            --ocean-light: #4DA6C6;
+            --bg-light: #f8fcff;
+            --text-dark: #1a1a1a;
+            --text-gray: #4a5568;
+        }
+
+        /* Reset only for homepage wrapper */
+        .homepage-content {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .homepage-content * {
+            box-sizing: border-box;
+        }
+
+        /* Hero Section - Image/Video Slider */
+        /* Hero Section - Image/Video Slider - FIXED */
+        .homepage-content .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 40vh;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .homepage-content .hero-media {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .homepage-content .hero-media.active {
+            opacity: 1;
+        }
+
+        .homepage-content .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,49,89,0.4), rgba(0,49,89,0.7));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .homepage-content .hero-content {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            max-width: 900px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .homepage-content .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+
+        .homepage-content .hero-content p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            line-height: 1.5;
+        }
+
+        .homepage-content .hero-cta {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--brand-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,49,89,0.3);
+        }
+
+        .homepage-content .hero-cta:hover {
+            background: var(--brand-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,49,89,0.4);
+        }
+
+        /* Different screen sizes */
+        @media (max-width: 768px) {
+            .homepage-content .hero-section {
+                min-height: 40vh;
+            }
+
+            .homepage-content .hero-content {
+                padding: 30px 15px;
+            }
+
+            .homepage-content .hero-cta {
+                padding: 14px 35px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .homepage-content .hero-section {
+                min-height: 40vh;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .homepage-content .hero-section {
+                min-height: 90vh;
+            }
+        }
+
+
+
+        /* Maritime Background Base */
+        .homepage-content .maritime-section {
+            position: relative;
+            background: linear-gradient(to bottom, #ffffff, var(--bg-light));
+            overflow: hidden;
+        }
+
+        .homepage-content .maritime-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(77, 166, 198, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 105, 148, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Floating Wave Animation */
+        .homepage-content .wave-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .homepage-content .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' fill='%23003159'/%3E%3C/svg%3E") repeat-x;
+            background-size: 1200px 120px;
+            animation: homepage-wave 20s linear infinite;
+        }
+
+        .homepage-content .wave:nth-child(2) {
+            bottom: 10px;
+            opacity: 0.5;
+            animation: homepage-wave 15s linear infinite reverse;
+        }
+
+        @keyframes homepage-wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Floating Bubbles */
+        .homepage-content .bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .homepage-content .bubble {
+            position: absolute;
+            bottom: -100px;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(77, 166, 198, 0.3), rgba(0, 105, 148, 0.1));
+            border-radius: 50%;
+            animation: homepage-rise 15s infinite ease-in;
+        }
+
+        .homepage-content .bubble:nth-child(1) { left: 10%; width: 15px; height: 15px; animation-delay: 0s; animation-duration: 12s; }
+        .homepage-content .bubble:nth-child(2) { left: 25%; width: 25px; height: 25px; animation-delay: 2s; animation-duration: 15s; }
+        .homepage-content .bubble:nth-child(3) { left: 45%; width: 18px; height: 18px; animation-delay: 4s; animation-duration: 13s; }
+        .homepage-content .bubble:nth-child(4) { left: 65%; width: 22px; height: 22px; animation-delay: 1s; animation-duration: 14s; }
+        .homepage-content .bubble:nth-child(5) { left: 85%; width: 16px; height: 16px; animation-delay: 3s; animation-duration: 16s; }
+
+        @keyframes homepage-rise {
+            0% {
+                bottom: -100px;
+                transform: translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                bottom: 110%;
+                transform: translateX(100px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Floating Ship */
+        .homepage-content .ship {
+            position: absolute;
+            top: 20%;
+            right: -150px;
+            width: 120px;
+            height: 80px;
+            opacity: 0.06;
+            animation: homepage-float 30s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes homepage-float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-50vw, 20px) rotate(2deg); }
+            50% { transform: translate(-100vw, 0) rotate(-2deg); }
+            75% { transform: translate(-150vw, 20px) rotate(2deg); }
+        }
+
+        /* Container */
+        .homepage-content .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Header */
+        .homepage-content .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .homepage-content .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--brand-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .homepage-content .section-header p {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Services Grid */
+        .homepage-content .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .homepage-content .service-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,49,89,0.08);
+            transition: all 0.3s ease;
+            border-top: 3px solid transparent;
+        }
+
+        .homepage-content .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,49,89,0.15);
+            border-top-color: var(--ocean-blue);
+        }
+
+        .homepage-content .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .homepage-content .service-card h3 {
+            font-size: 1.4rem;
+            color: var(--brand-color);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .homepage-content .service-card p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .homepage-content .service-list {
+            margin-top: 15px;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .homepage-content .service-list li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .homepage-content .service-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--ocean-blue);
+        }
+
+        /* Knowledge Center */
+        .homepage-content .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .homepage-content .knowledge-item {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,49,89,0.06);
+            transition: all 0.3s ease;
+        }
+
+        .homepage-content .knowledge-item:hover {
+            box-shadow: 0 6px 20px rgba(0,49,89,0.12);
+            transform: translateY(-3px);
+        }
+
+        .homepage-content .knowledge-item h4 {
+            color: var(--brand-color);
+            font-size: 1.2rem;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .homepage-content .knowledge-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Process Section */
+        .homepage-content .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .homepage-content .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .homepage-content .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--brand-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .homepage-content .process-step h4 {
+            color: var(--brand-color);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .homepage-content .process-step p {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        /* Benefits Section */
+        .homepage-content .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .homepage-content .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,49,89,0.06);
+            border-left: 4px solid var(--ocean-light);
+        }
+
+        .homepage-content .benefit-card h4 {
+            color: var(--brand-color);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .homepage-content .benefit-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .homepage-content .cta-section {
+            background: linear-gradient(135deg, var(--brand-color), var(--ocean-blue));
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .homepage-content .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0C13.4 0 0 13.4 0 30s13.4 30 30 30 30-13.4 30-30S46.6 0 30 0z' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .homepage-content .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .homepage-content .cta-section h2 {
+            color: white;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .homepage-content .cta-section p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .homepage-content .cta-button {
+            display: inline-block;
+            padding: 16px 50px;
+            background: white;
+            color: var(--brand-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .homepage-content .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .homepage-content .container {
+                padding: 50px 15px;
+            }
+
+            .homepage-content .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .homepage-content .services-grid,
+            .homepage-content .knowledge-grid,
+            .homepage-content .process-steps,
+            .homepage-content .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+<div class="homepage-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <!-- <video class="hero-media active" autoplay muted loop playsinline>
+            <source src="https://cdn.pixabay.com/video/2023/04/26/159346-821808893_large.mp4" type="video/mp4">
+        </video> -->
+        <img class="hero-media" src="https://images.unsplash.com/photo-1593642532454-e138e28a63f4?w=1920&q=80" alt="Marine Engineering">
+        <img class="hero-media" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1920&q=80" alt="Ship Navigation">
+        <img class="hero-media" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1920&q=80" alt="Marine Life">
+        
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Your Maritime Career Partner</h1>
+                <p>From Certificates to Onboard Support - Everything in One Place</p>
+                <a href="#services" class="hero-cta">Explore Our Services</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- বাকি sections -->
+
+
+    <!-- Services Section -->
+    <section class="maritime-section" id="services">
+        <div class="bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+        <div class="wave-container">
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        <svg class="ship" viewBox="0 0 120 80">
+            <path d="M10,50 L20,30 L100,30 L110,50 Z" fill="var(--brand-color)"/>
+            <rect x="30" y="15" width="60" height="15" fill="var(--brand-color)"/>
+        </svg>
+
+        <div class="container">
+            <div class="section-header">
+                <h2>What We Offer</h2>
+                <p>Complete solutions for Marine Engineers' career, education, and job-related challenges</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">📜</span>
+                    <h3>Certificate of Competency Support</h3>
+                    <p>Complete assistance for your Certificate of Competency needs</p>
+                    <ul class="service-list">
+                        <li>Class 3/5 Preparation</li>
+                        <li>Class 2 & Class 1 Guidance</li>
+                        <li>Interview & Oral Exam Assistance</li>
+                        <li>Certificate Maintenance</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-icon">📚</span>
+                    <h3>Knowledge Center</h3>
+                    <p>All essential technical information and resources in one place</p>
+                    <ul class="service-list">
+                        <li>E-Books & Manuals</li>
+                        <li>Hand Notes & Study Materials</li>
+                        <li>Technical Circulars</li>
+                        <li>Maintenance Videos</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-icon">⚓</span>
+                    <h3>Onboard Support</h3>
+                    <p>Complete support and guidance while onboard vessels</p>
+                    <ul class="service-list">
+                        <li>Report Writing Assistance</li>
+                        <li>Troubleshooting Support</li>
+                        <li>Inspection Preparation</li>
+                        <li>Management Guidance</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-icon">✍️</span>
+                    <h3>Exam Assistance</h3>
+                    <p>Complete exam information and support services</p>
+                    <ul class="service-list">
+                        <li>Booking Process Help</li>
+                        <li>Exam Schedule Updates</li>
+                        <li>Eligibility Criteria Check</li>
+                        <li>Preparation Strategy</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-icon">🏢</span>
+                    <h3>Enterprise Solutions</h3>
+                    <p>Specialized services for companies and educational institutions</p>
+                    <ul class="service-list">
+                        <li>Training Programs</li>
+                        <li>Bulk Resources</li>
+                        <li>Custom Solutions</li>
+                        <li>Partnership Opportunities</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-icon">🌊</span>
+                    <h3>Additional Support</h3>
+                    <p>Maritime news and lifestyle support services</p>
+                    <ul class="service-list">
+                        <li>SOLAS, MARPOL, MLC Updates</li>
+                        <li>Family Management Tips</li>
+                        <li>Money Management</li>
+                        <li>Mental Health Support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Center Highlights -->
+    <section class="maritime-section" style="background: linear-gradient(to bottom, var(--bg-light), #ffffff);">
+        <div class="bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Knowledge Center</h2>
+                <p>All your essential resources and information here</p>
+            </div>
+
+            <div class="knowledge-grid">
+                <div class="knowledge-item">
+                    <div class="knowledge-emoji">📖</div>
+                    <h4>E-Books</h4>
+                </div>
+                <div class="knowledge-item">
+                    <div class="knowledge-emoji">📋</div>
+                    <h4>Manuals</h4>
+                </div>
+                <div class="knowledge-item">
+                    <div class="knowledge-emoji">✍️</div>
+                    <h4>Hand Notes</h4>
+                </div>
+                <div class="knowledge-item">
+                    <div class="knowledge-emoji">⚙️</div>
+                    <h4>Technical Info</h4>
+                </div>
+                <div class="knowledge-item">
+                    <div class="knowledge-emoji">📺</div>
+                    <h4>Video Tutorials</h4>
+                </div>
+                <div class="knowledge-item">
+                    <div class="knowledge-emoji">📰</div>
+                    <h4>Circulars</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="maritime-section">
+        <div class="wave-container">
+            <div class="wave"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Get your solution in 4 simple steps</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Sign Up</h4>
+                    <p>Create your account quickly and easily</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Choose Service</h4>
+                    <p>Select the service that fits your needs</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>Get Support</h4>
+                    <p>Receive direct assistance from experienced marine engineers</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>Achieve Success</h4>
+                    <p>Accomplish your career goals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="maritime-section" style="background: white;">
+        <div class="bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Us</h2>
+                <p>Experience, expertise and dedicated service</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h4>Experienced Marine Engineers</h4>
+                    <p>Direct guidance from engineers with real-world experience</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>Complete Solutions</h4>
+                    <p>From education to career - everything on one platform</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>Updated Resources</h4>
+                    <p>Latest information, circulars and regulations</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>24/7 Support</h4>
+                    <p>We're here whenever you need us</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>Deck & Engine Department</h4>
+                    <p>Specialized services for both departments</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>Proven Success</h4>
+                    <p>Helping hundreds of mariners achieve their goals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Navigate Your Career Forward?</h2>
+            <p>Join Mariners School today and get expert support for your maritime journey</p>
+            <a href="#" class="cta-button">Get Started Now</a>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block js_extra %}
+    <!-- JavaScript for Hero Slider -->
+    <script>
+        // Hero Media Slider
+        const mediaElements = document.querySelectorAll('.homepage-content .hero-media');
+        let currentIndex = 0;
+
+        // First media is already active in HTML, so we start from there
+        function showNextMedia() {
+            // Remove active class from current media
+            mediaElements[currentIndex].classList.remove('active');
+            
+            // Move to next media
+            currentIndex = (currentIndex + 1) % mediaElements.length;
+            
+            // Add active class to next media
+            mediaElements[currentIndex].classList.add('active');
+            
+            // Get duration for next transition
+            const currentMedia = mediaElements[currentIndex];
+            let duration = 5000; // Default 5 seconds for images
+            
+            // If it's a video, get its duration
+            if (currentMedia.tagName === 'VIDEO') {
+                if (currentMedia.readyState >= 1) {
+                    duration = currentMedia.duration * 1000;
+                } else {
+                    duration = 10000; // Default 10 seconds if metadata not loaded
+                }
+            }
+            
+            // Schedule next transition
+            setTimeout(showNextMedia, duration);
+        }
+
+        // Start the slider - wait for first media duration
+        const firstMedia = mediaElements[0];
+        let firstDuration = 5000;
+
+        if (firstMedia.tagName === 'VIDEO') {
+            firstMedia.addEventListener('loadedmetadata', function() {
+                firstDuration = this.duration * 1000;
+            });
+            // Also listen for video end
+            firstMedia.addEventListener('ended', function() {
+                showNextMedia();
+            });
+        } else {
+            // If first is image, start after 5 seconds
+            setTimeout(showNextMedia, 500);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.homepage-content .service-card, .homepage-content .knowledge-item, .homepage-content .process-step, .homepage-content .benefit-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+
+{% endblock %}

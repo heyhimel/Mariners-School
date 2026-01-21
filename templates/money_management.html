@@ -1,0 +1,1412 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Management - Marine Engineers Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --money-primary: #003159;
+            --money-secondary: #004a7a;
+            --money-success: #28a745;
+            --money-warning: #ffc107;
+            --money-danger: #dc3545;
+            --money-light: #e6f3ff;
+            --money-gradient: linear-gradient(135deg, #003159 0%, #004a7a 100%);
+            --money-shadow: 0 15px 35px rgba(0, 49, 89, 0.1);
+            --money-hover-shadow: 0 20px 40px rgba(0, 49, 89, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Money Hero Section */
+        .money-hero-section {
+            background: var(--money-gradient);
+            color: white;
+            padding: 120px 0 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .money-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="money-pattern" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><path d="M15,25 Q25,15 35,25 Q25,35 15,25" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23money-pattern)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .money-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .money-main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #b3d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            .money-main-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Statistics Cards */
+        .money-stats-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(0, 49, 89, 0.02) 0%, rgba(0, 74, 122, 0.02) 100%);
+        }
+
+        .money-stat-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--money-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .money-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 0;
+            height: 4px;
+            background: var(--money-gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .money-stat-card:hover::before {
+            width: 80px;
+        }
+
+        .money-stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--money-hover-shadow);
+        }
+
+        .money-stat-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .money-stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--money-primary);
+            margin-bottom: 10px;
+        }
+
+        .money-stat-label {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .money-stat-desc {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Section Styles */
+        .money-section {
+            padding: 80px 0;
+        }
+
+        .money-section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--money-primary);
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .money-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--money-gradient);
+            border-radius: 2px;
+        }
+
+        .money-section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* Calculator Card */
+        .money-calculator-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--money-shadow);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .money-calculator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--money-hover-shadow);
+        }
+
+        .money-calculator-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--money-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .money-calculator-title i {
+            margin-right: 15px;
+            color: var(--money-secondary);
+        }
+
+        .money-form-group {
+            margin-bottom: 25px;
+        }
+
+        .money-form-label {
+            font-weight: 600;
+            color: var(--money-primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .money-form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+        }
+
+        .money-form-control:focus {
+            outline: none;
+            border-color: var(--money-primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 49, 89, 0.1);
+        }
+
+        .money-calculate-btn {
+            background: var(--money-gradient);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .money-calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 49, 89, 0.3);
+        }
+
+        .money-result-card {
+            background: linear-gradient(135deg, var(--money-success) 0%, #20c997 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .money-result-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .money-result-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Asset Allocation */
+        .money-allocation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .money-allocation-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--money-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .money-allocation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--money-hover-shadow);
+        }
+
+        .money-allocation-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .money-allocation-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .money-allocation-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--money-primary);
+        }
+
+        .money-progress-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .money-progress-fill {
+            height: 100%;
+            background: var(--money-gradient);
+            transition: width 1s ease;
+            border-radius: 10px;
+        }
+
+        .money-allocation-details {
+            margin-top: 20px;
+        }
+
+        .money-allocation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .money-allocation-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Tips Section */
+        .money-tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .money-tip-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--money-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .money-tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--money-hover-shadow);
+        }
+
+        .money-tip-number {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            width: 40px;
+            height: 40px;
+            background: var(--money-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .money-tip-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--money-primary);
+            margin: 20px 0 15px 0;
+        }
+
+        .money-tip-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Chart Container */
+        .money-chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--money-shadow);
+            margin: 30px 0;
+        }
+
+        .money-chart {
+            width: 100%;
+            height: 300px;
+        }
+
+        /* Investment Types */
+        .money-investment-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .money-investment-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--money-shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+        }
+
+        .money-investment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--money-hover-shadow);
+        }
+
+        .money-investment-card.stocks {
+            border-left-color: var(--money-success);
+        }
+
+        .money-investment-card.bonds {
+            border-left-color: var(--money-primary);
+        }
+
+        .money-investment-card.emergency {
+            border-left-color: var(--money-warning);
+        }
+
+        .money-investment-card.real-estate {
+            border-left-color: var(--money-danger);
+        }
+
+        .money-investment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .money-investment-icon {
+            font-size: 1.5rem;
+            margin-right: 12px;
+        }
+
+        .money-investment-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--money-primary);
+        }
+
+        .money-investment-risk {
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-left: auto;
+            font-weight: 600;
+        }
+
+        .money-investment-risk.high {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--money-danger);
+        }
+
+        .money-investment-risk.medium {
+            background: rgba(255, 193, 7, 0.1);
+            color: #d39e00;
+        }
+
+        .money-investment-risk.low {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--money-success);
+        }
+
+        .money-investment-return {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--money-success);
+            margin-bottom: 10px;
+        }
+
+        .money-investment-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .money-allocation-grid,
+            .money-tips-grid,
+            .money-investment-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .money-calculator-card {
+                padding: 25px 20px;
+            }
+        }
+
+        /* Animation Classes */
+        .money-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .money-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Highlight Box */
+        .money-highlight-box {
+            background: linear-gradient(135deg, var(--money-light) 0%, rgba(0, 74, 122, 0.05) 100%);
+            border: 1px solid rgba(0, 49, 89, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .money-highlight-title {
+            color: var(--money-primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .money-highlight-title i {
+            margin-right: 10px;
+            color: var(--money-secondary);
+        }
+
+        /* Additional CSS for this section */
+        .money-strategy-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--money-shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+            height: 100%;
+            border: 1px solid rgba(0, 49, 89, 0.05);
+        }
+
+        .money-strategy-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--money-hover-shadow);
+        }
+
+        .money-strategy-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--money-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .money-strategy-title {
+            color: var(--money-primary);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .money-strategy-desc {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .money-strategy-features {
+            text-align: left;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .money-challenge-card {
+            transition: all 0.3s ease;
+        }
+
+        .money-challenge-card:hover {
+            transform: translateX(5px);
+        }
+
+        .money-income-cycle-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--money-shadow);
+            border: 1px solid rgba(0, 49, 89, 0.05);
+        }
+
+        .money-cycle-timeline {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .cycle-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .cycle-item.active .cycle-content {
+            background: rgba(40, 167, 69, 0.05);
+            border-left: 3px solid #28a745;
+        }
+
+        .cycle-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .cycle-content {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid transparent;
+        }
+
+        .cycle-divider {
+            text-align: center;
+            margin: 10px 0;
+            color: var(--money-primary);
+            font-size: 1.2rem;
+        }
+
+        .cycle-actions .badge {
+            font-size: 0.75rem;
+            margin-bottom: 5px;
+        }
+
+        .timing-card {
+            transition: all 0.3s ease;
+        }
+
+        .timing-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .money-strategy-card {
+                margin-bottom: 20px;
+            }
+            
+            .cycle-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cycle-icon {
+                margin: 0 auto 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="money-hero-section">
+        <div class="money-hero-content">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="money-main-title" data-aos="fade-up">মেরিনারদের অর্থ ব্যবস্থাপনা</h1>
+                        <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">সমুদ্রে কাজ করার কারণে আপনার আয় অনিয়মিত। সঠিক পরিকল্পনা এবং বিনিয়োগের মাধ্যমে আপনার আর্থিক ভবিষ্যৎ সুরক্ষিত করুন।</p>
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            <a href="#money-calculators" class="btn btn-light btn-lg me-3">ক্যালকুলেটর ব্যবহার করুন</a>
+                            <a href="#money-investment-guide" class="btn btn-outline-light btn-lg">বিনিয়োগ গাইড</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="money-stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="money-stat-card">
+                        <div class="money-stat-icon text-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="money-stat-number">70%</div>
+                        <div class="money-stat-label">মেরিনার</div>
+                        <div class="money-stat-desc">অবসরের জন্য পর্যাপ্ত সঞ্চয় করেন না</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="money-stat-card">
+                        <div class="money-stat-icon text-warning">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="money-stat-number">8-12%</div>
+                        <div class="money-stat-label">বার্ষিক রিটার্ন</div>
+                        <div class="money-stat-desc">সঠিক বিনিয়োগে প্রত্যাশিত রিটার্ন</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="money-stat-card">
+                        <div class="money-stat-icon text-success">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="money-stat-number">20%</div>
+                        <div class="money-stat-label">আয়ের অংশ</div>
+                        <div class="money-stat-desc">সঞ্চয় করা উচিত মাসিক আয়ের</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="money-stat-card">
+                        <div class="money-stat-icon text-primary">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="money-stat-number">25</div>
+                        <div class="money-stat-label">বছর</div>
+                        <div class="money-stat-desc">গড় মেরিন ক্যারিয়ারের দৈর্ঘ্য</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Money Management Important for Mariners -->
+    <section class="money-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="money-section-title" data-aos="fade-up">মেরিনারদের জন্য কেন গুরুত্বপূর্ণ?</h2>
+                    <div class="money-highlight-box" data-aos="fade-up" data-aos-delay="200">
+                        <div class="money-highlight-title">
+                            <i class="fas fa-lightbulb"></i>
+                            মেরিনারদের আর্থিক চ্যালেঞ্জসমূহ
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-3"><i class="fas fa-times text-danger me-2"></i><strong>অনিয়মিত আয়:</strong> চুক্তি ভিত্তিক কাজের কারণে আয় অনিশ্চিত</li>
+                                    <li class="mb-3"><i class="fas fa-times text-danger me-2"></i><strong>কোম্পানির সাপোর্ট নেই:</strong> অবসরের জন্য নিয়োগকর্তার সহায়তা সীমিত</li>
+                                    <li class="mb-3"><i class="fas fa-times text-danger me-2"></i><strong>মুদ্রাস্ফীতি:</strong> সময়ের সাথে অর্থের ক্রয়ক্ষমতা কমে যায়</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-3"><i class="fas fa-times text-danger me-2"></i><strong>জরুরি খরচ:</strong> চিকিৎসা বা পারিবারিক জরুরি অবস্থা</li>
+                                    <li class="mb-3"><i class="fas fa-times text-danger me-2"></i><strong>ক্যারিয়ার পরিবর্তন:</strong> বয়স বৃদ্ধির সাথে সমুদ্রে কাজের সীমাবদ্ধতা</li>
+                                    <li class="mb-3"><i class="fas fa-times text-danger me-2"></i><strong>আর্থিক জ্ঞানের অভাব:</strong> বিনিয়োগ সম্পর্কে সঠিক ধারণা নেই</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculators Section -->
+    <section class="money-section" id="money-calculators">
+        <div class="container">
+            <h2 class="money-section-title" data-aos="fade-up">আর্থিক ক্যালকুলেটর</h2>
+            <p class="money-section-subtitle" data-aos="fade-up" data-aos-delay="200">আপনার আর্থিক পরিকল্পনায় সাহায্য করার জন্য প্রয়োজনীয় ক্যালকুলেটরসমূহ</p>
+            
+            <div class="row">
+                <!-- Compound Interest Calculator -->
+                <div class="col-lg-6 mb-4">
+                    <div class="money-calculator-card" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="money-calculator-title">
+                            <i class="fas fa-percentage"></i>
+                            কম্পাউন্ড ইন্টারেস্ট ক্যালকুলেটর
+                        </h3>
+                        <p class="mb-4 text-muted">আপনার বিনিয়োগ কত বছরে কত টাকা হবে তা জেনে নিন</p>
+                        
+                        <div class="money-form-group">
+                            <label class="money-form-label">প্রাথমিক বিনিয়োগ (টাকা)</label>
+                            <input type="number" id="compoundPrincipal" class="money-form-control" placeholder="যেমন: 100000" value="100000">
+                        </div>
+                        
+                        <div class="money-form-group">
+                            <label class="money-form-label">মাসিক বিনিয়োগ (টাকা)</label>
+                            <input type="number" id="compoundMonthly" class="money-form-control" placeholder="যেমন: 10000" value="10000">
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="money-form-group">
+                                    <label class="money-form-label">বার্ষিক রিটার্ন (%)</label>
+                                    <input type="number" id="compoundRate" class="money-form-control" placeholder="যেমন: 10" value="10" step="0.1">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="money-form-group">
+                                    <label class="money-form-label">সময়কাল (বছর)</label>
+                                    <input type="number" id="compoundYears" class="money-form-control" placeholder="যেমন: 20" value="20">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="money-calculate-btn" onclick="calculateCompound()">
+                            <i class="fas fa-calculator me-2"></i>হিসাব করুন
+                        </button>
+                        
+                        <div id="compoundResult" class="money-result-card">
+                            <div class="money-result-amount">৳ 0</div>
+                            <div class="money-result-label">আপনার মোট সম্পদ হবে</div>
+                            <div class="mt-3">
+                                <small>মোট বিনিয়োগ: ৳ <span id="totalInvested">0</span></small><br>
+                                <small>মুনাফা: ৳ <span id="totalProfit">0</span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retirement Calculator -->
+                <div class="col-lg-6 mb-4">
+                    <div class="money-calculator-card" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="money-calculator-title">
+                            <i class="fas fa-user-clock"></i>
+                            অবসর পরিকল্পনা ক্যালকুলেটর
+                        </h3>
+                        <p class="mb-4 text-muted">অবসরের জন্য কত টাকা প্রয়োজন এবং মাসিক কত সঞ্চয় করবেন</p>
+                        
+                        <div class="money-form-group">
+                            <label class="money-form-label">বর্তমান বয়স</label>
+                            <input type="number" id="currentAge" class="money-form-control" placeholder="যেমন: 30" value="30">
+                        </div>
+                        
+                        <div class="money-form-group">
+                            <label class="money-form-label">অবসরের বয়স</label>
+                            <input type="number" id="retirementAge" class="money-form-control" placeholder="যেমন: 60" value="60">
+                        </div>
+                        
+                        <div class="money-form-group">
+                            <label class="money-form-label">বর্তমান মাসিক খরচ (টাকা)</label>
+                            <input type="number" id="monthlyExpense" class="money-form-control" placeholder="যেমন: 50000" value="50000">
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="money-form-group">
+                                    <label class="money-form-label">প্রত্যাশিত রিটার্ন (%)</label>
+                                    <input type="number" id="retirementRate" class="money-form-control" placeholder="যেমন: 8" value="8" step="0.1">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="money-form-group">
+                                    <label class="money-form-label">মুদ্রাস্ফীতি (%)</label>
+                                    <input type="number" id="inflationRate" class="money-form-control" placeholder="যেমন: 6" value="6" step="0.1">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="money-calculate-btn" onclick="calculateRetirement()">
+                            <i class="fas fa-calculator me-2"></i>হিসাব করুন
+                        </button>
+                        
+                        <div id="retirementResult" class="money-result-card">
+                            <div class="money-result-amount">৳ 0</div>
+                            <div class="money-result-label">মাসিক সঞ্চয় করতে হবে</div>
+                            <div class="mt-3">
+                                <small>অবসরের সময় প্রয়োজন: ৳ <span id="retirementCorpus">0</span></small><br>
+                                <small>অবসরের পর মাসিক খরচ: ৳ <span id="futureExpense">0</span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mariners Special Financial Situation Section -->
+<section class="money-section">
+    <div class="container">
+        <h2 class="money-section-title" data-aos="fade-up">মেরিনারদের বিশেষ আর্থিক পরিস্থিতি</h2>
+        <p class="money-section-subtitle" data-aos="fade-up" data-aos-delay="200">কেন মেরিনারদের সাধারণ মানুষের চেয়ে ভিন্ন Asset Allocation প্রয়োজন</p>
+        
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="money-highlight-box">
+                    <div class="money-highlight-title">
+                        <i class="fas fa-ship"></i>
+                        মেরিনার লাইফের বাস্তবতা
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="mb-4">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="bg-warning rounded-circle p-2 me-3">
+                                        <i class="fas fa-clock text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 text-primary fw-bold">৬-৯ মাস</h6>
+                                        <small class="text-muted">কন্ট্রাক্ট পিরিয়ড</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="bg-danger rounded-circle p-2 me-3">
+                                        <i class="fas fa-pause text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 text-primary fw-bold">২-৪ মাস</h6>
+                                        <small class="text-muted">কন্ট্রাক্ট গ্যাপ</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="mb-4">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="bg-success rounded-circle p-2 me-3">
+                                        <i class="fas fa-dollar-sign text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 text-primary fw-bold">উচ্চ আয়</h6>
+                                        <small class="text-muted">কন্ট্রাক্ট চলাকালে</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="bg-info rounded-circle p-2 me-3">
+                                        <i class="fas fa-home text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 text-primary fw-bold">কম খরচ</h6>
+                                        <small class="text-muted">জাহাজে থাকাকালে</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="money-challenge-cards">
+                    <div class="money-challenge-card mb-3 p-3 rounded-3 border-start border-4 border-warning bg-light">
+                        <h6 class="text-warning mb-2"><i class="fas fa-exclamation-triangle me-2"></i>আর্থিক চ্যালেঞ্জ</h6>
+                        <ul class="list-unstyled mb-0 small">
+                            <li><i class="fas fa-arrow-right text-warning me-2"></i>অনিয়মিত ক্যাশ ফ্লো</li>
+                            <li><i class="fas fa-arrow-right text-warning me-2"></i>দীর্ঘ সময় পরিবার থেকে দূরে</li>
+                            <li><i class="fas fa-arrow-right text-warning me-2"></i>বিনিয়োগ মনিটরিং কঠিন</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="money-challenge-card mb-3 p-3 rounded-3 border-start border-4 border-success bg-light">
+                        <h6 class="text-success mb-2"><i class="fas fa-check-circle me-2"></i>আর্থিক সুবিধা</h6>
+                        <ul class="list-unstyled mb-0 small">
+                            <li><i class="fas fa-arrow-right text-success me-2"></i>উচ্চ সঞ্চয়ের সুযোগ</li>
+                            <li><i class="fas fa-arrow-right text-success me-2"></i>ট্যাক্স ফ্রি ইনকাম (কিছু ক্ষেত্রে)</li>
+                            <li><i class="fas fa-arrow-right text-success me-2"></i>বোনাস ও ওভারটাইম</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="money-challenge-card p-3 rounded-3 border-start border-4 border-info bg-light">
+                        <h6 class="text-info mb-2"><i class="fas fa-lightbulb me-2"></i>সমাধান</h6>
+                        <ul class="list-unstyled mb-0 small">
+                            <li><i class="fas fa-arrow-right text-info me-2"></i>স্মার্ট Asset Allocation</li>
+                            <li><i class="fas fa-arrow-right text-info me-2"></i>অটোমেটিক বিনিয়োগ সেটআপ</li>
+                            <li><i class="fas fa-arrow-right text-info me-2"></i>লং-টার্ম ভিশন</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Asset Allocation Strategy Cards -->
+        <div class="row g-4">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="money-strategy-card">
+                    <div class="money-strategy-icon">
+                        <i class="fas fa-anchor"></i>
+                    </div>
+                    <h4 class="money-strategy-title">স্থিতিশীলতা (Stability)</h4>
+                    <p class="money-strategy-desc">জাহাজে থাকাকালে পরিবারের জরুরি প্রয়োজনের জন্য সহজে অ্যাক্সেসযোগ্য তহবিল রাখুন।</p>
+                    <div class="money-strategy-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <span>তাৎক্ষণিক লিকুইডিটি</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <span>পারিবারিক জরুরি অবস্থা</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <span>কন্ট্রাক্ট গ্যাপ কভার</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="money-strategy-card">
+                    <div class="money-strategy-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="money-strategy-title">বৃদ্ধি (Growth)</h4>
+                    <p class="money-strategy-desc">দীর্ঘমেয়াদি সম্পদ বৃদ্ধির জন্য উচ্চ রিটার্ন পেতে পারে এমন বিনিয়োগ মাধ্যম বেছে নিন।</p>
+                    <div class="money-strategy-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <span>কম্পাউন্ড গ্রোথ</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <span>ইনফ্লেশন প্রোটেকশন</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <span>রিটায়ারমেন্ট কর্পাস</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="money-strategy-card">
+                    <div class="money-strategy-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h4 class="money-strategy-title">ভারসাম্য (Balance)</h4>
+                    <p class="money-strategy-desc">ঝুঁকি ও রিটার্নের মধ্যে সঠিক ভারসাম্য রেখে বিভিন্ন সেক্টরে বিনিয়োগ করুন।</p>
+                    <div class="money-strategy-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <span>রিস্ক ডাইভার্সিফিকেশন</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <span>মাল্টি অ্যাসেট</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <span>স্ট্যাবল রিটার্ন</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Income Cycle Visualization -->
+        <div class="row mt-5">
+            <div class="col-12" data-aos="fade-up">
+                <div class="money-income-cycle-card">
+                    <h4 class="text-center mb-4 text-primary">মেরিনার আয় চক্র (Income Cycle)</h4>
+                    <div class="money-cycle-timeline">
+                        <div class="cycle-item active">
+                            <div class="cycle-icon bg-success">
+                                <i class="fas fa-ship text-white"></i>
+                            </div>
+                            <div class="cycle-content">
+                                <h6 class="text-success">জাহাজে (৬-৯ মাস)</h6>
+                                <p class="small mb-2">উচ্চ আয় + কম খরচ = <strong>সর্বোচ্চ সঞ্চয়</strong></p>
+                                <div class="cycle-actions">
+                                    <span class="badge bg-success me-1">Auto SIP</span>
+                                    <span class="badge bg-info me-1">পরিবারকে টাকা পাঠান</span>
+                                    <span class="badge bg-warning">ইমার্জেন্সি ফান্ড</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="cycle-divider">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="cycle-item">
+                            <div class="cycle-icon bg-warning">
+                                <i class="fas fa-home text-white"></i>
+                            </div>
+                            <div class="cycle-content">
+                                <h6 class="text-warning">বাড়িতে (২-৪ মাস)</h6>
+                                <p class="small mb-2">আয় বন্ধ + উচ্চ খরচ = <strong>সঞ্চয় ব্যবহার</strong></p>
+                                <div class="cycle-actions">
+                                    <span class="badge bg-primary me-1">পরিবারের সময়</span>
+                                    <span class="badge bg-secondary me-1">বিনিয়োগ রিভিউ</span>
+                                    <span class="badge bg-danger">খরচ নিয়ন্ত্রণ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Asset Allocation Timing -->
+        <div class="row mt-4">
+            <div class="col-12" data-aos="fade-up" data-aos-delay="200">
+                <div class="money-highlight-box">
+                    <div class="money-highlight-title text-center">
+                        <i class="fas fa-clock"></i>
+                        কখন কী করবেন: মেরিনারদের Asset Allocation টাইমিং
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="timing-card border rounded p-3 mb-3 bg-success bg-opacity-10">
+                                <h6 class="text-success mb-2">
+                                    <i class="fas fa-ship me-2"></i>জাহাজে যাওয়ার আগে (প্রি-এমবার্ক)
+                                </h6>
+                                <ul class="list-unstyled small mb-0">
+                                    <li>✓ SIP সেটআপ করুন (অটো ডেবিট)</li>
+                                    <li>✓ পরিবারকে ইমার্জেন্সি ফান্ড অ্যাক্সেস দিন</li>
+                                    <li>✓ বিনিয়োগ পোর্টফোলিও রিভিউ করুন</li>
+                                    <li>✓ ইনসিওরেন্স প্রিমিয়াম আপডেট করুন</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="timing-card border rounded p-3 mb-3 bg-warning bg-opacity-10">
+                                <h6 class="text-warning mb-2">
+                                    <i class="fas fa-home me-2"></i>বাড়িতে থাকাকালে (লিভে)
+                                </h6>
+                                <ul class="list-unstyled small mb-0">
+                                    <li>✓ বিনিয়োগ পারফরম্যান্স চেক করুন</li>
+                                    <li>✓ পরিবারকে ফাইন্যান্সিয়াল এডুকেশন দিন</li>
+                                    <li>✓ গোল রিভিউ করুন (বাড়ি, গাড়ি, শিক্ষা)</li>
+                                    <li>✓ ট্যাক্স প্ল্যানিং করুন</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-quart',
+            once: true,
+            offset: 100
+        });
+
+        // Compound Interest Calculator
+        function calculateCompound() {
+            const principal = parseFloat(document.getElementById('compoundPrincipal').value) || 0;
+            const monthly = parseFloat(document.getElementById('compoundMonthly').value) || 0;
+            const rate = parseFloat(document.getElementById('compoundRate').value) || 0;
+            const years = parseFloat(document.getElementById('compoundYears').value) || 0;
+            
+            if (principal <= 0 || rate <= 0 || years <= 0) {
+                alert('অনুগ্রহ করে সকল তথ্য সঠিকভাবে পূরণ করুন');
+                return;
+            }
+
+            // Calculate compound interest for principal
+            const principalAmount = principal * Math.pow(1 + rate/100, years);
+            
+            // Calculate future value of monthly investments
+            const monthlyRate = rate / 100 / 12;
+            const totalMonths = years * 12;
+            const monthlyAmount = monthly * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) * (1 + monthlyRate);
+            
+            const totalAmount = principalAmount + monthlyAmount;
+            const totalInvested = principal + (monthly * 12 * years);
+            const totalProfit = totalAmount - totalInvested;
+
+            // Display results
+            document.getElementById('compoundResult').style.display = 'block';
+            document.querySelector('#compoundResult .money-result-amount').textContent = 
+                '৳ ' + Math.round(totalAmount).toLocaleString('bn-BD');
+            document.getElementById('totalInvested').textContent = 
+                Math.round(totalInvested).toLocaleString('bn-BD');
+            document.getElementById('totalProfit').textContent = 
+                Math.round(totalProfit).toLocaleString('bn-BD');
+
+            // Animate result card
+            const resultCard = document.getElementById('compoundResult');
+            resultCard.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                resultCard.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // Retirement Calculator Function
+        function calculateRetirement() {
+            const currentAge = parseFloat(document.getElementById('currentAge').value) || 0;
+            const retirementAge = parseFloat(document.getElementById('retirementAge').value) || 0;
+            const monthlyExpense = parseFloat(document.getElementById('monthlyExpense').value) || 0;
+            const rate = parseFloat(document.getElementById('retirementRate').value) || 0;
+            const inflation = parseFloat(document.getElementById('inflationRate').value) || 0;
+            
+            // Input validation
+            if (currentAge <= 0 || retirementAge <= currentAge || monthlyExpense <= 0 || rate <= 0) {
+                alert('অনুগ্রহ করে সকল তথ্য সঠিকভাবে পূরণ করুন');
+                return;
+            }
+
+            const yearsToRetirement = retirementAge - currentAge;
+            
+            // Future monthly expense considering inflation
+            const futureMonthlyExpense = monthlyExpense * Math.pow(1 + inflation/100, yearsToRetirement);
+            
+            // Required corpus (25 times annual expense - 4% withdrawal rule)
+            const requiredCorpus = futureMonthlyExpense * 12 * 25;
+            
+            // Monthly SIP required to reach the corpus
+            const monthlyRate = rate / 100 / 12;
+            const totalMonths = yearsToRetirement * 12;
+            const monthlySIP = requiredCorpus / (((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) * (1 + monthlyRate));
+
+            // Display results
+            document.getElementById('retirementResult').style.display = 'block';
+            document.querySelector('#retirementResult .money-result-amount').textContent = 
+                '৳ ' + Math.round(monthlySIP).toLocaleString('en-US');
+            document.getElementById('retirementCorpus').textContent = 
+                Math.round(requiredCorpus).toLocaleString('en-US');
+            document.getElementById('futureExpense').textContent = 
+                Math.round(futureMonthlyExpense).toLocaleString('en-US');
+
+            // Animate result card
+            const resultCard = document.getElementById('retirementResult');
+            resultCard.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                resultCard.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // Additional helper functions for the retirement calculator
+
+        // Age-based investment advice
+        function getRetirementAdvice(age) {
+            if (age < 30) {
+                return {
+                    advice: 'তরুণ বয়সে দীর্ঘমেয়াদি বিনিয়োগে ফোকাস করুন। ৩৫-৪০ বছর সময় আছে।',
+                    riskLevel: 'উচ্চ ঝুঁকি নিতে পারেন',
+                    savingsRate: '২৫-৩০%'
+                };
+            } else if (age < 45) {
+                return {
+                    advice: 'মধ্যম বয়সে সঞ্চয় বাড়ান। অবসর এখন আরো কাছে।',
+                    riskLevel: 'মাঝারি ঝুঁকি উপযুক্ত',
+                    savingsRate: '৩০-৩৫%'
+                };
+            } else {
+                return {
+                    advice: 'অবসর কাছে। নিরাপদ বিনিয়োগে বেশি ফোকাস করুন।',
+                    riskLevel: 'কম ঝুঁকি নিন',
+                    savingsRate: '৩৫-৪০%'
+                };
+            }
+        }
+
+        // Show advice based on age input
+        document.getElementById('currentAge').addEventListener('input', function() {
+            const age = parseInt(this.value);
+            if (age >= 20 && age <= 65) {
+                const advice = getRetirementAdvice(age);
+                
+                // Show notification with advice
+                setTimeout(() => {
+                    showMoneyTip(`বয়স ${age} এর জন্য পরামর্শ: ${advice.advice} সঞ্চয়ের হার: ${advice.savingsRate}`, 'info');
+                }, 500);
+            }
+        });
+
+        // Retirement goal scenarios
+        function calculateRetirementScenarios() {
+            const currentAge = parseFloat(document.getElementById('currentAge').value) || 30;
+            const retirementAge = parseFloat(document.getElementById('retirementAge').value) || 60;
+            const monthlyExpense = parseFloat(document.getElementById('monthlyExpense').value) || 50000;
+            
+            const scenarios = [
+                { name: 'রক্ষণশীল', rate: 8, inflation: 6 },
+                { name: 'মধ্যম', rate: 10, inflation: 6 },
+                { name: 'আক্রমণাত্মক', rate: 12, inflation: 6 }
+            ];
+            
+            console.log('বিভিন্ন পরিস্থিতিতে মাসিক সঞ্চয়ের প্রয়োজন:');
+            
+            scenarios.forEach(scenario => {
+                const yearsToRetirement = retirementAge - currentAge;
+                const futureExpense = monthlyExpense * Math.pow(1 + scenario.inflation/100, yearsToRetirement);
+                const requiredCorpus = futureExpense * 12 * 25;
+                const monthlyRate = scenario.rate / 100 / 12;
+                const totalMonths = yearsToRetirement * 12;
+                const monthlySIP = requiredCorpus / (((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) * (1 + monthlyRate));
+                
+                console.log(`${scenario.name} (${scenario.rate}% রিটার্ন): ৳${Math.round(monthlySIP).toLocaleString('en-US')} মাসিক`);
+            });
+        }
+
+        // Input validation and formatting
+        document.getElementById('currentAge').addEventListener('blur', function() {
+            const age = parseInt(this.value);
+            if (age < 18 || age > 65) {
+                this.style.borderColor = '#dc3545';
+                showMoneyTip('বয়স ১৮-৬৫ এর মধ্যে হতে হবে', 'warning');
+            } else {
+                this.style.borderColor = '#28a745';
+            }
+        });
+
+        document.getElementById('retirementAge').addEventListener('blur', function() {
+            const currentAge = parseInt(document.getElementById('currentAge').value) || 0;
+            const retirementAge = parseInt(this.value);
+            
+            if (retirementAge <= currentAge) {
+                this.style.borderColor = '#dc3545';
+                showMoneyTip('অবসরের বয়স বর্তমান বয়সের চেয়ে বেশি হতে হবে', 'warning');
+            } else if (retirementAge > 70) {
+                this.style.borderColor = '#ffc107';
+                showMoneyTip('৭০ বছরের পর কাজ করা কঠিন হতে পারে', 'info');
+            } else {
+                this.style.borderColor = '#28a745';
+            }
+        });
+
+        // Format number inputs
+        document.getElementById('monthlyExpense').addEventListener('input', function() {
+            // Remove non-numeric characters except decimal point
+            this.value = this.value.replace(/[^0-9.]/g, '');
+        });
+
+        document.getElementById('retirementRate').addEventListener('blur', function() {
+            const rate = parseFloat(this.value);
+            if (rate < 5 || rate > 20) {
+                this.style.borderColor = '#ffc107';
+                showMoneyTip('সাধারণত ৫-২০% রিটার্ন বাস্তবসম্মত', 'info');
+            }
+        });
+
+        document.getElementById('inflationRate').addEventListener('blur', function() {
+            const inflation = parseFloat(this.value);
+            if (inflation < 3 || inflation > 10) {
+                this.style.borderColor = '#ffc107';
+                showMoneyTip('বাংলাদেশে সাধারণত ৩-১০% মুদ্রাস্ফীতি', 'info');
+            }
+        });
+
+        // monery strategy
+        // Add some interactive functionality for this section
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate cycle timeline on scroll
+    const cycleObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const cycleItems = entry.target.querySelectorAll('.cycle-item');
+                cycleItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    }, index * 300);
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const cycleTimeline = document.querySelector('.money-cycle-timeline');
+    if (cycleTimeline) {
+        // Initially hide items
+        cycleTimeline.querySelectorAll('.cycle-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(-20px)';
+            item.style.transition = 'all 0.5s ease';
+        });
+        
+        cycleObserver.observe(cycleTimeline);
+    }
+
+    // Strategy card hover effects
+    document.querySelectorAll('.money-strategy-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            const icon = this.querySelector('.money-strategy-icon');
+            icon.style.transform = 'scale(1.1) rotate(5deg)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            const icon = this.querySelector('.money-strategy-icon');
+            icon.style.transform = 'scale(1) rotate(0deg)';
+        });
+    });
+});
+    </script>
+</body>
+</html>
+

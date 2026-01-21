@@ -1,0 +1,893 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <meta name="description" content="">
+    <title>Support - The Mariner's School</title>
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --brand-primary: #003159;
+            --brand-secondary: #004a7c;
+            --brand-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="60" cy="10" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="30" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Support Cards */
+        .support-section {
+            padding-top: 20px;
+        }
+
+        .support-card {
+            background: var(--brand-light);
+            border: 2px solid var(--brand-primary);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 49, 89, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 49, 89, 0.15);
+        }
+
+        .support-card-header {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .support-card-header:hover {
+            background: linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%);
+        }
+
+        .support-card-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.3), #ffffff);
+        }
+
+        .support-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .support-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .support-brief {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .toggle-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .support-content {
+            padding: 2.5rem;
+            background: white;
+            border-top: 3px solid var(--brand-primary);
+        }
+
+        .support-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .support-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .support-features li {
+            background: var(--brand-light);
+            border-left: 4px solid var(--brand-primary);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 10px 10px 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .support-features li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.1);
+        }
+
+        .support-features li::before {
+            content: "✓";
+            color: var(--brand-primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 12px;
+            min-width: 20px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--brand-light) 0%, #e9ecef 100%);
+            padding: 4rem 0;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 15px 35px rgba(0, 49, 89, 0.1);
+            text-align: center;
+        }
+
+        .contact-title {
+            color: var(--brand-primary);
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .contact-text {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-btn:hover {
+            background: linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 49, 89, 0.3);
+            color: white;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .support-card-header {
+                padding: 1.5rem;
+            }
+            
+            .support-content {
+                padding: 2rem;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .support-title {
+                font-size: 1.5rem;
+            }
+            
+            .contact-card {
+                padding: 2rem;
+            }
+        }
+
+        /* Collapse Animation */
+        .collapsing {
+            transition: height 0.5s ease;
+        }
+
+        .collapse1 {
+            transition: height 0.5s ease;
+            margin-top: 20px;
+        }
+
+        /* on board support items wrapper */
+        .items-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .header-icon {
+            font-size: 1.5rem;
+        }
+
+        .header-text h3 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .header-text .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .card-content.show {
+            max-height: none;
+            overflow: visible;
+        }
+
+        .content-inner {
+            padding: 25px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .content-inner p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .content-inner p:last-child {
+            margin-bottom: 0;
+        }
+
+        .features-list {
+            background: #f8f9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .features-list h6 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .features-list ul {
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .toggle-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .toggle-button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .items-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .header-text h3 {
+                font-size: 1rem;
+            }
+
+            .content-inner {
+                padding: 20px;
+            }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center hero-content">
+                    <div class="hero-icon">🆘</div>
+                    {% if banner %}
+                        <h1 class="hero-title">{{banner.banner_title}}</h1>
+                        <p class="hero-subtitle">
+                            {{banner.banner_description}}
+                        </p>
+                    {%else%}
+                        <h1 class="hero-title">Support</h1>
+                        <p class="hero-subtitle">
+                            We're here to support you every step of the way. From onboard challenges to technical difficulties, 
+                            The Mariner's School stands beside you like a trusted friend at sea.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Services Section -->
+    <section class="support-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    
+                    <!-- Onboard Support Card -->
+                    <div class="support-card fade-in">
+                        <div class="support-card-header" data-bs-toggle="collapse" data-bs-target="#onboardSupport" 
+                             aria-expanded="false" aria-controls="onboardSupport">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <span class="support-icon">⚓</span>
+                                    <h3 class="support-title">Onboard Support</h3>
+                                    <p class="support-brief mb-0">
+                                        Professional guidance for all your onboard challenges and reporting needs
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <button class="btn toggle-btn" type="button" id="onboardToggle">
+                                        See More <i class="fas fa-chevron-down ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="collapse" id="onboardSupport">
+                            <div class="items-wrapper">
+                                {%for item in supports %}
+                                    <div class="item-card">
+                                        <div class="card-header">
+                                            <div class="header-title">
+                                                <span class="header-icon">{{item.icon}}</span>
+                                                <div class="header-text">
+                                                    <h3>{{item.title}}</h3>
+                                                    <div class="subtitle">{{item.subtitle}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="content-inner">
+                                                {{item.details_about_this_support_item|safe}}
+                                                <div class="features-list">
+                                                {%if item.feature_highlight_list %}
+                                                    <h6>What We Offer:</h6>
+                                                    <ul>
+                                                        {% for line in item.feature_highlight_list.splitlines %}
+                                                            <li>{{ line }}</li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                {%endif%}
+                                                </div>
+                                                <button class="toggle-button">Show less</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {%empty%}
+                                <!-- Item 1 -->
+                                <div class="item-card">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <span class="header-icon">📄</span>
+                                            <div class="header-text">
+                                                <h3>Report Writing</h3>
+                                                <div class="subtitle">Professional Documentation</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="content-inner">
+                                            <p>If you ever feel unsure or uncomfortable about reporting a defect or trouble to your superintendent or company, Mariner's School is here to support you. We understand that writing such reports can be stressful, especially when you're worried about how it might be received.</p>
+                                            <p>You don't have to face it alone. Whether it's a technical issue, safety concern, or operational fault, we'll help you express it the right way. At Mariner's School, we stand beside you like a trusted friend—ready to listen, assist, and make sure your voice is heard.</p>
+                                            <div class="features-list">
+                                                <h6>What We Offer:</h6>
+                                                <ul>
+                                                    <li>Professional report writing assistance</li>
+                                                    <li>Technical troubleshooting guidance</li>
+                                                    <li>Confidential consultation services</li>
+                                                    <li>Communication coaching and support</li>
+                                                    <li>24/7 emergency assistance</li>
+                                                    <li>Expert maritime advice</li>
+                                                </ul>
+                                            </div>
+                                            <button class="toggle-button">Show less</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Item 2 -->
+                                <div class="item-card">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <span class="header-icon">🔧</span>
+                                            <div class="header-text">
+                                                <h3>Trouble Shooting</h3>
+                                                <div class="subtitle">Technical Support</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="content-inner">
+                                            <p>If you ever feel uneasy speaking to your superintendent or company about a machinery issue or onboard defect, Mariner's School is here for you. We understand that raising concerns can be difficult, especially when you're unsure how to express them.</p>
+                                            <p>Whether it's a technical fault, a safety concern, or something that just doesn't feel right—we'll help you put it into clear, respectful words. You're not alone in this. Mariner's School stands beside you like a trusted friend.</p>
+                                            <div class="features-list">
+                                                <h6>What We Offer:</h6>
+                                                <ul>
+                                                    <li>24/7 technical support</li>
+                                                    <li>Expert troubleshooting guidance</li>
+                                                    <li>Safety issue resolution</li>
+                                                    <li>Machinery fault diagnosis</li>
+                                                    <li>Quick response team</li>
+                                                    <li>Comprehensive documentation</li>
+                                                </ul>
+                                            </div>
+                                            <button class="toggle-button">Show less</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Item 3 -->
+                                <div class="item-card">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <span class="header-icon">🎓</span>
+                                            <div class="header-text">
+                                                <h3>Training Programs</h3>
+                                                <div class="subtitle">Skill Development</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="content-inner">
+                                            <p>Enhance your maritime skills with our comprehensive training programs designed for professionals at all levels. Our expert instructors provide hands-on training and theoretical knowledge to keep you updated with industry standards.</p>
+                                            <p>Our programs are tailored to meet your specific needs and career goals. Whether you're starting your maritime career or seeking advanced certifications, we have the right program for you.</p>
+                                            <div class="features-list">
+                                                <h6>What We Offer:</h6>
+                                                <ul>
+                                                    <li>Certified training courses</li>
+                                                    <li>Online and offline options</li>
+                                                    <li>Industry expert instructors</li>
+                                                    <li>Career advancement support</li>
+                                                    <li>Certificate recognition</li>
+                                                    <li>Flexible scheduling</li>
+                                                </ul>
+                                            </div>
+                                            <button class="toggle-button">Show less</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Item 4 -->
+                                <div class="item-card">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <span class="header-icon">💼</span>
+                                            <div class="header-text">
+                                                <h3>Career Guidance</h3>
+                                                <div class="subtitle">Professional Development</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="content-inner">
+                                            <p>Navigate your maritime career path with expert guidance from industry professionals. We provide personalized career counseling to help you make informed decisions about your future.</p>
+                                            <p>Our career advisors understand the maritime industry inside and out. They'll help you identify opportunities, develop your skills, and achieve your career goals.</p>
+                                            <div class="features-list">
+                                                <h6>What We Offer:</h6>
+                                                <ul>
+                                                    <li>One-on-one career coaching</li>
+                                                    <li>Resume building assistance</li>
+                                                    <li>Interview preparation</li>
+                                                    <li>Job placement support</li>
+                                                    <li>Networking opportunities</li>
+                                                    <li>Industry insights</li>
+                                                </ul>
+                                            </div>
+                                            <button class="toggle-button">Show less</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Item 5 -->
+                                <div class="item-card">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <span class="header-icon">📖</span>
+                                            <div class="header-text">
+                                                <h3>Educational Resources</h3>
+                                                <div class="subtitle">Learning Materials</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="content-inner">
+                                            <p>Access a comprehensive library of educational resources tailored for maritime professionals. Our materials cover technical knowledge, safety procedures, and best practices.</p>
+                                            <p>All resources are regularly updated to reflect the latest maritime regulations and industry standards. Learn at your own pace with our flexible online platform.</p>
+                                            <div class="features-list">
+                                                <h6>What We Offer:</h6>
+                                                <ul>
+                                                    <li>Online learning platform</li>
+                                                    <li>Video tutorials</li>
+                                                    <li>Study materials</li>
+                                                    <li>Practice tests</li>
+                                                    <li>Reference documentation</li>
+                                                    <li>Regular updates</li>
+                                                </ul>
+                                            </div>
+                                            <button class="toggle-button">Show less</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Item 6 -->
+                                <div class="item-card">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <span class="header-icon">🌐</span>
+                                            <div class="header-text">
+                                                <h3>Community Support</h3>
+                                                <div class="subtitle">Peer Networking</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="content-inner">
+                                            <p>Join our growing community of maritime professionals. Share experiences, learn from peers, and build professional relationships with like-minded individuals.</p>
+                                            <p>Our community forums and networking events provide a supportive environment where you can exchange ideas and seek advice from experienced professionals.</p>
+                                            <div class="features-list">
+                                                <h6>What We Offer:</h6>
+                                                <ul>
+                                                    <li>Online community forums</li>
+                                                    <li>Networking events</li>
+                                                    <li>Discussion groups</li>
+                                                    <li>Mentorship programs</li>
+                                                    <li>Knowledge sharing</li>
+                                                    <li>Peer support</li>
+                                                </ul>
+                                            </div>
+                                            <button class="toggle-button">Show less</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                {%endfor%}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Support Services (You can add more cards here) -->
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-card">
+                        <h2 class="contact-title">Need Immediate Support?</h2>
+                        <p class="contact-text">
+                            Don't hesitate to reach out. Our experienced team is ready to assist you with any 
+                            maritime challenges you're facing. We're here to listen, guide, and support you.
+                        </p>
+                        <div class="contact-buttons">
+                            <a href="{% url 'help_center_page' %}" class="contact-btn">
+                                <i class="fas fa-question-circle"></i>
+                                Get Help Now
+                            </a>
+                            <a href="{% url 'contact_page' %}" class="contact-btn">
+                                <i class="fas fa-phone"></i>
+                                Contact Us
+                            </a>
+                            <a href="mailto:marinersschool123@gmail.com" class="contact-btn">
+                                <i class="fas fa-envelope"></i>
+                                Email Support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> 
+    {% endblock %}
+
+{% block js_extra %}
+    
+    <!-- Custom JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize collapse functionality
+            const collapseElements = document.querySelectorAll('.collapse1');
+            
+            collapseElements.forEach(function(collapseElement) {
+                const collapseInstance = new bootstrap.Collapse(collapseElement, {
+                    toggle: false
+                });
+                
+                // Get the corresponding toggle button
+                const targetId = collapseElement.id;
+                const toggleButton = document.getElementById(targetId.replace('Support', 'Toggle'));
+                
+                if (toggleButton) {
+                    // Add event listeners for collapse events
+                    collapseElement.addEventListener('show.bs.collapse', function() {
+                        toggleButton.innerHTML = 'See Less <i class="fas fa-chevron-up ms-2"></i>';
+                        toggleButton.classList.add('active');
+                    });
+                    
+                    collapseElement.addEventListener('hide.bs.collapse', function() {
+                        toggleButton.innerHTML = 'See More <i class="fas fa-chevron-down ms-2"></i>';
+                        toggleButton.classList.remove('active');
+                    });
+                }
+            });
+            
+            // Add animation to cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all support cards
+            const supportCards = document.querySelectorAll('.support-card');
+            supportCards.forEach(function(card) {
+                observer.observe(card);
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+    
+    <!-- show more show less -->
+    <script>
+        // Header click করলে content দেখাবে
+        const headers = document.querySelectorAll('.card-header');
+        
+        headers.forEach(header => {
+            header.addEventListener('click', function() {
+                const card = this.closest('.item-card');
+                const content = card.querySelector('.card-content');
+                const contentInner = content.querySelector('.content-inner');
+                
+                if (!content.classList.contains('show')) {
+                    // Content এর actual height বের করা
+                    const scrollHeight = contentInner.scrollHeight;
+                    content.style.maxHeight = scrollHeight + 'px';
+                    content.classList.add('show');
+                    
+                    // Header কে scroll করবে view তে
+                    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // "Show less" বাটন click করলে content বন্ধ করবে
+        const toggleButtons = document.querySelectorAll('.toggle-button');
+        
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const card = this.closest('.item-card');
+                const content = card.querySelector('.card-content');
+                content.style.maxHeight = '0px';
+                content.classList.remove('show');
+            });
+        });
+
+        // header এ "Show more" text যোগ করা
+        headers.forEach(header => {
+            const showMoreSpan = document.createElement('span');
+            showMoreSpan.className = 'show-more-text';
+            showMoreSpan.textContent = 'Show more';
+            showMoreSpan.style.cssText = 'color: white; font-size: 0.9rem; margin-left: 10px; white-space: nowrap;';
+            header.appendChild(showMoreSpan);
+        });
+    </script>
+{% endblock %}

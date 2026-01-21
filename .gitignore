@@ -1,0 +1,93 @@
+# ===============================
+# Python / Django
+# ===============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+*.log
+
+# ===============================
+# Virtual Environment
+# ===============================
+venv/
+env/
+ENV/
+.venv/
+
+# ===============================
+# Django specific
+# ===============================
+*.pot
+*.pyc
+db.sqlite3
+local_settings.py
+
+# ===============================
+# Media & Static files
+# ===============================
+media/
+staticfiles/
+static_root/
+
+# ===============================
+# Environment variables
+# ===============================
+.env
+.env.*
+*.env
+
+# ===============================
+# Redis / Celery
+# ===============================
+redis_dump.rdb
+celerybeat-schedule
+celerybeat.pid
+
+# ===============================
+# Email / Secrets
+# ===============================
+email_config.py
+secrets.json
+credentials.json
+
+# ===============================
+# Logs
+# ===============================
+logs/
+*.log
+
+# ===============================
+# OS generated files
+# ===============================
+.DS_Store
+Thumbs.db
+
+# ===============================
+# IDE / Editor
+# ===============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===============================
+# Node (if frontend tools used)
+# ===============================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ===============================
+# Build / Deployment
+# ===============================
+dist/
+build/
+*.egg-info/
+
+# ===============================
+# Backup files
+# ===============================
+*.bak
+*.backup

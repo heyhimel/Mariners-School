@@ -1,0 +1,1211 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <meta name="description" content="">
+    <title>Contact Us - Marine Engineers Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- for phone number -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css" />
+    <style>
+        :root {
+            --brand-primary: #003159;
+            --brand-secondary: #004a7a;
+            --brand-light: #e6f3ff;
+            --brand-gradient: linear-gradient(135deg, #003159 0%, #004a7a 100%);
+            --contact-shadow: 0 15px 35px rgba(0, 49, 89, 0.1);
+            --contact-shadow-hover: 0 20px 40px rgba(0, 49, 89, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Contact Hero Section */
+        .contact-hero-section {
+            background: var(--brand-gradient);
+            color: white;
+            padding: 120px 0 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="contact-pattern" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23contact-pattern)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .contact-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #b3d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            .contact-main-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Contact Methods Section */
+        .contact-methods-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(0, 49, 89, 0.02) 0%, rgba(0, 74, 122, 0.02) 100%);
+        }
+
+        .contact-method-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--contact-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 49, 89, 0.05);
+        }
+
+        .contact-method-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 0;
+            height: 4px;
+            background: var(--brand-gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .contact-method-card:hover::before {
+            width: 80px;
+        }
+
+        .contact-method-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--contact-shadow-hover);
+        }
+
+        .contact-method-icon {
+            font-size: 3rem;
+            color: var(--brand-primary);
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method-card:hover .contact-method-icon {
+            transform: scale(1.1);
+            color: var(--brand-secondary);
+        }
+
+        .contact-method-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-method-info {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .contact-method-link {
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method-link:hover {
+            color: var(--brand-secondary);
+            text-decoration: underline;
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            padding: 10px 0;
+            background: white;
+        }
+
+        .contact-form-container {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: var(--contact-shadow);
+            border: 1px solid rgba(0, 49, 89, 0.05);
+        }
+
+        .contact-section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .contact-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--brand-gradient);
+            border-radius: 2px;
+        }
+
+        .contact-form-group {
+            margin-bottom: 25px;
+        }
+
+        .contact-form-label {
+            font-weight: 600;
+            color: var(--brand-primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .contact-form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e6ed;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+        }
+
+        .contact-form-control:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 49, 89, 0.1);
+        }
+
+        .contact-form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-submit-btn {
+            background: var(--brand-gradient);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 49, 89, 0.3);
+        }
+
+        .contact-submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Map Section */
+        .contact-map-section {
+            padding: 0;
+            background: var(--brand-light);
+        }
+
+        .contact-map-container {
+            height: 100%;
+            background: var(--brand-gradient);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .contact-map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 15px; /* চাইলে inherit ও করা যাবে */
+            display: block; /* iframe এ নিচে gap রোধ করতে */
+        }
+
+
+        /* Office Info Section */
+        .contact-office-section {
+            padding: 80px 0;
+            background: var(--brand-light);
+        }
+
+        .contact-office-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--contact-shadow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 49, 89, 0.05);
+        }
+
+        .contact-office-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--contact-shadow-hover);
+        }
+
+        .contact-office-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin-bottom: 20px;
+        }
+
+        .contact-office-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .contact-office-icon {
+            color: var(--brand-primary);
+            margin-right: 15px;
+            margin-top: 3px;
+            font-size: 1.1rem;
+        }
+
+        .contact-office-text {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Social Media Section */
+        .contact-social-section {
+            padding: 60px 0;
+            background: white;
+            text-align: center;
+        }
+
+        .contact-social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--brand-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-primary);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--brand-gradient);
+            transform: scale(0);
+            transition: all 0.3s ease;
+            border-radius: 50%;
+        }
+
+        .contact-social-link:hover::before {
+            transform: scale(1);
+        }
+
+        .contact-social-link:hover {
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 49, 89, 0.2);
+        }
+
+        .contact-social-link i {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* FAQ Section */
+        .contact-faq-section {
+            padding: 10px 0;
+            background: linear-gradient(135deg, rgba(0, 49, 89, 0.02) 0%, rgba(0, 74, 122, 0.02) 100%);
+        }
+
+        .contact-accordion-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--contact-shadow);
+            border: 1px solid rgba(0, 49, 89, 0.05);
+            overflow: hidden;
+        }
+
+        .contact-accordion-header {
+            padding: 25px 30px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .contact-accordion-header:hover {
+            background: rgba(0, 49, 89, 0.02);
+        }
+
+        .contact-accordion-title {
+            font-weight: 600;
+            color: var(--brand-primary);
+            margin: 0;
+            padding-right: 40px;
+        }
+
+        .contact-accordion-icon {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--brand-primary);
+            transition: all 0.3s ease;
+        }
+
+        .contact-accordion-content {
+            padding: 0 30px 25px 30px;
+            color: #666;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .contact-accordion-item.active .contact-accordion-icon {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .contact-accordion-item.active .contact-accordion-content {
+            display: block;
+        }
+
+        /* CTA Section */
+        .contact-cta-section {
+            background: var(--brand-gradient);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: contact-move 20s linear infinite;
+        }
+
+        @keyframes contact-move {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .contact-cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-cta-btn {
+            background: white;
+            color: var(--brand-primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+            display: inline-block;
+        }
+
+        .contact-cta-btn:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .contact-form-container {
+                padding: 30px 20px;
+            }
+            
+            .contact-social-links {
+                gap: 15px;
+            }
+            
+            .contact-social-link {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Loading Animation */
+        .contact-loading {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .contact-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: contact-spin 1s linear infinite;
+        }
+
+        @keyframes contact-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+    <!-- Contact Hero Section -->
+    <section class="contact-hero-section">
+        <div class="contact-hero-content">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mx-auto text-center">
+                        {% if banner%}
+                            <h1 class="contact-main-title" data-aos="fade-up">{{banner.banner_title}}</h1>
+                            <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">{{banner.banner_description}}</p>
+                        {%else%}
+                            <p>please insert data in database</p>
+                        {%endif%}
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            <a href="#contact-form" class="contact-cta-btn m-3">Send Message</a>
+                            <a href="#contact-office" class="btn btn-outline-light ">Visit Our Office</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods Section -->
+    <section class="contact-methods-section">
+        <div class="container">
+            <div class="row g-4">
+                {% if contacts %}
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-method-card">
+                        <div class="contact-method-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4 class="contact-method-title">Call Us</h4>
+                        <p class="contact-method-info">Available 24/7 for urgent queries</p>
+                        <a href="tel:{{contacts.phone_number}}" class="contact-method-link">{{contacts.phone_number}}</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="contact-method-card">
+                        <div class="contact-method-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h4 class="contact-method-title">WhatsApp</h4>
+                        <p class="contact-method-info">Quick responses via WhatsApp</p>
+                        <a href="{{contacts.whatsapp_link}}" class="contact-method-link" target="_blank">Chat Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="contact-method-card">
+                        <div class="contact-method-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4 class="contact-method-title">Email Us</h4>
+                        <p class="contact-method-info">Detailed queries and support</p>
+                        <a href="mailto:{{contacts.email}}" class="contact-method-link">Send Email</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="contact-method-card">
+                        <div class="contact-method-icon">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <h4 class="contact-method-title">Telegram</h4>
+                        <p class="contact-method-info">Instant messaging support</p>
+                        <a href="{{contacts.telegram_link}}" class="contact-method-link" target="_blank">Message Us</a>
+                    </div>
+                </div>
+                {%else%}
+                <p>here contact method will appear soon</p>
+                {%endif%}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section" id="contact-form">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form-container" data-aos="fade-up">
+                        <div class="text-center mb-5">
+                            <h2 class="contact-section-title">Send Us a Message</h2>
+                            <p class="text-muted">Fill out the form below and we'll get back to you within 24 hours</p>
+                        </div>
+                        <form id="contactForm" class="contact-form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="contact-form-group">
+                                        <label for="firstName" class="contact-form-label">
+                                            <i class="fas fa-user me-2"></i>Full Name *
+                                        </label>
+                                        <input type="text" id="firstName" name="firstName" class="contact-form-control" placeholder="Type your name.." required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="contact-form-group">
+                                        <label for="lastName" class="contact-form-label">
+                                            <i class="fas fa-user me-2"></i>Social Media Profile Link *
+                                        </label>
+                                        <input type="text" id="lastName" name="lastName" class="contact-form-control" placeholder="facebook,whatsapp or instagram etc.." required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="contact-form-group">
+                                        <label for="email" class="contact-form-label">
+                                            <i class="fas fa-envelope me-2"></i>Email Address *
+                                        </label>
+                                        <input type="email" id="email" name="email" class="contact-form-control" placeholder="Type your email.." required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="contact-form-group">
+                                        <label for="phone" class="contact-form-label">
+                                            <i class="fas fa-phone me-2"></i>Phone Number
+                                        </label>
+                                        <input type="tel" id="phone" name="phone" class="contact-form-control" placeholder="phone with country code..">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="contact-form-group">
+                                <label for="subject" class="contact-form-label">
+                                    <i class="fas fa-tag me-2"></i>Subject *
+                                </label>
+                                <select id="subject" name="subject" class="contact-form-control" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="course-inquiry">Course Inquiry</option>
+                                    <option value="technical-support">Technical Support</option>
+                                    <option value="career-guidance">Career Guidance</option>
+                                    <option value="partnership">Partnership Opportunity</option>
+                                    <option value="certification">Certification Questions</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <!-- Hidden input field -->
+                                <div id="other-subject-box" style="display: none; margin-top:10px;">
+                                    <input type="text" id="other-subject" name="other_subject" 
+                                        placeholder="Please specify your Inquiry shortly" 
+                                        class="contact-form-control">
+                                </div>
+                            </div>
+                            <div class="contact-form-group">
+                                <label for="message" class="contact-form-label">
+                                    <i class="fas fa-comment me-2"></i>Message *
+                                </label>
+                                <textarea id="message" name="message" class="contact-form-control contact-form-textarea" placeholder="Tell us more about how we can help you..." required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="contact-submit-btn">
+                                    <span class="btn-text">Send Message</span>
+                                    <div class="contact-loading">
+                                        <div class="contact-spinner"></div>
+                                    </div>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Information Section -->
+    <section class="contact-office-section" id="contact-office">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-right">
+                    <div class="contact-office-card">
+                        <h3 class="contact-office-title">
+                            <i class="fas fa-building me-3"></i>Our Office
+                        </h3>
+                        {% if office_info %}
+                            <div class="contact-office-detail">
+                                <i class="fas fa-user contact-office-icon"></i>
+                                <div class="contact-office-text">
+                                    <strong>{{office_info.officer_name}}</strong><br>
+                                    {{office_info.officer_designation}}
+                                </div>
+                            </div>
+                            {%if addresses%}
+                                <div class="contact-office-detail">
+                                    <i class="fas fa-map-marker-alt contact-office-icon"></i>
+                                    <div class="contact-office-text">
+                                        
+                                        {%for address in addresses%}
+                                            <div>{{address}}</div>
+                                        {%endfor%}
+                                    </div>
+                                </div>
+                            {%endif%}
+                            {%if contacts %}
+                            <div class="contact-office-detail">
+                                <i class="fas fa-phone contact-office-icon"></i>
+                                <div class="contact-office-text">
+                                    
+                                        <strong>{{contacts.phone_number}}</strong><br>
+                                        <small>Available on WhatsApp, IMO, Telegram</small>
+                                    
+                                </div>
+                            </div>
+                            {%endif%}
+                            {%if contacts %}
+                            <div class="contact-office-detail">
+                                <i class="fas fa-envelope contact-office-icon"></i>
+                                <div class="contact-office-text">
+                                    {{contacts.email}}
+                                </div>
+                            </div>
+                            {%endif%}
+                            {%if office_hour %}
+                            <div class="contact-office-detail">
+                                <i class="fas fa-clock contact-office-icon"></i>
+                                <div class="contact-office-text">
+                                    <strong>Office Hours:</strong><br>
+                                    {%for office in office_hour%}
+                                            <div>{{office}}</div>
+                                    {%endfor%}
+                                </div>
+                            </div>
+                            {%endif%}
+                            {%else%}
+                            <p>Office info will appear soon.</p>
+                        {%endif%}
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6" data-aos="fade-left">
+                    <div class="contact-map-container">
+                        {{office_info.google_map_location_link|safe}}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="contact-social-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-4" data-aos="fade-up">
+                    <h3 class="contact-section-title">Connect With Us</h3>
+                    <p class="text-muted">Follow us on social media for updates and marine engineering insights</p>
+                </div>
+            </div>
+            {% if contacts %}
+                <div class="contact-social-links" data-aos="fade-up" data-aos-delay="200">
+                    {%if contacts.facebook_link %}
+                        <a href="{{contacts.facebook_link}}" class="contact-social-link" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    {%endif%}
+                    {%if contacts.linkedin_link %}
+                        <a href="{{contacts.linkedin_link}}" class="contact-social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    {%endif%}
+                    {%if contacts.youtube_link %}
+                        <a href="{{contacts.youtube_link}}" class="contact-social-link" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    {%endif%}
+                    {%if contacts.twitter_link %}
+                        <a href="{{contacts.twitter_link}}" class="contact-social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    {%endif%}
+                    {%if contacts.instagram_link %}
+                        <a href="{{contacts.instagram_link}}" class="contact-social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    {%endif%}
+                    {%if contacts.whatsapp_link %}
+                        <a href="{{contacts.whatsapp_link}}" class="contact-social-link" title="WhatsApp" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    {%endif%}
+                    {%if contacts.telegram_link %}
+                        <a href="{{contacts.telegram_link}}" class="contact-social-link" title="Telegram" target="_blank">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    {%endif%}
+                </div>
+                {%else%}
+                <p>all social media link will appear here soon</p>
+            {%endif%}
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="contact-faq-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="text-center mb-5" data-aos="fade-up">
+                        <h2 class="contact-section-title">Frequently Asked Questions</h2>
+                        <p class="text-muted">Quick answers to common questions</p>
+                    </div>
+                    {% if faqs %}
+                        <div class="contact-faq-list">
+                            {% for faq in faqs %}
+                                <div class="contact-accordion-item" data-aos="fade-up" data-aos-delay="300">
+                                    <div class="contact-accordion-header">
+                                        <h5 class="contact-accordion-title">{{faq.question}}</h5>
+                                        <i class="fas fa-chevron-down contact-accordion-icon"></i>
+                                    </div>
+                                    <div class="contact-accordion-content">
+                                        {{faq.answer}}
+                                    </div>
+                                </div>
+                            {%endfor%}
+                            
+                        </div>
+                        {%else%}
+                        <p>all faq and answer coming soon</p>
+                    {%endif%}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="contact-cta-section">
+        <div class="contact-cta-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h2 class="display-4 fw-bold mb-4" data-aos="fade-up">Ready to Start Your Journey?</h2>
+                        <p class="lead mb-5" data-aos="fade-up" data-aos-delay="200">Don't wait to advance your marine engineering career. Get in touch with us today and let's navigate your professional future together.</p>
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            <a href="#contact-form" class="contact-cta-btn me-3">Send Message</a>
+                            {%if contacts%}
+                            <a href="tel:{{contacts.phone_number}}" class="btn btn-outline-light">Call Now</a>
+                            {%endif%}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% endblock %}
+
+{% block js_extra %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- for phone number input -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-quart',
+            once: true,
+            offset: 100
+        });
+
+        // Phone number initialization
+        const phoneInput = document.querySelector("#phone");
+        const iti = window.intlTelInput(phoneInput, {
+            initialCountry: "bd",
+            preferredCountries: ['bd', 'in', 'us', 'gb'],
+            separateDialCode: true,
+            utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
+        });
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'info'} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 400px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);';
+            notification.innerHTML = `
+                <strong>${type === 'success' ? '✓ Success!' : type === 'error' ? '✗ Error!' : 'ℹ Info'}</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Email Validation
+        function isValidEmail(email) {
+            const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return emailRegex.test(email);
+        }
+
+        // Form Field Validation
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+            let errorMessage = '';
+
+            // Required field check
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+                errorMessage = 'this field is rquired';
+            }
+            
+            // Email validation
+            if (field.type === 'email' && value && !isValidEmail(value)) {
+                isValid = false;
+                errorMessage = 'write valid email';
+            }
+            
+            // Phone validation
+            if (field.id === 'phone' && value && !iti.isValidNumber()) {
+                isValid = false;
+                errorMessage = 'write valid phone number';
+            }
+            
+            // Name validation (minimum 2 characters)
+            if (field.id === 'name' && value && value.length < 2) {
+                isValid = false;
+                errorMessage = 'name must be greater than 2 characters';
+            }
+            
+            // Message validation (minimum 10 characters)
+            if (field.id === 'message' && value && value.length < 10) {
+                isValid = false;
+                errorMessage = 'message must be greater than 10 characters';
+            }
+
+            // Visual feedback
+            if (!isValid) {
+                field.style.borderColor = '#dc3545';
+                field.style.backgroundColor = '#fff5f5';
+                
+                // Show error message
+                let errorDiv = field.nextElementSibling;
+                if (!errorDiv || !errorDiv.classList.contains('error-message')) {
+                    errorDiv = document.createElement('div');
+                    errorDiv.className = 'error-message';
+                    errorDiv.style.cssText = 'color: #dc3545; font-size: 0.875rem; margin-top: 0.25rem;';
+                    field.parentNode.insertBefore(errorDiv, field.nextSibling);
+                }
+                errorDiv.textContent = errorMessage;
+            } else {
+                field.style.borderColor = '#28a745';
+                field.style.backgroundColor = '';
+                
+                // Remove error message
+                const errorDiv = field.nextElementSibling;
+                if (errorDiv && errorDiv.classList.contains('error-message')) {
+                    errorDiv.remove();
+                }
+            }
+
+            return isValid;
+        }
+
+        // Validate entire form
+        function validateContactForm() {
+            const form = document.getElementById('contactForm');
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!validateField(field)) {
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Real-time validation on blur
+        document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea').forEach(field => {
+            field.addEventListener('blur', function() {
+                validateField(this);
+            });
+            
+            field.addEventListener('focus', function() {
+                this.style.borderColor = 'var(--brand-primary, #007bff)';
+                this.style.backgroundColor = '';
+            });
+            
+            // Clear error on input
+            field.addEventListener('input', function() {
+                if (this.style.borderColor === 'rgb(220, 53, 69)') {
+                    this.style.borderColor = '';
+                    const errorDiv = this.nextElementSibling;
+                    if (errorDiv && errorDiv.classList.contains('error-message')) {
+                        errorDiv.remove();
+                    }
+                }
+            });
+        });
+
+        // Contact Form Submission with Backend Integration
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!validateContactForm()) {
+                showNotification('please fill up the all required filed', 'error');
+                return;
+            }
+            
+            const submitBtn = this.querySelector('.contact-submit-btn');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const loading = submitBtn.querySelector('.contact-loading');
+            
+            // Show loading state
+            btnText.style.opacity = '0';
+            loading.style.display = 'block';
+            submitBtn.disabled = true;
+
+            // Collect form data "other"
+            let subjectValue = document.getElementById('subject').value;
+
+            // Check if subject is "other"
+            if (subjectValue === "other") {
+                subjectValue = document.getElementById('other-subject').value.trim();
+            }
+            
+            // Collect form data
+            const formData = {
+                name: document.getElementById('firstName').value.trim(),
+                social_profile_link: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: iti.getNumber(), // Get full international number
+                subject: subjectValue,
+                message: document.getElementById('message').value.trim(),
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                // Send data to backend using Fetch API
+                // আপনার backend API URL এখানে দিন
+                const response = await fetch('/api/contact_form_save/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        "X-CSRFToken": "{{ csrf_token }}"
+                        // যদি authentication প্রয়োজন হয়
+                        // 'Authorization': 'Bearer YOUR_TOKEN'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                // Check if response is ok
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                // Success handling
+                loading.style.display = 'none';
+                btnText.style.opacity = '1';
+                btnText.textContent = 'message send successfully!';
+                submitBtn.style.background = '#28a745';
+                
+                showNotification(
+                    'Thanks! We have received your message. We will reach you within 24 hours.',
+                    'success'
+                );
+                
+                // Reset form after 2 seconds
+                setTimeout(() => {
+                    this.reset();
+                    btnText.textContent = 'send message';
+                    submitBtn.style.background = '';
+                    submitBtn.disabled = false;
+                    
+                    // Reset phone input
+                    iti.setNumber('');
+                    
+                    // Clear all validation styles
+                    document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea').forEach(field => {
+                        field.style.borderColor = '';
+                        field.style.backgroundColor = '';
+                    });
+                }, 2000);
+                
+            } catch (error) {
+                // Error handling
+                console.error('Form submission error:', error);
+                
+                loading.style.display = 'none';
+                btnText.style.opacity = '1';
+                submitBtn.disabled = false;
+                
+                showNotification(
+                    'sorry! something went wrong। please try again।',
+                    'error'
+                );
+            }
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.contact-accordion-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const item = this.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.contact-accordion-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active', !isActive);
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Copy to clipboard functionality
+        function copyToClipboard(text, element) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = element.textContent;
+                element.textContent = 'copied!';
+                element.style.color = '#28a745';
+                
+                setTimeout(() => {
+                    element.textContent = originalText;
+                    element.style.color = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Copy failed:', err);
+                showNotification('problem to copy message', 'error');
+            });
+        }
+
+        // Add copy functionality to contact info
+        document.querySelectorAll('.contact-method-link').forEach(link => {
+            if (link.href.startsWith('tel:') || link.href.startsWith('mailto:')) {
+                link.addEventListener('click', function(e) {
+                    if (e.ctrlKey || e.metaKey) {
+                        e.preventDefault();
+                        const text = this.textContent.trim();
+                        copyToClipboard(text, this);
+                    }
+                });
+                
+                link.title = 'Click to contact, Ctrl+Click to copy';
+            }
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.contact-hero-section');
+            if (hero) {
+                const speed = scrolled * 0.3;
+                hero.style.transform = `translateY(${speed}px)`;
+            }
+        });
+
+        // Interactive hover effects
+        document.querySelectorAll('.contact-method-card, .contact-office-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+                this.style.transition = 'all 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // Page load animation
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+    <!-- select other -->
+    <script>
+        document.getElementById("subject").addEventListener("change", function () {
+            var otherBox = document.getElementById("other-subject-box");
+            if (this.value === "other") {
+                otherBox.style.display = "block";
+            } else {
+                otherBox.style.display = "none";
+            }
+        });
+    </script>
+{% endblock %}

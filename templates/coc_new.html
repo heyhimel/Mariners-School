@@ -1,0 +1,1069 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <meta name="description" content="">
+    <title>COC Services - Marine Engineers Hub</title>
+    
+    <style>
+        :root {
+            --brand: #003159;
+            --brand-hover: #004a7a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
+            color: white;
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><path d="M0 150 Q300 100, 600 150 T1200 150" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .lead {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .btn-brand {
+            background-color:var(--brand);
+            color:  white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-brand:hover {
+            background-color: #f0f0f0;
+            color: var(--brand);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Service Cards */
+        .card-brand {
+            background: var(--brand);
+            color: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .card-brand:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 49, 89, 0.2);
+            border-color: var(--brand);
+        }
+
+        .card-brand .card-title {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card-brand .card-text {
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* See More/Less Button */
+        .btn-see-more {
+            background-color: var(--brand);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-see-more:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 49, 89, 0.3);
+        }
+
+        #btnIcon {
+            display: inline-block;
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-see-more.expanded #btnIcon {
+            transform: rotate(180deg);
+        }
+
+        /* Hide cards initially */
+        .service-card {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .service-card.visible {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Exam Support Section */
+        .exam-support {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .exam-infographic-container {
+            position: relative;
+        }
+
+        .exam-infographic {
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .exam-infographic:hover {
+            transform: scale(1.02);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .contact-form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-primary {
+            color: var(--brand);
+        }
+
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label,
+        .form-floating > .form-select ~ label {
+            color: var(--brand);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 0.25rem rgba(0, 49, 89, 0.15);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--brand);
+            border-color: var(--brand);
+        }
+
+        .services-checklist {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        .btn-submit {
+            background-color: var(--brand);
+            color: white;
+            border: none;
+            padding: 14px 50px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .process-info {
+            border-left: 4px solid white;
+            margin-bottom: 25px;
+        }
+
+        .process-info a {
+            transition: all 0.3s ease;
+        }
+
+        .process-info a:hover {
+            opacity: 0.9;
+        }
+
+        .alert {
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0 50px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-form-container {
+                padding: 25px;
+            }
+
+            .services-checklist {
+                padding: 15px;
+            }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <!-- Django Template Variables -->
+         {% if banner %}
+        <h1 class="display-5 fw-bold mb-3">{{banner.banner_title}}</h1>
+        <p class="lead mx-auto" style="max-width: 820px;">
+        {{banner.banner_description}}
+        </p>
+        {%else%}
+        <h1 class="display-5 fw-bold mb-3">Professional COC Certification Services</h1>
+        <p class="lead mx-auto" style="max-width: 820px;">
+            Get expert guidance and comprehensive support for your Certificate of Competency examinations. Our experienced maritime professionals are here to help you succeed.
+        </p>
+        {% endif %}
+        <button onclick="scrollToContact()" class="btn btn-brand">
+            <i class="fas fa-paper-plane me-2"></i>Get Services
+        </button>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-4" style="color: var(--brand);">Our COC Services</h2>
+        <div class="row g-4" id="servicesContainer">
+            <!-- Service Cards (Demo Data - Replace with Django loop) -->
+            {% if services %}    
+                <!--for Django Template --> 
+                {% for service in services %}
+                <div class="col-12 col-md-6 col-lg-4 service-card" data-index="{{ forloop.counter0 }}" onclick="scrollToContact()">
+                    <div class="card card-brand h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ service.name }}</h5>
+                            <p class="card-text">{{ service.description }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {%else%}
+            <div class="col-12 col-md-6 col-lg-4 service-card visible" data-index="0" onclick="scrollToContact()">
+                <div class="card card-brand h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Class 3/5 COC Guidance</h5>
+                        <p class="card-text">Complete preparation support for Class 3/5 Certificate of Competency examinations with experienced mentors.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 service-card visible" data-index="1" onclick="scrollToContact()">
+                <div class="card card-brand h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Class 2 COC Support</h5>
+                        <p class="card-text">Expert assistance for Class 2 COC exams including study materials, mock tests, and personalized coaching.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 service-card visible" data-index="2" onclick="scrollToContact()">
+                <div class="card card-brand h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Class 1 COC Mentorship</h5>
+                        <p class="card-text">Advanced preparation for Class 1 COC with comprehensive study plans and one-on-one mentorship sessions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 service-card" data-index="3" onclick="scrollToContact()">
+                <div class="card card-brand h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Electrical Engineer COC</h5>
+                        <p class="card-text">Specialized guidance for Electrical Engineer Certificate of Competency examinations and requirements.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 service-card" data-index="4" onclick="scrollToContact()">
+                <div class="card card-brand h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Oral Exam Preparation</h5>
+                        <p class="card-text">Intensive oral examination practice with mock sessions, common questions, and expert feedback.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 service-card" data-index="5" onclick="scrollToContact()">
+                <div class="card card-brand h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Interview Assistance</h5>
+                        <p class="card-text">Professional support for maritime job interviews, including preparation strategies and mock interviews.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 service-card" data-index="6" onclick="scrollToContact()">
+                <div class="card card-brand h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">STCW Training Support</h5>
+                        <p class="card-text">Guidance for STCW certification requirements, course selection, and training completion.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 service-card" data-index="7" onclick="scrollToContact()">
+                <div class="card card-brand h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Document Preparation</h5>
+                        <p class="card-text">Assistance with preparing and organizing all necessary documents for COC applications.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 service-card" data-index="8" onclick="scrollToContact()">
+                <div class="card card-brand h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Problem Solving Consultation</h5>
+                        <p class="card-text">Expert consultation for specific maritime engineering problems and technical challenges.</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- See More/Less Button -->
+        <div class="text-center mt-4" id="toggleBtnContainer">
+            <button class="btn btn-see-more" id="toggleBtn" onclick="toggleCards()">
+                <span id="btnText">See More</span>
+                <span id="btnIcon">▼</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Exam & Assessment Support -->
+<section class="mt-2 py-5">
+    <div class="container">
+        {% if extra_info %}
+        <h2 class="fw-bold mb-3" style="color: var(--brand);">{{extra_info.section_name}}</h2>
+        
+        <!-- Main Content Row -->
+        <div class="row d-flex align-items-center justify-content-center">
+            <!-- Left Side - Text Content -->
+            <div class="col-12 col-lg-6 col-md-6 mb-4 mb-lg-0">
+                <div class="exam-support">
+                <p class="mb-0" id="examText">
+                    {{ extra_info.description }}
+                </p>
+                </div>
+                
+                <!-- Optional helper bullets -->
+                <div class="row mt-4">
+                <div class="col-12">
+                    <ul class="">
+                        {%for item in extra_info_bullet%}
+                            <li class="p-2">{{item}}</li>
+                        {%endfor%}
+                    </ul>
+                </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Infographic Image -->
+            <div class="col-12 col-lg-6 col-md-6">
+                <div class="exam-infographic-container">
+                <img 
+                    src="{{ extra_info.infographic_image.url }}" 
+                    alt="Exam & Assessment Support Infographic" 
+                    class="img-fluid rounded shadow-sm exam-infographic"
+                    loading="lazy">
+                <!-- Optional: Image caption -->
+                <div class="text-center mt-2">
+                    <small class="text-muted">Comprehensive Exam Support Services</small>
+                </div>
+                </div>
+            </div>
+        </div>
+        {%else%}
+        <h2 class="fw-bold mb-4" style="color: var(--brand);">Exam & Assessment Support</h2>
+        
+        <!-- Main Content Row -->
+        <div class="row d-flex align-items-center justify-content-center">
+            <!-- Left Side - Text Content -->
+            <div class="col-12 col-lg-6 col-md-6 mb-4 mb-lg-0">
+                <div class="exam-support">
+                    <p class="mb-3">
+                        Our comprehensive exam and assessment support program is designed to help maritime professionals succeed in their Certificate of Competency examinations. We provide personalized study plans, expert guidance, and extensive resources tailored to your specific needs.
+                    </p>
+                    <p class="mb-0">
+                        With years of experience in maritime education and training, our team understands the challenges you face and offers practical solutions to help you achieve your career goals.
+                    </p>
+                </div>
+                
+                <!-- Helper bullets -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <ul class="list-unstyled">
+                            <li class="p-2"><i class="fas fa-check-circle text-success me-2"></i>Personalized study schedules and learning plans</li>
+                            <li class="p-2"><i class="fas fa-check-circle text-success me-2"></i>Access to comprehensive study materials and resources</li>
+                            <li class="p-2"><i class="fas fa-check-circle text-success me-2"></i>Regular mock tests and performance assessments</li>
+                            <li class="p-2"><i class="fas fa-check-circle text-success me-2"></i>One-on-one mentoring sessions with experts</li>
+                            <li class="p-2"><i class="fas fa-check-circle text-success me-2"></i>24/7 support for your queries and doubts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Infographic Image -->
+            <div class="col-12 col-lg-6 col-md-6">
+                <div class="exam-infographic-container">
+                    <img 
+                        src="https://source.unsplash.com/3tYZjGSBwbk" 
+                        alt="Exam & Assessment Support Infographic" 
+                        class="img-fluid rounded shadow-sm exam-infographic"
+                        loading="lazy">
+                    <!-- Image caption -->
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Comprehensive Exam Support Services</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {%endif%}
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section id="contact-form" class="contact-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="contact-form-container">
+                    <div class="text-center mb-4">
+                        <h2 class="mb-3" style="color: var(--brand);">Get Professional COC Assistance</h2>
+                        <p class="text-muted">Ready to advance your maritime career? Fill out the form below and our experts will contact you within 24 hours.</p>
+                    </div>
+
+                    <div class="process-info p-3" style="background-color: var(--brand); border-radius: 8px;">
+                        <h5 class="mb-2">
+                            <a class="text-decoration-none d-flex align-items-center" 
+                               data-bs-toggle="collapse" 
+                               href="#howItWorks" 
+                               role="button" 
+                               aria-expanded="false" 
+                               aria-controls="howItWorks"
+                               style="color: white; cursor: pointer;">
+                                <i class="fas fa-info-circle me-2"></i>Click to see how this form works
+                            </a>
+                        </h5>
+                        
+                        <div class="collapse text-white" id="howItWorks">
+                            <p class="mb-2 mt-3"><strong>1.</strong> Fill out this form with your specific needs</p>
+                            <p class="mb-2"><strong>2.</strong> Our maritime experts will review your requirements</p>
+                            <p class="mb-0"><strong>3.</strong> We'll contact you within 24 hours with personalized guidance</p>
+                        </div>
+                    </div>
+
+                    <form id="cocContactForm" novalidate>
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="fullName" placeholder="Full Name" required>
+                                    <label for="fullName">Full Name *</label>
+                                    <div class="invalid-feedback">
+                                        Please provide your full name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="email" placeholder="Email Address" required>
+                                    <label for="email">Email Address *</label>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid email address.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <select class="form-select" id="contactPlatform" aria-label="Select platform" required>
+                                        <option value="" selected disabled>Choose a platform</option>
+                                        <option value="phone">Phone</option>
+                                        <option value="whatsapp">WhatsApp</option>
+                                        <option value="telegram">Telegram</option>
+                                        <option value="twitter">Twitter/X</option>
+                                        <option value="viber">Viber</option>
+                                        <option value="signal">Signal</option>
+                                    </select>
+                                    <label for="contactPlatform">Contact Platform *</label>
+                                    <div class="invalid-feedback">
+                                        Please select a contact platform.
+                                    </div>
+                                </div>
+                                <!-- Contact Input (shows after platform selection) -->
+                                <div class="mt-2 d-none" id="contactInputWrapper">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control" id="phone" placeholder="Enter your contact" required>
+                                        <label for="phone" id="contactLabel">Enter Contact *</label>
+                                        <div class="invalid-feedback">
+                                            Please provide your contact number or username.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="socialMedia" placeholder="Social Media Profile (Optional)">
+                                    <label for="socialMedia">Social Media Profile Link (Optional)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="department" class="form-label brand-primary fw-semibold">Department *</label>
+                                <select class="form-select" id="department" required>
+                                    <option value="">Choose your department</option>
+                                    <option value="deck">Deck</option>
+                                    <option value="engine">Engine</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select your department.
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+                                    <label for="subject">Subject of your inquiry *</label>
+                                    <div class="invalid-feedback">
+                                        Please provide a subject for your inquiry.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label brand-primary fw-semibold">Services You Need (Select all that apply) *</label>
+                            <div class="services-checklist">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="class3-5-coc" id="class3-5">
+                                            <label class="form-check-label" for="class3-5">
+                                                Class 3/5 COC Guidance
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="class2-coc" id="class2">
+                                            <label class="form-check-label" for="class2">
+                                                Class 2 COC Support
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="class1-coc" id="class1">
+                                            <label class="form-check-label" for="class1">
+                                                Class 1 COC Mentorship
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="electrical-engineer" id="electrical">
+                                            <label class="form-check-label" for="electrical">
+                                                Electrical Engineer COC
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="oral-exam" id="oralExam">
+                                            <label class="form-check-label" for="oralExam">
+                                                Oral Exam Preparation
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="interview-assistance" id="interview">
+                                            <label class="form-check-label" for="interview">
+                                                Interview Assistance
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="stcw-training" id="stcw">
+                                            <label class="form-check-label" for="stcw">
+                                                STCW Training Support
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="problem-solving" id="problemSolving">
+                                            <label class="form-check-label" for="problemSolving">
+                                                Problem Solving & Consultation
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="certificate-issue" id="certificate">
+                                            <label class="form-check-label" for="certificate">
+                                                Certificate Issue Support
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input service-checkbox" type="checkbox" value="others" id="document">
+                                            <label class="form-check-label" for="document">
+                                                Others
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback d-block" id="servicesError" style="display: none !important;">
+                                Please select at least one service.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-floating">
+                                <textarea class="form-control" id="message" placeholder="Message" style="height: 120px" required></textarea>
+                                <label for="message">Detailed Message *</label>
+                                <div class="invalid-feedback">
+                                    Please provide details about your requirements.
+                                </div>
+                            </div>
+                            <small class="text-muted">Please describe and share your current problem, situation and specific needs in detail.</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit" id="submitBtn">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Request
+                        </button>
+
+                        <div class="alert alert-success mt-3" id="successAlert" style="display: none;">
+                            <i class="fas fa-check-circle me-2"></i>
+                            Thank you! Your request has been submitted successfully. We'll contact you within 24 hours.
+                        </div>
+
+                        <div class="alert alert-danger mt-3" id="errorAlert" style="display: none;">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            Please fill in all required fields correctly.
+                        </div>
+
+                        <div class="alert alert-danger mt-3" id="responseMsg" style="display: none;"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 text-center bg-white">
+    <div class="container">
+        <h3 class="fw-bold mb-3" style="color: var(--brand);">Ready to take the next step?</h3>
+        <p class="mb-4">Get personalized guidance for your COC journey and exam preparation.</p>
+        <button onclick="scrollToContact()" class="btn btn-brand">
+            <i class="fas fa-paper-plane me-2"></i>Contact us
+        </button>
+    </div>
+</section>
+
+
+{% endblock %}
+
+{% block js_extra %}
+<script>
+    // Scroll to Contact Form
+    function scrollToContact() {
+        const contactSection = document.getElementById('contact-form');
+        if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // Toggle Service Cards (See More/Less)
+    let isExpanded = false;
+    const visibleCount = 3; // Show first 3 cards initially
+
+    function toggleCards() {
+        const cards = document.querySelectorAll('.service-card');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        
+        isExpanded = !isExpanded;
+        
+        cards.forEach((card, index) => {
+            if (index < visibleCount) {
+                card.classList.add('visible');
+            } else {
+                if (isExpanded) {
+                    card.classList.add('visible');
+                } else {
+                    card.classList.remove('visible');
+                }
+            }
+        });
+        
+        if (isExpanded) {
+            btnText.textContent = 'See Less';
+            toggleBtn.classList.add('expanded');
+        } else {
+            btnText.textContent = 'See More';
+            toggleBtn.classList.remove('expanded');
+        }
+    }
+
+    // Contact Platform Selection Handler
+    document.getElementById('contactPlatform').addEventListener('change', function() {
+        const contactInputWrapper = document.getElementById('contactInputWrapper');
+        const contactLabel = document.getElementById('contactLabel');
+        const phoneInput = document.getElementById('phone');
+        
+        if (this.value) {
+            contactInputWrapper.classList.remove('d-none');
+            
+            // Update label and placeholder based on platform
+            switch(this.value) {
+                case 'phone':
+                    contactLabel.textContent = 'Phone Number *';
+                    phoneInput.placeholder = '+880 1234567890';
+                    phoneInput.type = 'tel';
+                    break;
+                case 'whatsapp':
+                    contactLabel.textContent = 'WhatsApp Number *';
+                    phoneInput.placeholder = '+880 1234567890';
+                    phoneInput.type = 'tel';
+                    break;
+                case 'telegram':
+                    contactLabel.textContent = 'Telegram Username/Number *';
+                    phoneInput.placeholder = '@username or phone';
+                    phoneInput.type = 'text';
+                    break;
+                case 'twitter':
+                    contactLabel.textContent = 'Twitter/X Username *';
+                    phoneInput.placeholder = '@username';
+                    phoneInput.type = 'text';
+                    break;
+                case 'viber':
+                    contactLabel.textContent = 'Viber Number *';
+                    phoneInput.placeholder = '+880 1234567890';
+                    phoneInput.type = 'tel';
+                    break;
+                case 'signal':
+                    contactLabel.textContent = 'Signal Number *';
+                    phoneInput.placeholder = '+880 1234567890';
+                    phoneInput.type = 'tel';
+                    break;
+            }
+        }
+    });
+
+    // Form Validation and Submission
+    document.getElementById('cocContactForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Get Bootstrap validation
+        const form = e.target;
+        let isValid = true;
+        
+        // Clear previous alerts
+        document.getElementById('successAlert').style.display = 'none';
+        document.getElementById('errorAlert').style.display = 'none';
+        document.getElementById('responseMsg').style.display = 'none';
+        
+        // Validate required fields
+        const fullName = document.getElementById('fullName');
+        const email = document.getElementById('email');
+        const contactPlatform = document.getElementById('contactPlatform');
+        const phone = document.getElementById('phone');
+        const department = document.getElementById('department');
+        const subject = document.getElementById('subject');
+        const message = document.getElementById('message');
+        const servicesError = document.getElementById('servicesError');
+        
+        // Reset validation classes
+        [fullName, email, contactPlatform, phone, department, subject, message].forEach(field => {
+            field.classList.remove('is-invalid', 'is-valid');
+        });
+        
+        // Validate Full Name
+        if (!fullName.value.trim()) {
+            fullName.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            fullName.classList.add('is-valid');
+        }
+        
+        // Validate Email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.value.trim() || !emailRegex.test(email.value)) {
+            email.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            email.classList.add('is-valid');
+        }
+        
+        // Validate Contact Platform
+        if (!contactPlatform.value) {
+            contactPlatform.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            contactPlatform.classList.add('is-valid');
+        }
+        
+        // Validate Phone/Contact (if platform is selected)
+        if (contactPlatform.value && !phone.value.trim()) {
+            phone.classList.add('is-invalid');
+            isValid = false;
+        } else if (contactPlatform.value) {
+            phone.classList.add('is-valid');
+        }
+        
+        // Validate Department
+        if (!department.value) {
+            department.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            department.classList.add('is-valid');
+        }
+        
+        // Validate Subject
+        if (!subject.value.trim()) {
+            subject.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            subject.classList.add('is-valid');
+        }
+        
+        // Validate Message
+        if (!message.value.trim()) {
+            message.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            message.classList.add('is-valid');
+        }
+        
+        // Validate Services Checkboxes
+        const serviceCheckboxes = document.querySelectorAll('.service-checkbox:checked');
+        if (serviceCheckboxes.length === 0) {
+            servicesError.style.display = 'block';
+            isValid = false;
+        } else {
+            servicesError.style.display = 'none';
+        }
+        
+        // If form is valid, proceed with submission
+        if (isValid) {
+            // Disable submit button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+            
+            // Collect form data
+            const formData = {
+                fullName: fullName.value.trim(),
+                email: email.value.trim(),
+                contactPlatform: contactPlatform.value,
+                contact: phone.value.trim(),
+                socialMedia: document.getElementById('socialMedia').value.trim(),
+                department: department.value,
+                subject: subject.value.trim(),
+                services: Array.from(serviceCheckboxes).map(cb => cb.value),
+                message: message.value.trim(),
+                timestamp: new Date().toISOString()
+            };
+            
+            console.log('Form Data:', formData);
+            
+            // Simulate API call (Replace with actual API endpoint)
+            // setTimeout(() => {
+            //     // Show success message
+            //     document.getElementById('successAlert').style.display = 'block';
+                
+            //     // Reset form
+            //     form.reset();
+            //     form.classList.remove('was-validated');
+                
+            //     // Hide contact input wrapper
+            //     document.getElementById('contactInputWrapper').classList.add('d-none');
+                
+            //     // Remove validation classes
+            //     [fullName, email, contactPlatform, phone, department, subject, message].forEach(field => {
+            //         field.classList.remove('is-invalid', 'is-valid');
+            //     });
+                
+            //     // Re-enable submit button
+            //     submitBtn.disabled = false;
+            //     submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit Request';
+                
+            //     // Scroll to success message
+            //     document.getElementById('successAlert').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            // }, 500);
+            
+            // For Django backend, uncomment and modify this:
+            
+            try {
+
+            const response = await fetch('/api/coc_save/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': "{{ csrf_token }}" // Django CSRF token
+                },
+                body: JSON.stringify(formData)
+            })
+            const data = await response.json();
+            // document.getElementById("responseMsg").innerText = data.message;
+            console.log('From the django backend data: ', data.message);
+            
+                if (data.success) {
+                    document.getElementById('successAlert').style.display = 'block';
+                    form.reset();
+                    document.getElementById('contactInputWrapper').classList.add('d-none');
+                } else {
+                    document.getElementById('responseMsg').textContent = data.message || 'An error occurred. Please try again.';
+                    document.getElementById('responseMsg').style.display = 'block';
+                }
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit Request';
+        
+            }
+            catch(error) {
+                console.error('Error:', error);
+                document.getElementById('responseMsg').textContent = 'Network error. Please try again later.';
+                document.getElementById('responseMsg').style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit Request';
+            };
+            
+        } 
+        else {
+            // Show error alert
+            document.getElementById('errorAlert').style.display = 'block';
+            
+            // Scroll to first invalid field
+            const firstInvalid = form.querySelector('.is-invalid');
+            if (firstInvalid) {
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstInvalid.focus();
+            }
+        }
+    });
+    
+    // Helper function to get CSRF token ,when the js code is in external js file this code will works fine (for Django)
+    // function getCookie(name) {
+    //     let cookieValue = null;
+    //     if (document.cookie && document.cookie !== '') {
+    //         const cookies = document.cookie.split(';');
+    //         for (let i = 0; i < cookies.length; i++) {
+    //             const cookie = cookies[i].trim();
+    //             if (cookie.substring(0, name.length + 1) === (name + '=')) {
+    //                 cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+    //                 break;
+    //             }
+    //         }
+    //     }
+    //     return cookieValue;
+    // }
+    
+    // Real-time validation feedback
+    document.querySelectorAll('#cocContactForm input, #cocContactForm select, #cocContactForm textarea').forEach(field => {
+        field.addEventListener('blur', function() {
+            if (this.hasAttribute('required') && this.value.trim()) {
+                // Special validation for email
+                if (this.type === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (emailRegex.test(this.value)) {
+                        this.classList.remove('is-invalid');
+                        this.classList.add('is-valid');
+                    } else {
+                        this.classList.remove('is-valid');
+                        this.classList.add('is-invalid');
+                    }
+                } else {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                }
+            }
+        });
+    });
+    
+    // Service checkbox validation
+    document.querySelectorAll('.service-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const checkedBoxes = document.querySelectorAll('.service-checkbox:checked');
+            const servicesError = document.getElementById('servicesError');
+            
+            if (checkedBoxes.length > 0) {
+                servicesError.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+{% endblock %}

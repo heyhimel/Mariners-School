@@ -1,0 +1,2967 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <meta name="description" content="">
+    <title>Knowledge Center - The Mariner's School</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .knowledge-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .knowledge-title {
+            text-align: center;
+            color: #003159;
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            border-bottom: 4px solid #003159;
+            padding-bottom: 1rem;
+            position: relative;
+        }
+
+        .knowledge-title::after {
+            content: "📚";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            opacity: 0.7;
+        }
+
+        .knowledge-subtitle {
+            text-align: center;
+            color: #003159;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        /* Department Filter Controls */
+        .filter-controls {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #003159;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 25px rgba(0, 49, 89, 0.1);
+        }
+
+        .department-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .dept-btn {
+            background: white;
+            color: #003159;
+            border: 2px solid #003159;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .dept-btn:hover {
+            background: #f8f9fa;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.2);
+        }
+
+        .dept-btn.active {
+            background: linear-gradient(135deg, #003159 0%, #004a7c 100%);
+            color: white;
+            border-color: #003159;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 49, 89, 0.3);
+        }
+
+        .dept-btn.active:hover {
+            background: linear-gradient(135deg, #004a7c 0%, #003159 100%);
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #003159;
+            box-shadow: 0 0 0 3px rgba(0, 49, 89, 0.1);
+            transform: scale(1.02);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #003159;
+            font-size: 1.2rem;
+            pointer-events: none;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #003159;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .search-clear:hover {
+            background: #004a7c;
+        }
+
+        .search-results-info {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Active Department Indicator */
+        .active-department {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #003159 0%, #004a7c 100%);
+            color: white;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .active-department.show {
+            display: block;
+        }
+
+        .login-notice {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .knowledge-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #003159;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.1);
+        }
+
+        .knowledge-section:hover {
+            box-shadow: 0 10px 25px rgba(0, 49, 89, 0.15);
+        }
+
+        .knowledge-section.hidden {
+            display: none;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #003159 0%, #004a7c 100%);
+            color: white;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(135deg, #004a7c 0%, #003159 100%);
+        }
+
+        .section-header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-icon {
+            font-size: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .section-description {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .document-count {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .toggle-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+            background: white;
+            padding: 0;
+        }
+
+        .section-content.expanded {
+            max-height: 5000px;
+            padding: 2rem;
+        }
+
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .document-card {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 49, 89, 0.1);
+            border-color: #003159;
+        }
+
+        .document-card.hidden {
+            display: none;
+        }
+
+        .document-preview {
+            width: 100%;
+            height: 150px;
+            background: #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #003159;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .document-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .document-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .document-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .preview-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 49, 89, 0.8), rgba(0, 74, 124, 0.8));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .document-preview:hover .preview-overlay {
+            opacity: 1;
+        }
+
+        .preview-icon {
+            font-size: 2rem;
+        }
+
+        .preview-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .file-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* File type specific styles */
+        .file-pdf { background: linear-gradient(135deg, #dc3545, #e83e8c); }
+        .file-doc, .file-docx { background: linear-gradient(135deg, #007bff, #6610f2); }
+        .file-xls, .file-xlsx { background: linear-gradient(135deg, #28a745, #20c997); }
+        .file-ppt, .file-pptx { background: linear-gradient(135deg, #fd7e14, #ffc107); }
+        .file-txt { background: linear-gradient(135deg, #6c757d, #495057); }
+        .file-zip, .file-rar { background: linear-gradient(135deg, #6f42c1, #e83e8c); }
+        .file-jpg, .file-jpeg, .file-png, .file-gif, .file-bmp, .file-webp { 
+            background: linear-gradient(135deg, #17a2b8, #6610f2); 
+        }
+        .file-mp4, .file-avi, .file-mov, .file-wmv, .file-flv, .file-webm { 
+            background: linear-gradient(135deg, #dc3545, #fd7e14); 
+        }
+        .file-mp3, .file-wav, .file-ogg { background: linear-gradient(135deg, #28a745, #17a2b8); }
+        .file-default { background: linear-gradient(135deg, #6c757d, #adb5bd); }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #003159;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .preview-error {
+            color: #dc3545;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .preview-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 2% auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 900px;
+            height: 90%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #003159;
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            color: #003159;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .modal-close {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .modal-body {
+            height: calc(100% - 80px);
+            overflow: auto;
+        }
+
+        .modal-body iframe,
+        .modal-body img,
+        .modal-body video {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .document-type {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #003159;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .department-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .department-badge.engine {
+            background: linear-gradient(135deg, #dc3545, #e83e8c);
+        }
+
+        .document-title {
+            color: #003159;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .document-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #003159 0%, #004a7c 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, #004a7c 0%, #003159 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.3);
+        }
+
+        .no-documents {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 3rem;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            background: white;
+        }
+
+        /* Search highlighting */
+        .highlight {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .knowledge-container {
+                padding: 1rem;
+            }
+            
+            .knowledge-title {
+                font-size: 2.5rem;
+            }
+            
+            .knowledge-title::after {
+                display: none;
+            }
+            
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .department-toggle {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .dept-btn {
+                min-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .knowledge-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
+            .document-card {
+                padding: 1rem;
+            }
+        }
+
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .knowledge-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .knowledge-section:nth-child(3) { animation-delay: 0.1s; }
+        .knowledge-section:nth-child(4) { animation-delay: 0.2s; }
+        .knowledge-section:nth-child(5) { animation-delay: 0.3s; }
+        .knowledge-section:nth-child(6) { animation-delay: 0.4s; }
+        .knowledge-section:nth-child(7) { animation-delay: 0.5s; }
+        .knowledge-section:nth-child(8) { animation-delay: 0.6s; }
+
+        .knowledge-title {
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        /* File type icons */
+        .file-pdf::before { content: "📄"; }
+        .file-doc::before { content: "📝"; }
+        .file-image::before { content: "🖼️"; }
+        .file-video::before { content: "🎥"; }
+        .file-excel::before { content: "📊"; }
+        .file-powerpoint::before { content: "📑"; }
+        .file-default::before { content: "📁"; }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #003159;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+     <!-- Preview Modal -->
+    <div id="previewModal" class="preview-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">File Preview</div>
+                <button class="modal-close" onclick="closePreview()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+    <div class="knowledge-container">
+        <h1 class="knowledge-title">Knowledge Center</h1>
+        <p class="knowledge-subtitle">Access comprehensive maritime resources and documentation</p>
+        
+        <div class="login-notice">
+            <span>🔐</span>
+            <span>Please log in to The Mariner's School to access and download all resources.</span>
+        </div>
+
+        <!-- Department Filter Controls -->
+        <div class="filter-controls">
+            <div class="department-toggle">
+                <button class="dept-btn active" data-department="all" onclick="filterByDepartment('all')">
+                    <span>🌐</span>
+                    <span>All Documents</span>
+                </button>
+                <button class="dept-btn" data-department="deck" onclick="filterByDepartment('deck')">
+                    <span>⚓</span>
+                    <span>Deck Department</span>
+                </button>
+                <button class="dept-btn" data-department="engine" onclick="filterByDepartment('engine')">
+                    <span>⚙️</span>
+                    <span>Engine Department</span>
+                </button>
+            </div>
+            
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="documentSearch" 
+                       placeholder="Search documents, titles, or descriptions..." 
+                       oninput="searchDocuments(this.value)">
+                <button class="search-clear" id="searchClear" onclick="clearSearch()">×</button>
+            </div>
+            
+            <div class="search-results-info" id="searchResults"></div>
+        </div>
+
+        <div class="active-department" id="activeDepartment">
+            <span id="departmentText">All Documents</span>
+        </div>
+
+        <!-- E-Books Section -->
+        <div class="knowledge-section" data-section="ebooks">
+            <div class="section-header" onclick="toggleSection('ebooks')">
+                <div class="section-header-content">
+                    <span class="section-icon">📚</span>
+                    <div>
+                        <div class="section-title">
+                            E-Books
+                            <span class="document-count" id="ebooks-count">Loading...</span>
+                        </div>
+                        <div class="section-description">Various e-books will be available here after log in to Mariners School.</div>
+                    </div>
+                </div>
+                <button class="toggle-btn" id="ebooks-toggle">
+                    <span>Show More</span>
+                    <span>▼</span>
+                </button>
+            </div>
+            <div class="section-content" id="ebooks-content">
+                <div class="documents-grid">
+                    <!-- Deck E-Books -->
+                    {% for ebook in ebooks_deck %}
+                    <div class="document-card" data-department="deck" data-title="{{ ebook.title|lower }}" data-keywords="{{ ebook.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ ebook.file.url }}', '{{ ebook.title }}', '{{ ebook.file_type }}')">
+                            <!-- Universal File Preview System -->
+                            <div id="preview-{{ ebook.id }}" class="preview-container">
+                                {% if ebook.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif ebook.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if ebook.file %}
+                                        <img src="{{ ebook.file.url }}" alt="{{ ebook.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif ebook.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if ebook.thumbnail %}
+                                        <img src="{{ ebook.thumbnail.url }}" alt="{{ ebook.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif ebook.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif ebook.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif ebook.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif ebook.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif ebook.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif ebook.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ ebook.file_type|upper }}</div>
+                            <div class="department-badge deck">DECK</div>
+                        </div>
+                        <h3 class="document-title">{{ ebook.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ ebook.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ ebook.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ ebook.file.url }}', '{{ ebook.title }}')">
+                            <span>⬇️</span>
+                            <span>Download E-Book</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents deck-docs">No deck e-books available at the moment.</div>
+                    {% endfor %}
+
+                    <!-- Engine E-Books -->
+                    {% for ebook in ebooks_engine %}
+                    <div class="document-card" data-department="engine" data-title="{{ ebook.title|lower }}" data-keywords="{{ ebook.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ ebook.file.url }}', '{{ ebook.title }}', '{{ ebook.file_type }}')">
+                            <div id="preview-{{ ebook.id }}" class="preview-container">
+                                {% if ebook.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif ebook.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if ebook.file %}
+                                        <img src="{{ ebook.file.url }}" alt="{{ ebook.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif ebook.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if ebook.thumbnail %}
+                                        <img src="{{ ebook.thumbnail.url }}" alt="{{ ebook.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif ebook.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif ebook.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif ebook.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif ebook.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif ebook.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif ebook.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ ebook.file_type|upper }}</div>
+                            <div class="department-badge engine">ENGINE</div>
+                        </div>
+                        <h3 class="document-title">{{ ebook.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ ebook.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ ebook.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ ebook.file.url }}', '{{ ebook.title }}')">
+                            <span>⬇️</span>
+                            <span>Download E-Book</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No engine e-books available at the moment.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Manuals Section -->
+        <div class="knowledge-section" data-section="manuals">
+            <div class="section-header" onclick="toggleSection('manuals')">
+                <div class="section-header-content">
+                    <span class="section-icon">📋</span>
+                    <div>
+                        <div class="section-title">
+                            Manuals
+                            <span class="document-count" id="manuals-count">Loading...</span>
+                        </div>
+                        <div class="section-description">Various Manuals will be available here after log in to Mariners School.</div>
+                    </div>
+                </div>
+                <button class="toggle-btn" id="manuals-toggle">
+                    <span>Show More</span>
+                    <span>▼</span>
+                </button>
+            </div>
+            <div class="section-content" id="manuals-content">
+                <div class="documents-grid">
+                    <!-- Deck manuals -->
+                    {% for item in manuals_deck %}
+                    <div class="document-card" data-department="deck" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge deck">DECK</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download Manual</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Deck manuals available at the moment.</div>
+                    {% endfor %}
+
+                    <!-- Engine manuals -->
+                    {% for item in manuals_engine %}
+                    <div class="document-card" data-department="engine" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge engine">ENGINE</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download Manual</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Engine manuals available at the moment.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- HandNotes Section -->
+        <div class="knowledge-section" data-section="handnotes">
+            <div class="section-header" onclick="toggleSection('handnotes')">
+                <div class="section-header-content">
+                    <span class="section-icon">✏️</span>
+                    <div>
+                        <div class="section-title">
+                            Hand Notes
+                            <span class="document-count" id="handnotes-count">Loading...</span>
+                        </div>
+                        <div class="section-description">Various hand notes will be available here after log in to Mariners School.</div>
+                    </div>
+                </div>
+                <button class="toggle-btn" id="handnotes-toggle">
+                    <span>Show More</span>
+                    <span>▼</span>
+                </button>
+            </div>
+            <div class="section-content" id="handnotes-content">
+                <div class="documents-grid">
+                    <!-- Deck handnotes -->
+                    {% for item in handnotes_deck %}
+                    <div class="document-card" data-department="deck" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge deck">DECK</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download Handnote</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Deck handnotes available at the moment.</div>
+                    {% endfor %}
+
+                    <!-- Engine handnotes -->
+                    {% for item in handnotes_engine %}
+                    <div class="document-card" data-department="engine" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge engine">ENGINE</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download Handnote</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Engine handnotes available at the moment.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Information Section -->
+        <div class="knowledge-section" data-section="technical">
+            <div class="section-header" onclick="toggleSection('technical')">
+                <div class="section-header-content">
+                    <span class="section-icon">⚙️</span>
+                    <div>
+                        <div class="section-title">
+                            Technical Information
+                            <span class="document-count" id="technical-count">Loading...</span>
+                        </div>
+                        <div class="section-description">Various technical information will be available here after log in to Mariners School.</div>
+                    </div>
+                </div>
+                <button class="toggle-btn" id="technical-toggle">
+                    <span>Show More</span>
+                    <span>▼</span>
+                </button>
+            </div>
+            <div class="section-content" id="technical-content">
+                <div class="documents-grid">
+                    <!-- Deck technical -->
+                    {% for item in technicals_deck %}
+                    <div class="document-card" data-department="deck" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge deck">DECK</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Deck technicals available at the moment.</div>
+                    {% endfor %}
+
+                    <!-- Engine technical -->
+                    {% for item in technicals_engine %}
+                    <div class="document-card" data-department="engine" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge engine">ENGINE</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Engine technicals available at the moment.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Warnings Section -->
+        <div class="knowledge-section" data-section="warnings">
+            <div class="section-header" onclick="toggleSection('warnings')">
+                <div class="section-header-content">
+                    <span class="section-icon">⚠️</span>
+                    <div>
+                        <div class="section-title">
+                            Technical Warnings
+                            <span class="document-count" id="warnings-count">Loading...</span>
+                        </div>
+                        <div class="section-description">Various technical warnings will be available here after log in to Mariners School.</div>
+                    </div>
+                </div>
+                <button class="toggle-btn" id="warnings-toggle">
+                    <span>Show More</span>
+                    <span>▼</span>
+                </button>
+            </div>
+            <div class="section-content" id="warnings-content">
+                <div class="documents-grid">
+                    <!-- Deck technical warning -->
+                    {% for item in warnings_deck %}
+                    <div class="document-card" data-department="deck" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge deck">DECK</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Deck technicals warning available at the moment.</div>
+                    {% endfor %}
+
+                    <!-- Engine technical warning -->
+                    {% for item in warnings_engine %}
+                    <div class="document-card" data-department="engine" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge engine">ENGINE</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Engine technicals warning available at the moment.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Maintenance Videos Section -->
+        <div class="knowledge-section" data-section="videos">
+            <div class="section-header" onclick="toggleSection('videos')">
+                <div class="section-header-content">
+                    <span class="section-icon">🎥</span>
+                    <div>
+                        <div class="section-title">
+                            Maintenance Videos
+                            <span class="document-count" id="videos-count">Loading...</span>
+                        </div>
+                        <div class="section-description">Various maintenance videos will be available here after log in to Mariners School.</div>
+                    </div>
+                </div>
+                <button class="toggle-btn" id="videos-toggle">
+                    <span>Show More</span>
+                    <span>▼</span>
+                </button>
+            </div>
+            <div class="section-content" id="videos-content">
+                <div class="documents-grid">
+                    <!-- Deck videos -->
+                    {% for item in videos_deck %}
+                    <div class="document-card" data-department="deck" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge deck">DECK</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download video</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Deck videos available at the moment.</div>
+                    {% endfor %}
+
+                    <!-- Engine videos -->
+                    {% for item in videos_engine %}
+                    <div class="document-card" data-department="engine" data-title="{{ item.title|lower }}" data-keywords="{{ item.keywords|lower }}">
+                        <div class="document-preview" onclick="previewFile('{{ item.file.url }}', '{{ item.title }}', '{{ item.file_type }}')">
+                            <div id="preview-{{ item.id }}" class="preview-container">
+                                {% if item.file_type == 'pdf' %}
+                                    <div class="file-icon file-pdf">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">👁️</div>
+                                        <div class="preview-text">Preview PDF</div>
+                                    </div>
+                                {% elif item.file_type in 'jpg,jpeg,png,gif,bmp,webp' %}
+                                    {% if item.file %}
+                                        <img src="{{ item.file.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="file-icon file-jpg">🖼️</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔍</div>
+                                        <div class="preview-text">View Image</div>
+                                    </div>
+                                {% elif item.file_type in 'mp4,avi,mov,wmv,flv,webm' %}
+                                    {% if item.thumbnail %}
+                                        <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <div class="file-icon file-mp4">🎥</div>
+                                    {% endif %}
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">▶️</div>
+                                        <div class="preview-text">Play Video</div>
+                                    </div>
+                                {% elif item.file_type in 'doc,docx' %}
+                                    <div class="file-icon file-doc">📝</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📖</div>
+                                        <div class="preview-text">Preview Document</div>
+                                    </div>
+                                {% elif item.file_type in 'xls,xlsx' %}
+                                    <div class="file-icon file-xls">📊</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📋</div>
+                                        <div class="preview-text">Preview Spreadsheet</div>
+                                    </div>
+                                {% elif item.file_type in 'ppt,pptx' %}
+                                    <div class="file-icon file-ppt">📑</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🎯</div>
+                                        <div class="preview-text">Preview Presentation</div>
+                                    </div>
+                                {% elif item.file_type == 'txt' %}
+                                    <div class="file-icon file-txt">📄</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📝</div>
+                                        <div class="preview-text">Preview Text</div>
+                                    </div>
+                                {% elif item.file_type in 'zip,rar' %}
+                                    <div class="file-icon file-zip">🗜️</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📦</div>
+                                        <div class="preview-text">Extract Archive</div>
+                                    </div>
+                                {% elif item.file_type in 'mp3,wav,ogg' %}
+                                    <div class="file-icon file-mp3">🎵</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">🔊</div>
+                                        <div class="preview-text">Play Audio</div>
+                                    </div>
+                                {% else %}
+                                    <div class="file-icon file-default">📁</div>
+                                    <div class="preview-overlay">
+                                        <div class="preview-icon">📄</div>
+                                        <div class="preview-text">Open File</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="document-type">{{ item.file_type|upper }}</div>
+                            <div class="department-badge engine">ENGINE</div>
+                        </div>
+                        <h3 class="document-title">{{ item.title }}</h3>
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <span>{{ item.upload_date|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>📏</span>
+                                <span>{{ item.file_size }}</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadFile('{{ item.file.url }}', '{{ item.title }}')">
+                            <span>⬇️</span>
+                            <span>Download video</span>
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="no-documents engine-docs">No Engine videos available at the moment.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js_extra %}
+    <!--js for modal -->
+    <script>
+        // Global variables
+        let currentDept = 'all';
+        let currentSearchItem = '';
+        let allDocs = [];
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDocuments();
+            updateDocumentCounts();
+        });
+
+        // Initialize document tracking
+        function initializeDocuments() {
+            allDocs = document.querySelectorAll('.document-card');
+            console.log('Total documents loaded:', allDocs.length);
+        }
+
+        // Universal File Preview Function
+        function previewFile(fileUrl, fileName, fileType) {
+            const modal = document.getElementById('previewModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.textContent = fileName;
+            modalBody.innerHTML = '<div class="loading-spinner"></div><p>Loading preview...</p>';
+            modal.style.display = 'block';
+            
+            // Add loading timeout
+            const loadingTimeout = setTimeout(() => {
+                modalBody.innerHTML = '<div class="preview-error">Preview could not be loaded. <br><br><a href="' + fileUrl + '" target="_blank" style="color: #003159; text-decoration: underline;">Click here to open file in new tab</a></div>';
+            }, 10000);
+            
+            try {
+                switch(fileType.toLowerCase()) {
+                    case 'pdf':
+                        loadPDFPreview(fileUrl, modalBody, loadingTimeout);
+                        break;
+                        
+                    case 'jpg':
+                    case 'jpeg':
+                    case 'png':
+                    case 'gif':
+                    case 'bmp':
+                    case 'webp':
+                        loadImagePreview(fileUrl, modalBody, loadingTimeout);
+                        break;
+                        
+                    case 'mp4':
+                    case 'avi':
+                    case 'mov':
+                    case 'wmv':
+                    case 'webm':
+                        loadVideoPreview(fileUrl, modalBody, loadingTimeout);
+                        break;
+                        
+                    case 'doc':
+                    case 'docx':
+                    case 'xls':
+                    case 'xlsx':
+                    case 'ppt':
+                    case 'pptx':
+                        loadOfficePreview(fileUrl, modalBody, loadingTimeout);
+                        break;
+                        
+                    case 'txt':
+                        loadTextPreview(fileUrl, modalBody, loadingTimeout);
+                        break;
+                        
+                    case 'mp3':
+                    case 'wav':
+                    case 'ogg':
+                        loadAudioPreview(fileUrl, modalBody, loadingTimeout);
+                        break;
+                        
+                    default:
+                        clearTimeout(loadingTimeout);
+                        modalBody.innerHTML = `
+                            <div style="text-align: center; padding: 50px;">
+                                <div style="font-size: 4rem; margin-bottom: 20px;">📁</div>
+                                <h3>File Preview Not Available</h3>
+                                <p>This file type (${fileType.toUpperCase()}) cannot be previewed in browser.</p>
+                                <br>
+                                <a href="${fileUrl}" target="_blank" class="download-btn" style="display: inline-flex; text-decoration: none;">
+                                    <span>🔗</span>
+                                    <span>Open File in New Tab</span>
+                                </a>
+                            </div>
+                        `;
+                        break;
+                }
+            } catch (error) {
+                clearTimeout(loadingTimeout);
+                modalBody.innerHTML = '<div class="preview-error">Error loading preview: ' + error.message + '</div>';
+            }
+        }
+
+        // PDF Preview
+        function loadPDFPreview(fileUrl, container, timeout) {
+            clearTimeout(timeout);
+            container.innerHTML = `
+                <iframe src="${fileUrl}#toolbar=1&navpanes=1&scrollbar=1" 
+                        style="width: 100%; height: 100%; border: none;"
+                        onload="this.style.opacity=1" 
+                        onerror="this.parentElement.innerHTML='<div class=\\'preview-error\\'>PDF could not be loaded</div>'">
+                </iframe>
+            `;
+        }
+
+        // Image Preview
+        function loadImagePreview(fileUrl, container, timeout) {
+            const img = new Image();
+            img.onload = function() {
+                clearTimeout(timeout);
+                container.innerHTML = `
+                    <div style="text-align: center; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <img src="${fileUrl}" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px;">
+                    </div>
+                `;
+            };
+            img.onerror = function() {
+                clearTimeout(timeout);
+                container.innerHTML = '<div class="preview-error">Image could not be loaded</div>';
+            };
+            img.src = fileUrl;
+        }
+
+        // Video Preview
+        function loadVideoPreview(fileUrl, container, timeout) {
+            clearTimeout(timeout);
+            container.innerHTML = `
+                <video controls style="width: 100%; height: 100%; object-fit: contain;"
+                       onloadstart="console.log('Video loading started')"
+                       onerror="this.parentElement.innerHTML='<div class=\\'preview-error\\'>Video could not be loaded</div>'">
+                    <source src="${fileUrl}" type="video/mp4">
+                    <source src="${fileUrl}" type="video/webm">
+                    <source src="${fileUrl}" type="video/ogg">
+                    Your browser does not support the video tag.
+                </video>
+            `;
+        }
+
+        // Office Documents Preview (Word, Excel, PowerPoint)
+        function loadOfficePreview(fileUrl, container, timeout) {
+            clearTimeout(timeout);
+            
+            // Try Office Online Viewer first
+            const officeViewerUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}`;
+            
+            container.innerHTML = `
+                <iframe src="${officeViewerUrl}" 
+                        style="width: 100%; height: 100%; border: none;"
+                        onload="console.log('Office document loaded')"
+                        onerror="loadOfficePreviewFallback('${fileUrl}', this.parentElement)">
+                </iframe>
+            `;
+        }
+
+        // Office Preview Fallback
+        function loadOfficePreviewFallback(fileUrl, container) {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 50px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">📄</div>
+                    <h3>Office Document Preview</h3>
+                    <p>This document cannot be previewed in browser.</p>
+                    <br>
+                    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                        <a href="${fileUrl}" target="_blank" class="download-btn" style="display: inline-flex; text-decoration: none;">
+                            <span>🔗</span>
+                            <span>Open in New Tab</span>
+                        </a>
+                        <button class="download-btn" onclick="downloadFile('${fileUrl}', 'document')" style="background: #28a745;">
+                            <span>⬇️</span>
+                            <span>Download File</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Text File Preview
+        function loadTextPreview(fileUrl, container, timeout) {
+            fetch(fileUrl)
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.text();
+                })
+                .then(text => {
+                    clearTimeout(timeout);
+                    container.innerHTML = `
+                        <div style="height: 100%; overflow-y: auto;">
+                            <pre style="white-space: pre-wrap; padding: 20px; background: #f8f9fa; border-radius: 8px; font-family: 'Courier New', monospace; line-height: 1.5;">${text}</pre>
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    clearTimeout(timeout);
+                    container.innerHTML = '<div class="preview-error">Text file could not be loaded: ' + error.message + '</div>';
+                });
+        }
+
+        // Audio Preview
+        function loadAudioPreview(fileUrl, container, timeout) {
+            clearTimeout(timeout);
+            container.innerHTML = `
+                <div style="text-align: center; padding: 50px; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">🎵</div>
+                    <h3>Audio File</h3>
+                    <audio controls style="width: 100%; max-width: 500px; margin: 20px 0;"
+                           onerror="this.parentElement.innerHTML += '<div class=\\'preview-error\\'>Audio could not be loaded</div>'">
+                        <source src="${fileUrl}" type="audio/mpeg">
+                        <source src="${fileUrl}" type="audio/wav">
+                        <source src="${fileUrl}" type="audio/ogg">
+                        Your browser does not support the audio tag.
+                    </audio>
+                </div>
+            `;
+        }
+
+        // Close Preview Modal
+        function closePreview() {
+            const modal = document.getElementById('previewModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            // Stop any playing media
+            const videos = modalBody.querySelectorAll('video');
+            const audios = modalBody.querySelectorAll('audio');
+            
+            videos.forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+            
+            audios.forEach(audio => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+            
+            modal.style.display = 'none';
+            modalBody.innerHTML = '';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('previewModal');
+            if (event.target === modal) {
+                closePreview();
+            }
+        }
+
+        // Keyboard shortcuts for modal
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('previewModal');
+            if (modal.style.display === 'block' && e.key === 'Escape') {
+                closePreview();
+            }
+        });
+
+        // Filter by department
+        function filterByDepartment(department) {
+            currentDept = department;
+            
+            // Update active button
+            document.querySelectorAll('.dept-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-department="${department}"]`).classList.add('active');
+            
+            // Update active department indicator
+            const activeDept = document.getElementById('activeDepartment');
+            const deptText = document.getElementById('departmentText');
+            
+            if (department === 'all') {
+                activeDept.classList.remove('show');
+            } else {
+                activeDept.classList.add('show');
+                deptText.textContent = department === 'deck' ? '⚓ Deck Department Documents' : '⚙️ Engine Department Documents';
+            }
+            
+            // Apply filters
+            applyFilters();
+            updateDocumentCounts();
+        }
+
+        // Search documents
+        function searchDocuments(searchTerm) {
+            currentSearchItem = searchTerm.toLowerCase().trim();
+            
+            // Show/hide clear button
+            const clearBtn = document.getElementById('searchClear');
+            clearBtn.style.display = searchTerm ? 'flex' : 'none';
+            
+            // Apply filters
+            applyFilters();
+            
+            // Update search results info
+            updateSearchResults();
+        }
+
+        // Clear search
+        function clearSearch() {
+            document.getElementById('documentSearch').value = '';
+            document.getElementById('searchClear').style.display = 'none';
+            currentSearchItem = '';
+            applyFilters();
+            updateSearchResults();
+        }
+
+        // Apply combined filters (department + search)
+        function applyFilters() {
+            let visibleCount = 0;
+            
+            allDocs.forEach(card => {
+                let showCard = true;
+                
+                // Department filter
+                if (currentDept !== 'all') {
+                    const cardDept = card.getAttribute('data-department');
+                    if (cardDept !== currentDept) {
+                        showCard = false;
+                    }
+                }
+                
+                // Search filter
+                if (currentSearchItem && showCard) {
+                    const title = card.getAttribute('data-title') || '';
+                    const keywords = card.getAttribute('data-keywords') || '';
+                    const cardText = (title + ' ' + keywords).toLowerCase();
+                    
+                    if (!cardText.includes(currentSearchItem)) {
+                        showCard = false;
+                    } else {
+                        // Highlight search term in title
+                        highlightSearchTerm(card, currentSearchItem);
+                    }
+                }
+                
+                // Show/hide card
+                if (showCard) {
+                    card.classList.remove('hidden');
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                    card.style.display = 'none';
+                }
+                
+                // Clear highlights if no search term
+                if (!currentSearchItem) {
+                    clearHighlights(card);
+                }
+            });
+            
+            // Show/hide no documents message
+            updateNoDocumentsMessage();
+        }
+
+        // Highlight search term
+        function highlightSearchTerm(card, term) {
+            const titleElement = card.querySelector('.document-title');
+            const originalText = titleElement.textContent;
+            
+            if (originalText.toLowerCase().includes(term)) {
+                const regex = new RegExp(`(${term})`, 'gi');
+                const highlightedText = originalText.replace(regex, '<span class="highlight">$1</span>');
+                titleElement.innerHTML = highlightedText;
+            }
+        }
+
+        // Clear highlights
+        function clearHighlights(card) {
+            const titleElement = card.querySelector('.document-title');
+            const text = titleElement.textContent; // This removes HTML tags
+            titleElement.textContent = text;
+        }
+
+        // Update search results info
+        function updateSearchResults() {
+            const resultsInfo = document.getElementById('searchResults');
+            
+            if (currentSearchItem) {
+                const visibleDocs = document.querySelectorAll('.document-card:not(.hidden)').length;
+                const totalDocs = allDocs.length;
+                
+                resultsInfo.textContent = `Found ${visibleDocs} documents matching "${currentSearchItem}" out of ${totalDocs} total documents`;
+                resultsInfo.style.display = 'block';
+            } else {
+                resultsInfo.style.display = 'none';
+            }
+        }
+
+        // Update document counts
+        function updateDocumentCounts() {
+            const sections = ['ebooks', 'manuals', 'handnotes', 'technical', 'warnings', 'videos'];
+            
+            sections.forEach(section => {
+                const sectionElement = document.querySelector(`[data-section="${section}"]`);
+                const countElement = document.getElementById(`${section}-count`);
+                
+                if (sectionElement && countElement) {
+                    let count = 0;
+                    const cards = sectionElement.querySelectorAll('.document-card:not(.hidden)');
+                    count = cards.length;
+                    
+                    countElement.textContent = count;
+                    
+                    // Update count color based on availability
+                    if (count === 0) {
+                        countElement.style.background = 'rgba(220, 53, 69, 0.8)'; // Red for no documents
+                    } else if (count < 5) {
+                        countElement.style.background = 'rgba(255, 193, 7, 0.8)'; // Yellow for few documents
+                    } else {
+                        countElement.style.background = 'rgba(40, 167, 69, 0.8)'; // Green for many documents
+                    }
+                }
+            });
+        }
+
+        // Update no documents message
+        function updateNoDocumentsMessage() {
+            const sections = document.querySelectorAll('.knowledge-section');
+            
+            sections.forEach(section => {
+                const grid = section.querySelector('.documents-grid');
+                const visibleCards = section.querySelectorAll('.document-card:not(.hidden)');
+                
+                // Remove existing no-docs message
+                const existingMessage = section.querySelector('.no-documents.filter-message');
+                if (existingMessage) {
+                    existingMessage.remove();
+                }
+                
+                // Add message if no visible cards
+                if (visibleCards.length === 0) {
+                    const message = document.createElement('div');
+                    message.className = 'no-documents filter-message';
+                    
+                    if (currentSearchItem && currentDept !== 'all') {
+                        message.textContent = `No ${currentDept} documents found matching "${currentSearchItem}"`;
+                    } else if (currentSearchItem) {
+                        message.textContent = `No documents found matching "${currentSearchItem}"`;
+                    } else if (currentDept !== 'all') {
+                        message.textContent = `No ${currentDept} documents available in this section`;
+                    } else {
+                        message.textContent = 'No documents available at the moment';
+                    }
+                    
+                    grid.appendChild(message);
+                }
+            });
+        }
+
+        // Toggle section functionality
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId + '-content');
+            const toggleBtn = document.getElementById(sectionId + '-toggle');
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                toggleBtn.innerHTML = '<span>Show More</span><span>▼</span>';
+            } else {
+                content.classList.add('expanded');
+                toggleBtn.innerHTML = '<span>Show Less</span><span>▲</span>';
+                
+                // Update counts when section is expanded
+                setTimeout(() => {
+                    updateDocumentCounts();
+                }, 100);
+            }
+        }
+
+        // Download file functionality
+        function downloadFile(fileUrl, fileName) {
+            const link = document.createElement('a');
+            link.href = fileUrl;
+            link.download = fileName;
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show download feedback
+            showDownloadFeedback(fileName);
+        }
+
+        // Show download feedback
+        function showDownloadFeedback(fileName) {
+            const feedback = document.createElement('div');
+            feedback.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #28a745, #20c997);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideInRight 0.3s ease-out;
+            `;
+            feedback.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span>✅</span>
+                    <span>Downloading: ${fileName}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(feedback);
+            
+            // Remove feedback after 3 seconds
+            setTimeout(() => {
+                feedback.style.animation = 'slideOutRight 0.3s ease-in';
+                setTimeout(() => {
+                    if (document.body.contains(feedback)) {
+                        document.body.removeChild(feedback);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + F for search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                e.preventDefault();
+                document.getElementById('documentSearch').focus();
+            }
+            
+            // Escape to clear search or close modal
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('previewModal');
+                if (modal.style.display === 'block') {
+                    closePreview();
+                } else {
+                    const searchInput = document.getElementById('documentSearch');
+                    if (searchInput === document.activeElement) {
+                        clearSearch();
+                        searchInput.blur();
+                    }
+                }
+            }
+            
+            // Alt + D for Deck, Alt + E for Engine, Alt + A for All
+            if (e.altKey) {
+                switch(e.key.toLowerCase()) {
+                    case 'd':
+                        e.preventDefault();
+                        filterByDepartment('deck');
+                        break;
+                    case 'e':
+                        e.preventDefault();
+                        filterByDepartment('engine');
+                        break;
+                    case 'a':
+                        e.preventDefault();
+                        filterByDepartment('all');
+                        break;
+                }
+            }
+        });
+
+        // Add CSS animations for feedback
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+    <!--js for main content -->
+    <script>
+        // Global variables
+        let currentDepartment = 'all';
+        let currentSearchTerm = '';
+        let allDocuments = [];
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDocuments();
+            updateDocumentCounts();
+        });
+
+        // Initialize document tracking
+        function initializeDocuments() {
+            allDocuments = document.querySelectorAll('.document-card');
+            console.log('Total documents loaded:', allDocuments.length);
+        }
+
+        // Filter by department
+        function filterByDepartment(department) {
+            currentDepartment = department;
+            
+            // Update active button
+            document.querySelectorAll('.dept-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-department="${department}"]`).classList.add('active');
+            
+            // Update active department indicator
+            const activeDept = document.getElementById('activeDepartment');
+            const deptText = document.getElementById('departmentText');
+            
+            if (department === 'all') {
+                activeDept.classList.remove('show');
+            } else {
+                activeDept.classList.add('show');
+                deptText.textContent = department === 'deck' ? '⚓ Deck Department Documents' : '⚙️ Engine Department Documents';
+            }
+            
+            // Apply filters
+            applyFilters();
+            updateDocumentCounts();
+        }
+
+        // Search documents
+        function searchDocuments(searchTerm) {
+            currentSearchTerm = searchTerm.toLowerCase().trim();
+            
+            // Show/hide clear button
+            const clearBtn = document.getElementById('searchClear');
+            clearBtn.style.display = searchTerm ? 'flex' : 'none';
+            
+            // Apply filters
+            applyFilters();
+            
+            // Update search results info
+            updateSearchResults();
+        }
+
+        // Clear search
+        function clearSearch() {
+            document.getElementById('documentSearch').value = '';
+            document.getElementById('searchClear').style.display = 'none';
+            currentSearchTerm = '';
+            applyFilters();
+            updateSearchResults();
+        }
+
+        // Apply combined filters (department + search)
+        function applyFilters() {
+            let visibleCount = 0;
+            
+            allDocuments.forEach(card => {
+                let showCard = true;
+                
+                // Department filter
+                if (currentDepartment !== 'all') {
+                    const cardDept = card.getAttribute('data-department');
+                    if (cardDept !== currentDepartment) {
+                        showCard = false;
+                    }
+                }
+                
+                // Search filter
+                if (currentSearchTerm && showCard) {
+                    const title = card.getAttribute('data-title') || '';
+                    const keywords = card.getAttribute('data-keywords') || '';
+                    const cardText = (title + ' ' + keywords).toLowerCase();
+                    
+                    if (!cardText.includes(currentSearchTerm)) {
+                        showCard = false;
+                    } else {
+                        // Highlight search term in title
+                        highlightSearchTerm(card, currentSearchTerm);
+                    }
+                }
+                
+                // Show/hide card
+                if (showCard) {
+                    card.classList.remove('hidden');
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                    card.style.display = 'none';
+                }
+                
+                // Clear highlights if no search term
+                if (!currentSearchTerm) {
+                    clearHighlights(card);
+                }
+            });
+            
+            // Show/hide no documents message
+            updateNoDocumentsMessage();
+        }
+
+        // Highlight search term
+        function highlightSearchTerm(card, term) {
+            const titleElement = card.querySelector('.document-title');
+            const originalText = titleElement.textContent;
+            
+            if (originalText.toLowerCase().includes(term)) {
+                const regex = new RegExp(`(${term})`, 'gi');
+                const highlightedText = originalText.replace(regex, '<span class="highlight">$1</span>');
+                titleElement.innerHTML = highlightedText;
+            }
+        }
+
+        // Clear highlights
+        function clearHighlights(card) {
+            const titleElement = card.querySelector('.document-title');
+            const text = titleElement.textContent; // This removes HTML tags
+            titleElement.textContent = text;
+        }
+
+        // Update search results info
+        function updateSearchResults() {
+            const resultsInfo = document.getElementById('searchResults');
+            
+            if (currentSearchTerm) {
+                const visibleDocs = document.querySelectorAll('.document-card:not(.hidden)').length;
+                const totalDocs = allDocuments.length;
+                
+                resultsInfo.textContent = `Found ${visibleDocs} documents matching "${currentSearchTerm}" out of ${totalDocs} total documents`;
+                resultsInfo.style.display = 'block';
+            } else {
+                resultsInfo.style.display = 'none';
+            }
+        }
+
+        // Update document counts
+        function updateDocumentCounts() {
+            const sections = ['ebooks', 'manuals', 'handnotes', 'technical', 'warnings', 'videos'];
+            
+            sections.forEach(section => {
+                const sectionElement = document.querySelector(`[data-section="${section}"]`);
+                const countElement = document.getElementById(`${section}-count`);
+                
+                if (sectionElement && countElement) {
+                    let count = 0;
+                    const cards = sectionElement.querySelectorAll('.document-card:not(.hidden)');
+                    count = cards.length;
+                    
+                    countElement.textContent = count;
+                    
+                    // Update count color based on availability
+                    if (count === 0) {
+                        countElement.style.background = 'rgba(220, 53, 69, 0.8)'; // Red for no documents
+                    } else if (count < 5) {
+                        countElement.style.background = 'rgba(255, 193, 7, 0.8)'; // Yellow for few documents
+                    } else {
+                        countElement.style.background = 'rgba(40, 167, 69, 0.8)'; // Green for many documents
+                    }
+                }
+            });
+        }
+
+        // Update no documents message
+        function updateNoDocumentsMessage() {
+            const sections = document.querySelectorAll('.knowledge-section');
+            
+            sections.forEach(section => {
+                const grid = section.querySelector('.documents-grid');
+                const visibleCards = section.querySelectorAll('.document-card:not(.hidden)');
+                
+                // Remove existing no-docs message
+                const existingMessage = section.querySelector('.no-documents.filter-message');
+                if (existingMessage) {
+                    existingMessage.remove();
+                }
+                
+                // Add message if no visible cards
+                if (visibleCards.length === 0) {
+                    const message = document.createElement('div');
+                    message.className = 'no-documents filter-message';
+                    
+                    if (currentSearchTerm && currentDepartment !== 'all') {
+                        message.textContent = `No ${currentDepartment} documents found matching "${currentSearchTerm}"`;
+                    } else if (currentSearchTerm) {
+                        message.textContent = `No documents found matching "${currentSearchTerm}"`;
+                    } else if (currentDepartment !== 'all') {
+                        message.textContent = `No ${currentDepartment} documents available in this section`;
+                    } else {
+                        message.textContent = 'No documents available at the moment';
+                    }
+                    
+                    grid.appendChild(message);
+                }
+            });
+        }
+
+        // Toggle section functionality
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId + '-content');
+            const toggleBtn = document.getElementById(sectionId + '-toggle');
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                toggleBtn.innerHTML = '<span>Show More</span><span>▼</span>';
+            } else {
+                content.classList.add('expanded');
+                toggleBtn.innerHTML = '<span>Show Less</span><span>▲</span>';
+                
+                // Update counts when section is expanded
+                setTimeout(() => {
+                    updateDocumentCounts();
+                }, 100);
+            }
+        }
+
+        // Download file functionality
+        function downloadFile(fileUrl, fileName) {
+            const link = document.createElement('a');
+            link.href = fileUrl;
+            link.download = fileName;
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show download feedback
+            showDownloadFeedback(fileName);
+        }
+
+        // Show download feedback
+        function showDownloadFeedback(fileName) {
+            const feedback = document.createElement('div');
+            feedback.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #28a745, #20c997);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideInRight 0.3s ease-out;
+            `;
+            feedback.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span>✅</span>
+                    <span>Downloading: ${fileName}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(feedback);
+            
+            // Remove feedback after 3 seconds
+            setTimeout(() => {
+                feedback.style.animation = 'slideOutRight 0.3s ease-in';
+                setTimeout(() => {
+                    if (document.body.contains(feedback)) {
+                        document.body.removeChild(feedback);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + F for search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                e.preventDefault();
+                document.getElementById('documentSearch').focus();
+            }
+            
+            // Escape to clear search
+            if (e.key === 'Escape') {
+                const searchInput = document.getElementById('documentSearch');
+                if (searchInput === document.activeElement) {
+                    clearSearch();
+                    searchInput.blur();
+                }
+            }
+            
+            // Alt + D for Deck, Alt + E for Engine, Alt + A for All
+            if (e.altKey) {
+                switch(e.key.toLowerCase()) {
+                    case 'd':
+                        e.preventDefault();
+                        filterByDepartment('deck');
+                        break;
+                    case 'e':
+                        e.preventDefault();
+                        filterByDepartment('engine');
+                        break;
+                    case 'a':
+                        e.preventDefault();
+                        filterByDepartment('all');
+                        break;
+                }
+            }
+        });
+
+        // Add CSS animations for feedback
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+{% endblock %}

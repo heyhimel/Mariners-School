@@ -1,0 +1,792 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <title>Maritime Exams - Deck & Engine Officers</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #003159;
+            --brand-secondary: #004a73;
+            --brand-light: #f8f9fa;
+            --ongoing-color: #28a745;
+            --upcoming-color: #ffc107;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--brand-light);
+            color: #333;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white;
+            padding: 60px 0 40px;
+            margin-bottom: 40px;
+        }
+
+        .page-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .filter-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 49, 89, 0.1);
+            margin-bottom: 30px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .filter-title {
+            color: var(--brand-primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-group label {
+            color: var(--brand-primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-select-custom {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-select-custom:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 0.25rem rgba(0, 49, 89, 0.25);
+            outline: none;
+        }
+
+        .btn-filter-reset {
+            background-color: #6c757d;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-filter-reset:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .exam-listing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            transition: all 0.5s ease;
+        }
+
+        .exam-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 49, 89, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e9ecef;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            animation: cardFadeIn 0.6s ease forwards;
+        }
+
+        @keyframes cardFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .exam-card:nth-child(1) { animation-delay: 0.1s; }
+        .exam-card:nth-child(2) { animation-delay: 0.2s; }
+        .exam-card:nth-child(3) { animation-delay: 0.3s; }
+        .exam-card:nth-child(4) { animation-delay: 0.4s; }
+        .exam-card:nth-child(5) { animation-delay: 0.5s; }
+        .exam-card:nth-child(6) { animation-delay: 0.6s; }
+        .exam-card:nth-child(7) { animation-delay: 0.7s; }
+        .exam-card:nth-child(8) { animation-delay: 0.8s; }
+        .exam-card:nth-child(9) { animation-delay: 0.9s; }
+
+        .exam-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(0, 49, 89, 0.25);
+        }
+
+        .exam-card-header {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exam-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .exam-card:hover .exam-card-header::before {
+            left: 100%;
+        }
+
+        .exam-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+            flex: 1;
+        }
+
+        .exam-status-date {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+
+        .exam-status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .badge-ongoing {
+            background-color: var(--ongoing-color);
+            color: white;
+        }
+
+        .badge-upcoming {
+            background-color: var(--upcoming-color);
+            color: #333;
+        }
+
+        .exam-date {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .exam-card-body {
+            padding: 20px;
+        }
+
+        .exam-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            gap: 10px;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInLeft 0.5s ease forwards;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .exam-card:hover .exam-info-item {
+            transform: translateX(5px);
+        }
+
+        .exam-info-item:nth-child(1) { animation-delay: 0.1s; }
+        .exam-info-item:nth-child(2) { animation-delay: 0.15s; }
+        .exam-info-item:nth-child(3) { animation-delay: 0.2s; }
+        .exam-info-item:nth-child(4) { animation-delay: 0.25s; }
+        .exam-info-item:nth-child(5) { animation-delay: 0.3s; }
+        .exam-info-item:nth-child(6) { animation-delay: 0.35s; }
+
+        .exam-info-item i {
+            color: var(--brand-primary);
+            width: 20px;
+            margin-top: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .exam-card:hover .exam-info-item i {
+            transform: scale(1.2) rotate(5deg);
+            color: var(--brand-secondary);
+        }
+
+        .exam-info-label {
+            font-weight: 600;
+            color: #555;
+            min-width: 120px;
+        }
+
+        .exam-info-value {
+            color: #333;
+            flex: 1;
+        }
+
+        .btn-view-details {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-view-details::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-view-details:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-view-details:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 49, 89, 0.4);
+            color: white;
+        }
+
+        .btn-view-details:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 49, 89, 0.1);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: var(--brand-primary);
+            margin-bottom: 20px;
+        }
+
+        .no-results h3 {
+            color: var(--brand-primary);
+            margin-bottom: 10px;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .loading-spinner i {
+            font-size: 3rem;
+            color: var(--brand-primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results-count {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 49, 89, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .results-count span {
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .results-count span.updating {
+            animation: countUpdate 0.5s ease;
+        }
+
+        @keyframes countUpdate {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+                color: var(--brand-secondary);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .exam-listing-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-panel {
+                padding: 20px;
+            }
+
+            .exam-card-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .exam-status-date {
+                align-items: flex-start;
+            }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <div class="container">
+            <h1><i class="fas fa-ship me-3"></i>Maritime Examinations</h1>
+            <p>Find upcoming and ongoing exams for Deck and Engine Officers worldwide</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Filter Panel -->
+        <div class="filter-panel">
+            <div class="filter-title">
+                <i class="fas fa-filter"></i>
+                Filter Examinations
+            </div>
+            <div class="row">
+                <div class="col-md-3 filter-group">
+                    <label for="countryFilter">
+                        <i class="fas fa-globe me-2"></i>Country
+                    </label>
+                    <select class="form-select form-select-custom" id="countryFilter">
+                        <option value="">All Countries</option>
+                        {% for country in countries %}
+                            <option value="{{country.country_name}}">{{country.country_name}}</option>
+                        {%empty%}
+                            <option value="india">India</option>
+                            <option value="bangladesh">Bangladesh</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="usa">United States</option>
+                            <option value="singapore">Singapore</option>
+                            <option value="australia">Australia</option>
+                        {%endfor%}
+                    </select>
+                </div>
+
+                <div class="col-md-3 filter-group">
+                    <label for="departmentFilter">
+                        <i class="fas fa-anchor me-2"></i>Department
+                    </label>
+                    <select class="form-select form-select-custom" id="departmentFilter">
+                        <option value="">All Departments</option>
+                        <option value="deck">Deck</option>
+                        <option value="engine">Engine</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 filter-group">
+                    <label for="statusFilter">
+                        <i class="fas fa-calendar-check me-2"></i>All Classes/Level
+                    </label>
+                    <select class="form-select form-select-custom" id="statusFilter">
+                        <option value="">All</option>
+                        {% for class in classes %}
+                            <option value="{{class.class_name}}">{{class.class_name}}</option>
+                        {%empty%}
+                            <option value="none">No class available</option>
+                        {%endfor%}
+                        
+                    </select>
+                </div>
+
+                <div class="col-md-3 filter-group">
+                    <label for="sortFilter">
+                        <i class="fas fa-sort me-2"></i>Sort By Date
+                    </label>
+                    <select class="form-select form-select-custom" id="sortFilter">
+                        <option value="asc">Earliest First</option>
+                        <option value="desc">Latest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="text-end mt-3">
+                <button class="btn btn-filter-reset" id="resetFilters">
+                    <i class="fas fa-redo me-2"></i>Reset Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Count -->
+        <div class="results-count">
+            <i class="fas fa-list-ul me-2" style="color: var(--brand-primary);"></i>
+            Showing <span id="resultsCount">0</span> examination(s)
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <i class="fas fa-spinner"></i>
+            <p class="mt-3 text-muted">Loading examinations...</p>
+        </div>
+
+        <!-- Exam Listing -->
+        <div class="exam-listing-container" id="examListingContainer" style="display: none;">
+            <!-- Exam cards will be dynamically inserted here -->
+        </div>
+
+        <!-- No Results -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>No Examinations Found</h3>
+            <p class="text-muted">Try adjusting your filters to see more results</p>
+        </div>
+    </div>
+    {% endblock %}
+
+{% block js_extra %}
+    <script>
+        // Sample data - Replace with Django backend API call
+        const sampleExams = [
+            {
+                id: 1,
+                name: "Class 1 COC (Master/Chief Engineer)",
+                country: "india",
+                department: "deck",
+                status: "ongoing",
+                examDate: "2025-11-15",
+                applicationStart: "2025-10-01",
+                applicationEnd: "2025-10-30",
+                examFee: "$500",
+                examCenter: "Mumbai Maritime Institute"
+            },
+            {
+                id: 2,
+                name: "Class 2 COC (Chief Officer/Second Engineer)",
+                country: "bangladesh",
+                department: "engine",
+                status: "upcoming",
+                examDate: "2025-12-10",
+                applicationStart: "2025-11-01",
+                applicationEnd: "2025-11-25",
+                examFee: "$350",
+                examCenter: "Chittagong Maritime Academy"
+            },
+            {
+                id: 3,
+                name: "Electrical Engineer COC (ETO)",
+                country: "uk",
+                department: "engine",
+                status: "ongoing",
+                examDate: "2025-11-20",
+                applicationStart: "2025-10-05",
+                applicationEnd: "2025-11-05",
+                examFee: "£450",
+                examCenter: "Southampton Maritime Institute"
+            },
+            {
+                id: 4,
+                name: "Class 3/5 COC (Officer of the Watch)",
+                country: "india",
+                department: "deck",
+                status: "upcoming",
+                examDate: "2025-12-01",
+                applicationStart: "2025-10-20",
+                applicationEnd: "2025-11-15",
+                examFee: "$300",
+                examCenter: "Kolkata Port Training Center"
+            },
+            {
+                id: 5,
+                name: "STCW Basic Safety Training",
+                country: "singapore",
+                department: "deck",
+                status: "ongoing",
+                examDate: "2025-11-10",
+                applicationStart: "2025-09-15",
+                applicationEnd: "2025-10-25",
+                examFee: "SGD 600",
+                examCenter: "Singapore Maritime Academy"
+            },
+            {
+                id: 6,
+                name: "Advanced Fire Fighting Course",
+                country: "australia",
+                department: "engine",
+                status: "upcoming",
+                examDate: "2025-12-15",
+                applicationStart: "2025-11-05",
+                applicationEnd: "2025-11-30",
+                examFee: "AUD 800",
+                examCenter: "Sydney Maritime Training"
+            }
+        ];
+
+        // State
+        let currentExams = [];
+        let filteredExams = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate API call - Replace with actual Django API
+            setTimeout(() => {
+                loadExams();
+            }, 1000);
+
+            // Event listeners for filters
+            document.getElementById('countryFilter').addEventListener('change', applyFilters);
+            document.getElementById('departmentFilter').addEventListener('change', applyFilters);
+            document.getElementById('statusFilter').addEventListener('change', applyFilters);
+            document.getElementById('sortFilter').addEventListener('change', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', resetFilters);
+        });
+
+        // Load exams from backend (simulated)
+        function loadExams() {
+            // In production, replace with:
+            fetch('/api/exam_list/')
+                .then(response => response.json())
+                .then(data => {
+                    currentExams = data;
+                    filteredExams = [...currentExams];
+                    renderExams();
+                });
+
+            // currentExams = sampleExams;
+            // filteredExams = [...currentExams];
+            // renderExams();
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const country = document.getElementById('countryFilter').value;
+            const department = document.getElementById('departmentFilter').value;
+            const status = document.getElementById('statusFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            filteredExams = currentExams.filter(exam => {
+                const matchCountry = !country || exam.country === country;
+                const matchDepartment = !department || exam.department === department;
+                const matchStatus = !status || exam.status === status;
+                return matchCountry && matchDepartment && matchStatus;
+            });
+
+            // Sort by date
+            filteredExams.sort((a, b) => {
+                const dateA = new Date(a.examDate);
+                const dateB = new Date(b.examDate);
+                return sort === 'asc' ? dateA - dateB : dateB - dateA;
+            });
+
+            renderExams();
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('countryFilter').value = '';
+            document.getElementById('departmentFilter').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('sortFilter').value = 'asc';
+            applyFilters();
+        }
+
+        // Render exams
+        function renderExams() {
+            const container = document.getElementById('examListingContainer');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const noResults = document.getElementById('noResults');
+            const resultsCount = document.getElementById('resultsCount');
+
+            // Add fade out animation to existing cards
+            container.style.opacity = '0';
+            container.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                loadingSpinner.style.display = 'none';
+                
+                if (filteredExams.length === 0) {
+                    container.style.display = 'none';
+                    noResults.style.display = 'block';
+                    resultsCount.textContent = '0';
+                    return;
+                }
+
+                noResults.style.display = 'none';
+                container.style.display = 'grid';
+                
+                // Animate count update
+                const countElement = document.getElementById('resultsCount');
+                countElement.classList.add('updating');
+                setTimeout(() => countElement.classList.remove('updating'), 500);
+                resultsCount.textContent = filteredExams.length;
+
+                container.innerHTML = filteredExams.map(exam => createExamCard(exam)).join('');
+                
+                // Fade in new cards
+                setTimeout(() => {
+                    container.style.transition = 'all 0.5s ease';
+                    container.style.opacity = '1';
+                    container.style.transform = 'scale(1)';
+                }, 50);
+            }, 200);
+        }
+
+        // Create exam card HTML
+        function createExamCard(exam) {
+            const statusClass = exam.status === 'ongoing' ? 'badge-ongoing' : 'badge-upcoming';
+            const statusText = exam.status ;
+            const formattedDate = formatDate(exam.examDate);
+            const formattedAppStart = formatDate(exam.applicationStart);
+            const formattedAppEnd = formatDate(exam.applicationEnd);
+
+            return `
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <h3 class="exam-name">${exam.name}</h3>
+                        <div class="exam-status-date">
+                            <span class="exam-status-badge ${statusClass}">${statusText}</span>
+                            <div class="exam-date">
+                                <i class="fas fa-calendar-day"></i>
+                                ${formattedDate}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <div class="exam-info-item">
+                            <i class="fas fa-flag"></i>
+                            <span class="exam-info-label">Country:</span>
+                            <span class="exam-info-value">${capitalizeFirst(exam.country)}</span>
+                        </div>
+                        <div class="exam-info-item">
+                            <i class="fas fa-anchor"></i>
+                            <span class="exam-info-label">Department:</span>
+                            <span class="exam-info-value">${capitalizeFirst(exam.department)}</span>
+                        </div>
+                        <div class="exam-info-item">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span class="exam-info-label">Application Start:</span>
+                            <span class="exam-info-value">${formattedAppStart}</span>
+                        </div>
+                        <div class="exam-info-item">
+                            <i class="fas fa-calendar-times"></i>
+                            <span class="exam-info-label">Application End:</span>
+                            <span class="exam-info-value">${formattedAppEnd}</span>
+                        </div>
+                        <div class="exam-info-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span class="exam-info-label">Exam Fee:</span>
+                            <span class="exam-info-value">${exam.examFee}</span>
+                        </div>
+                        <div class="exam-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="exam-info-label">Exam Center:</span>
+                            <span class="exam-info-value">${exam.examCenter}</span>
+                        </div>
+                        <button class="btn btn-view-details" onclick="viewExamDetails('${exam.id}')">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // View exam details - Navigate to detail page
+        function viewExamDetails(examId) {
+            console.log('Redirecting to exam details:', examId);
+            // In production, redirect to Django detail page
+            window.location.href = `/exam_details/${examId}/`;
+            
+            // For demo purposes
+            // alert(`Navigating to exam details page for ID: ${examId}`);
+            console.log('Redirecting to exam details:', examId);
+        }
+
+        // Utility functions
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+    </script>
+{% endblock %}

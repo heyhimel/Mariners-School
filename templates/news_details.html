@@ -1,0 +1,1699 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <meta name="description" content="">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --news-primary: #003159;
+            --news-secondary: #004a7a;
+            --news-success: #28a745;
+            --news-warning: #ffc107;
+            --news-danger: #dc3545;
+            --news-info: #17a2b8;
+            --news-light: #e6f3ff;
+            --news-gradient: linear-gradient(135deg, #003159 0%, #004a7a 100%);
+            --news-shadow: 0 15px 35px rgba(0, 49, 89, 0.1);
+            --news-hover-shadow: 0 20px 40px rgba(0, 49, 89, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Breadcrumb Section */
+        .news-breadcrumb-section {
+            background: white;
+            padding: 20px 0;
+            border-bottom: 1px solid #e9ecef;
+            margin-bottom: 40px;
+        }
+
+        .news-breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .news-breadcrumb-item {
+            display: flex;
+            align-items: center;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .news-breadcrumb-item:hover {
+            color: var(--news-primary);
+        }
+
+        .news-breadcrumb-item.active {
+            color: var(--news-primary);
+            font-weight: 600;
+        }
+
+        .news-breadcrumb-separator {
+            color: #6c757d;
+            margin: 0 8px;
+        }
+
+        /* News Header Section */
+        .news-header-section {
+            background: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: var(--news-shadow);
+        }
+
+        .news-category-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--news-gradient);
+            color: white;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-main-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--news-primary);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .news-meta-info {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .news-meta-item {
+            display: flex;
+            align-items: center;
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        .news-meta-item i {
+            color: var(--news-primary);
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .news-author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--news-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .news-author-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .news-author-name {
+            font-weight: 600;
+            color: var(--news-primary);
+        }
+
+        /* Featured Image Section */
+        .news-featured-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: var(--news-shadow);
+        }
+
+        @media (max-width: 768px) {
+            .news-featured-image {
+                height: 300px;
+            }
+        }
+
+        /* News Content Section */
+        .news-content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--news-shadow);
+            margin-bottom: 30px;
+        }
+
+        .news-content {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #333;
+        }
+
+        .news-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .news-content h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--news-primary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .news-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--news-primary);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .news-content ul, .news-content ol {
+            margin-bottom: 20px;
+            padding-left: 30px;
+        }
+
+        .news-content li {
+            margin-bottom: 10px;
+        }
+
+        .news-content blockquote {
+            border-left: 4px solid var(--news-primary);
+            background: var(--news-light);
+            padding: 20px 30px;
+            margin: 30px 0;
+            font-style: italic;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .news-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: var(--news-shadow);
+        }
+
+        /* Highlight Box */
+        .news-highlight-box {
+            background: linear-gradient(135deg, var(--news-light) 0%, rgba(0, 74, 122, 0.05) 100%);
+            border: 1px solid rgba(0, 49, 89, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .news-highlight-box h4 {
+            color: var(--news-primary);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .news-highlight-box h4 i {
+            margin-right: 10px;
+            color: var(--news-secondary);
+        }
+
+        /* Tags and Share Section */
+        .news-tags-share-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--news-shadow);
+            margin-bottom: 30px;
+        }
+
+        .news-tags-container {
+            margin-bottom: 25px;
+        }
+
+        .news-tags-label {
+            font-weight: 600;
+            color: var(--news-primary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .news-tag {
+            display: inline-block;
+            padding: 8px 18px;
+            background: rgba(0, 49, 89, 0.1);
+            color: var(--news-primary);
+            border-radius: 20px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .news-tag:hover {
+            background: var(--news-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .news-share-container {
+            padding-top: 25px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .news-share-label {
+            font-weight: 600;
+            color: var(--news-primary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .news-share-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .news-share-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .news-share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .news-share-btn.facebook {
+            background: #3b5998;
+        }
+
+        .news-share-btn.twitter {
+            background: #1da1f2;
+        }
+
+        .news-share-btn.linkedin {
+            background: #0077b5;
+        }
+
+        .news-share-btn.whatsapp {
+            background: #25d366;
+        }
+
+        .news-share-btn.email {
+            background: #ea4335;
+        }
+
+        .news-share-btn.copy {
+            background: #6c757d;
+        }
+
+        /* Author Bio Section */
+        .news-author-bio-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--news-shadow);
+            margin-bottom: 30px;
+        }
+
+        .news-author-bio-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .news-author-bio-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--news-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .news-author-bio-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--news-primary);
+            margin-bottom: 5px;
+        }
+
+        .news-author-bio-role {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        .news-author-bio-text {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .news-author-bio-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .news-author-social-link {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(0, 49, 89, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--news-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .news-author-social-link:hover {
+            background: var(--news-primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Related News Section */
+        .news-related-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--news-shadow);
+            margin-bottom: 30px;
+        }
+
+        .news-related-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--news-primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .news-related-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--news-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #e9ecef;
+        }
+
+        .news-related-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--news-hover-shadow);
+        }
+
+        .news-related-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-related-content {
+            padding: 20px;
+        }
+
+        .news-related-category {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(0, 49, 89, 0.1);
+            color: var(--news-primary);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .news-related-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--news-primary);
+            margin-bottom: 10px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-related-card-title a {
+            color: var(--news-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .news-related-card-title a:hover {
+            color: var(--news-secondary);
+        }
+
+        .news-related-excerpt {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-related-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        .news-related-date {
+            display: flex;
+            align-items: center;
+        }
+
+        .news-related-date i {
+            margin-right: 5px;
+            color: var(--news-primary);
+        }
+
+        .news-related-readmore {
+            color: var(--news-primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .news-related-readmore:hover {
+            color: var(--news-secondary);
+        }
+
+        /* Comments Section */
+        .news-comments-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--news-shadow);
+            margin-bottom: 30px;
+        }
+
+        .news-comments-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--news-primary);
+            margin-bottom: 30px;
+        }
+
+        .news-comment-form {
+            background: rgba(0, 49, 89, 0.02);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .news-form-group {
+            margin-bottom: 20px;
+        }
+
+        .news-form-label {
+            font-weight: 600;
+            color: var(--news-primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .news-form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .news-form-control:focus {
+            outline: none;
+            border-color: var(--news-primary);
+            box-shadow: 0 0 0 3px rgba(0, 49, 89, 0.1);
+        }
+
+        .news-form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .news-submit-btn {
+            background: var(--news-gradient);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .news-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 49, 89, 0.3);
+        }
+
+        .news-comment-item {
+            padding: 20px;
+            background: rgba(0, 49, 89, 0.02);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .news-comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .news-comment-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--news-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        .news-comment-author {
+            font-weight: 600;
+            color: var(--news-primary);
+        }
+
+        .news-comment-date {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        .news-comment-text {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Sidebar */
+        .news-sidebar {
+            position: sticky;
+            top: 20px;
+        }
+
+        .news-sidebar-widget {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--news-shadow);
+            margin-bottom: 30px;
+        }
+
+        .news-widget-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--news-primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--news-primary);
+        }
+
+        .news-popular-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .news-popular-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .news-popular-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .news-popular-content {
+            flex: 1;
+        }
+
+        .news-popular-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--news-primary);
+            margin-bottom: 8px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-popular-title a {
+            color: var(--news-primary);
+            text-decoration: none;
+        }
+
+        .news-popular-title a:hover {
+            color: var(--news-secondary);
+        }
+
+        .news-popular-date {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        /* Newsletter Widget */
+        .news-newsletter-widget {
+            background: var(--news-gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .news-newsletter-widget .news-widget-title {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .news-newsletter-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .news-newsletter-btn {
+            background: white;
+            color: var(--news-primary);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .news-newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .news-main-title {
+                font-size: 1.8rem;
+            }
+
+            .news-content-section {
+                padding: 25px 20px;
+            }
+
+            .news-content {
+                font-size: 1rem;
+            }
+
+            .news-meta-info {
+                gap: 15px;
+            }
+
+            .news-sidebar {
+                position: static;
+                margin-top: 30px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .news-share-container,
+            .news-comments-section,
+            .news-related-section,
+            .news-sidebar {
+                display: none;
+            }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+    <!-- Breadcrumb -->
+    <section class="news-breadcrumb-section">
+        <div class="container">
+            <nav class="news-breadcrumb" data-aos="fade-right">
+                <a href="{% url 'homepage' %}" class="news-breadcrumb-item">
+                    <i class="fas fa-home me-1"></i> Home
+                </a>
+                <span class="news-breadcrumb-separator">/</span>
+                <a href="{% url 'news_page' %}" class="news-breadcrumb-item">News</a>
+                <span class="news-breadcrumb-separator">/</span>
+                <span class="news-breadcrumb-item active">{{target_news.short_title}}</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Left Column - Main News Content -->
+                <div class="col-lg-8">
+                    <!-- News Header -->
+                    <div class="news-header-section" data-aos="fade-up">
+                        <div class="container-fluid">
+                            <span class="news-category-badge">{{target_news.category}}</span>
+                            <h1 class="news-main-title">{{target_news.actual_title}}</h1>
+                            
+                            <div class="news-meta-info">
+                                <div class="news-author-info news-meta-item">
+                                    <div class="news-author-avatar">{{target_news.news_writer_name|first|upper}}</div>
+                                    <div>
+                                        <div class="news-author-name">{{target_news.news_writer_name}}</div>
+                                        <small>{{target_news.designation_news_writer}}</small>
+                                    </div>
+                                </div>
+                                <div class="news-meta-item">
+                                    <i class="far fa-calendar-alt"></i>
+                                    <span>{{target_news.publish_date|date:"F d, Y"}}</span>
+                                </div>
+                                <div class="news-meta-item">
+                                    <i class="far fa-clock"></i>
+                                    <span>{{target_news.time_to_read}}</span>
+                                </div>
+                                <div class="news-meta-item">
+                                    <i class="far fa-eye"></i>
+                                    <span>{{target_news.views_count}} view</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Image -->
+                    <img src="{{target_news.image.url}}" alt="Marine Safety" class="news-featured-image" data-aos="fade-up">
+
+                    <!-- News Content -->
+                    <div class="news-content-section" data-aos="fade-up">
+                        <div class="news-content">
+                            {{target_news.description_of_news|safe}}
+                            <!-- <p>আন্তর্জাতিক সমুদ্র সংস্থা (IMO) সম্প্রতি নতুন নিরাপত্তা বিধি ঘোষণা করেছে যা ২০২৬ সালের জানুয়ারি থেকে কার্যকর হবে। এই নতুন বিধি সমুদ্রগামী জাহাজের নিরাপত্তা ব্যবস্থা আরও কঠোর করবে এবং মেরিনারদের জন্য নতুন প্রশিক্ষণের প্রয়োজন হবে।</p>
+
+                            <p>এই পরিবর্তনগুলি মূলত সাম্প্রতিক সমুদ্র দুর্ঘটনার ঘটনাগুলির পরিপ্রেক্ষিতে করা হয়েছে, যেখানে দেখা গেছে যে পুরনো নিরাপত্তা ব্যবস্থা পর্যাপ্ত ছিল না। নতুন বিধিমালা জাহাজের সকল সদস্যদের নিরাপত্তা প্রশিক্ষণ, জরুরি পরিস্থিতি মোকাবেলা এবং আধুনিক প্রযুক্তির ব্যবহারে গুরুত্ব দেয়।</p>
+
+                            <div class="news-highlight-box">
+                                <h4><i class="fas fa-lightbulb"></i>মূল বিষয়গুলি</h4>
+                                <ul>
+                                    <li>সকল মেরিনারদের জন্য বাধ্যতামূলক অতিরিক্ত নিরাপত্তা প্রশিক্ষণ</li>
+                                    <li>আধুনিক সেফটি ইকুইপমেন্ট ব্যবহারের বাধ্যবাধকতা</li>
+                                    <li>জরুরি পরিস্থিতি মোকাবেলার নতুন প্রোটোকল</li>
+                                    <li>ডিজিটাল সেফটি সিস্টেম ইমপ্লিমেন্টেশন</li>
+                                </ul>
+                            </div>
+
+                            <h2>নতুন বিধির প্রধান বৈশিষ্ট্যসমূহ</h2>
+
+                            <p>নতুন নিরাপত্তা বিধিতে বেশ কয়েকটি গুরুত্বপূর্ণ পরিবর্তন আনা হয়েছে যা প্রতিটি মেরিনারের জানা উচিত:</p>
+
+                            <h3>১. উন্নত প্রশিক্ষণ প্রয়োজনীয়তা</h3>
+                            <p>সকল ডেক এবং ইঞ্জিন অফিসারদের জন্য নতুন সেফটি কোর্স সম্পন্ন করা বাধ্যতামূলক হবে। এই কোর্সগুলিতে অন্তর্ভুক্ত থাকবে:</p>
+                            <ul>
+                                <li>অ্যাডভান্সড ফায়ার ফাইটিং টেকনিক</li>
+                                <li>নতুন লাইফবোট অপারেশন পদ্ধতি</li>
+                                <li>জরুরি মেডিকেল রেসপন্স ট্রেনিং</li>
+                                <li>ডিজিটাল সেফটি সিস্টেম ম্যানেজমেন্ট</li>
+                            </ul>
+
+                            <h3>২. জাহাজে আধুনিক সরঞ্জাম</h3>
+                            <p>সকল জাহাজে নতুন প্রযুক্তির নিরাপত্তা সরঞ্জাম থাকতে হবে। এর মধ্যে রয়েছে স্মার্ট ফায়ার ডিটেকশন সিস্টেম, অটোমেটিক এমার্জেন্সি রেসপন্স সিস্টেম এবং উন্নত কমিউনিকেশন ডিভাইস।</p>
+
+                            <blockquote>
+                                "নতুন নিরাপত্তা বিধি আমাদের মেরিনারদের জীবন রক্ষায় গুরুত্বপূর্ণ ভূমিকা পালন করবে। এটি একটি ইতিবাচক পদক্ষেপ।" - ক্যাপ্টেন জামাল উদ্দিন, প্রবীণ মেরিন অফিসার
+                            </blockquote>
+
+                            <h3>৩. পরিবেশগত নিরাপত্তা</h3>
+                            <p>নতুন বিধিমালায় পরিবেশ সুরক্ষার বিষয়টিও গুরুত্ব পেয়েছে। জাহাজ থেকে কোনো ধরনের দূষণ রোধে কঠোর ব্যবস্থা নেওয়া হয়েছে। এতে অন্তর্ভুক্ত রয়েছে:</p>
+                            <ul>
+                                <li>তেল নিঃসরণ প্রতিরোধ ব্যবস্থা</li>
+                                <li>বর্জ্য ব্যবস্থাপনা প্রোটোকল</li>
+                                <li>জ্বালানি দক্ষতা মনিটরিং</li>
+                                <li>সামুদ্রিক বাস্তুতন্ত্র সুরক্ষা</li>
+                            </ul>
+
+                            <h2>মেরিনারদের জন্য কর্মপরিকল্পনা</h2>
+
+                            <p>নতুন বিধি কার্যকর হওয়ার আগে মেরিনারদের প্রস্তুতি নেওয়া জরুরি। নিম্নলিখিত পদক্ষেপগুলি অনুসরণ করুন:</p>
+
+                            <ol>
+                                <li><strong>প্রশিক্ষণ কোর্স সম্পন্ন করুন:</strong> স্বীকৃত প্রশিক্ষণ কেন্দ্র থেকে নতুন সেফটি কোর্স সম্পন্ন করুন</li>
+                                <li><strong>সার্টিফিকেট আপডেট করুন:</strong> আপনার সকল নিরাপত্তা সার্টিফিকেট আপডেট রাখুন</li>
+                                <li><strong>নতুন প্রযুক্তি শিখুন:</strong> জাহাজে ব্যবহৃত নতুন সেফটি সরঞ্জাম সম্পর্কে জানুন</li>
+                                <li><strong>নিয়মিত ড্রিল অনুশীলন:</strong> জরুরি পরিস্থিতি মোকাবেলার জন্য নিয়মিত অনুশীলন করুন</li>
+                            </ol>
+
+                            <h3>খরচ এবং সময়সীমা</h3>
+                            <p>নতুন প্রশিক্ষণের জন্য প্রায় ২-৩ সপ্তাহ সময় লাগবে এবং খরচ হবে ৫০,০০০-৮০,০০০ টাকা। তবে অনেক শিপিং কোম্পানি এই খরচ বহন করবে।</p>
+
+                            <div class="news-highlight-box">
+                                <h4><i class="fas fa-calendar-check"></i>গুরুত্বপূর্ণ তারিখসমূহ</h4>
+                                <ul>
+                                    <li><strong>১ জানুয়ারি, ২০২৬:</strong> নতুন বিধি কার্যকর</li>
+                                    <li><strong>১ মার্চ, ২০২৬:</strong> প্রশিক্ষণ সম্পন্নের শেষ তারিখ</li>
+                                    <li><strong>১ জুন, ২০২৬:</strong> জাহাজে নতুন সরঞ্জাম স্থাপনের শেষ সময়</li>
+                                </ul>
+                            </div>
+
+                            <h2>সিদ্ধান্ত</h2>
+                            <p>নতুন নিরাপত্তা বিধি মেরিনারদের জন্য অতিরিক্ত কাজ হতে পারে, তবে এটি আপনার এবং আপনার সহকর্মীদের জীবন রক্ষায় গুরুত্বপূর্ণ ভূমিকা পালন করবে। সময়মতো প্রস্তুতি নিয়ে এবং প্রয়োজনীয় প্রশিক্ষণ সম্পন্ন করে আপনি নিরাপদে সমুদ্রে কাজ চালিয়ে যেতে পারবেন।</p>
+
+                            <p>এই বিষয়ে আরও তথ্যের জন্য IMO এর অফিসিয়াল ওয়েবসাইট ভিজিট করুন অথবা আপনার শিপিং কোম্পানির HR বিভাগের সাথে যোগাযোগ করুন।</p> -->
+                        </div>
+                    </div>
+
+                    <!-- Tags and Share -->
+                    <div class="news-tags-share-section" data-aos="fade-up">
+                        <div class="news-tags-container">
+                            <span class="news-tags-label"><i class="fas fa-tags me-2"></i>Tags:</span>
+                            {% for tag in tags %}
+                                <a href="#" class="news-tag">{{ tag }}</a>
+                            {% empty %}
+                                <span class="text-muted">No tags available</span>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="news-share-container">
+                            <span class="news-share-label"><i class="fas fa-share-alt me-2"></i>Share This News</span>
+                            <div class="news-share-buttons">
+                                <a href="#" class="news-share-btn facebook" title="Facebook এ শেয়ার করুন">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="news-share-btn twitter" title="Twitter এ শেয়ার করুন">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="news-share-btn linkedin" title="LinkedIn এ শেয়ার করুন">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="news-share-btn whatsapp" title="WhatsApp এ শেয়ার করুন">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="#" class="news-share-btn email" title="ইমেইল করুন">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="news-share-btn copy" title="লিংক কপি করুন" onclick="copyNewsLink(event)">
+                                    <i class="fas fa-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Author Bio -->
+                    <div class="news-author-bio-section" data-aos="fade-up">
+                        <div class="news-author-bio-header">
+                            <div class="news-author-bio-avatar">{{target_news.news_writer_name|first|upper}}</div>
+                            <div>
+                                <h4 class="news-author-bio-title">{{target_news.news_writer_name}}</h4>
+                                <p class="news-author-bio-role">{{target_news.designation_news_writer}}</p>
+                            </div>
+                        </div>
+                        <p class="news-author-bio-text">{{target_news.experience_of_writer}}</p>
+                        <div class="news-author-bio-social">
+                            <a href="#" class="news-author-social-link" title="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="news-author-social-link" title="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="news-author-social-link" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="news-author-social-link" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Related News -->
+                    <div class="news-related-section" data-aos="fade-up">
+                        <h3 class="news-related-title">Related News</h3>
+                        <div class="row g-4" id="related-news-container">
+                            {% for news in related_news %}
+                            <div class="col-md-4 related-news-item {% if forloop.counter > 3 %}hidden{% endif %}">
+                                <div class="news-related-card">
+                                    <img src="{{ news.image.url }}" alt="{{ news.short_title }}" class="news-related-image">
+                                    <div class="news-related-content">
+                                        <span class="news-related-category">{{ news.category }}</span>
+                                        <h5 class="news-related-card-title">
+                                            <a href="{% url 'news_details_page' news.id %}">{{ news.short_title }}</a>
+                                        </h5>
+                                        <p class="news-related-excerpt">{{ news.tag }}</p>
+                                        <div class="news-related-meta">
+                                            <span class="news-related-date">
+                                                <i class="far fa-calendar-alt"></i> {{ news.publish_date|date:"d M Y" }}
+                                            </span>
+                                            <a href="{% url 'news_details_page' news.id %}" class="news-related-readmore">
+                                                Show details <i class="fas fa-arrow-right"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p>No news under this category</p>
+                            {% endfor %}
+                        </div>
+
+                        {% if related_news|length > 3 %}
+                        <div class="text-center mt-3">
+                            <button id="toggle-related-btn" class="btn btn-outline-primary">Show More</button>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- <div class="news-related-section" data-aos="fade-up">
+                        <h3 class="news-related-title">Related News</h3>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="news-related-card">
+                                    <img src="https://images.unsplash.com/photo-1562141961-7a1a862a3891?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Related News 1" class="news-related-image">
+                                    <div class="news-related-content">
+                                        <span class="news-related-category">প্রশিক্ষণ</span>
+                                        <h5 class="news-related-card-title">
+                                            <a href="#">নতুন STCW প্রশিক্ষণ প্রোগ্রাম চালু হচ্ছে</a>
+                                        </h5>
+                                        <p class="news-related-excerpt">মেরিনারদের জন্য নতুন STCW প্রশিক্ষণ প্রোগ্রাম শীঘ্রই চালু হতে যাচ্ছে যা আন্তর্জাতিক মান অনুসরণ করবে...</p>
+                                        <div class="news-related-meta">
+                                            <span class="news-related-date">
+                                                <i class="far fa-calendar-alt"></i> ১০ অক্টোবর, ২০২৫
+                                            </span>
+                                            <a href="#" class="news-related-readmore">বিস্তারিত <i class="fas fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="news-related-card">
+                                    <img src="https://images.unsplash.com/photo-1569012871812-f38ee64cd54c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Related News 2" class="news-related-image">
+                                    <div class="news-related-content">
+                                        <span class="news-related-category">ক্যারিয়ার</span>
+                                        <h5 class="news-related-card-title">
+                                            <a href="#">মেরিনারদের বেতন বৃদ্ধির সুসংবাদ</a>
+                                        </h5>
+                                        <p class="news-related-excerpt">আন্তর্জাতিক শিপিং কোম্পানিগুলো মেরিনারদের বেতন ১৫% বৃদ্ধির ঘোষণা দিয়েছে এই বছর...</p>
+                                        <div class="news-related-meta">
+                                            <span class="news-related-date">
+                                                <i class="far fa-calendar-alt"></i> ০৮ অক্টোবর, ২০২৫
+                                            </span>
+                                            <a href="#" class="news-related-readmore">বিস্তারিত <i class="fas fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="news-related-card">
+                                    <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Related News 3" class="news-related-image">
+                                    <div class="news-related-content">
+                                        <span class="news-related-category">প্রযুক্তি</span>
+                                        <h5 class="news-related-card-title">
+                                            <a href="#">স্মার্ট শিপ প্রযুক্তি: ভবিষ্যতের জাহাজ</a>
+                                        </h5>
+                                        <p class="news-related-excerpt">কৃত্রিম বুদ্ধিমত্তা এবং অটোমেশন প্রযুক্তি জাহাজ শিল্পে বিপ্লব আনছে। জেনে নিন বিস্তারিত...</p>
+                                        <div class="news-related-meta">
+                                            <span class="news-related-date">
+                                                <i class="far fa-calendar-alt"></i> ০৫ অক্টোবর, ২০২৫
+                                            </span>
+                                            <a href="#" class="news-related-readmore">বিস্তারিত <i class="fas fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <!-- Comments Section -->
+                    <div class="news-comments-section" data-aos="fade-up">
+                        <h3 class="news-comments-title"><i class="fas fa-comments me-2"></i>All Comments</h3>
+                        
+                        <!-- Comment Form -->
+                        <div class="news-comment-form">
+                            <h5 class="mb-3">Write Your Comment</h5>
+                            <form id="commentForm">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="news-form-group">
+                                            <label class="news-form-label">Name *</label>
+                                            <input type="text" id="commentator_name" class="news-form-control" placeholder="your name" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="news-form-group">
+                                            <label class="news-form-label">Email *</label>
+                                            <input type="email" id="commentator_email" class="news-form-control" placeholder="your email" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="news-form-group">
+                                    <label class="news-form-label">Comment *</label>
+                                    <textarea class="news-form-control news-form-textarea" id="commentator_details" placeholder="share your valuable thinking..." required></textarea>
+                                </div>
+                                <button type="submit" class="news-submit-btn">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- comments from database -->
+                        {% for comment in target_news.comments_record.all %}
+                            <div class="news-comment-item">
+                                <div class="news-comment-header">
+                                    <div class="news-comment-avatar">{{ comment.commentator_name|first|upper }}</div>
+                                    <div>
+                                        <div class="news-comment-author">{{ comment.commentator_name }}</div>
+                                        <div class="news-comment-date">{{ comment.comment_date|date:"d M Y - h:i A" }}</div>
+                                    </div>
+                                </div>
+                                <p class="news-comment-text">{{ comment.comment_details }}</p>
+                            </div>
+                        {% empty %}
+                            <p style="color:red;">⚠️ Nobody Comments yet!</p>
+                            <!-- Existing Comments -->
+                            <!-- <div class="news-comment-item">
+                                <div class="news-comment-header">
+                                    <div class="news-comment-avatar">স</div>
+                                    <div>
+                                        <div class="news-comment-author">সাইফুল ইসলাম</div>
+                                        <div class="news-comment-date">১৪ অক্টোবর, ২০২৫ - ০৮:৩০ PM</div>
+                                    </div>
+                                </div>
+                                <p class="news-comment-text">অসাধারণ তথ্যবহুল আর্টিকেল! নতুন নিরাপত্তা বিধি সম্পর্কে বিস্তারিত জানতে পারলাম। ধন্যবাদ শেয়ার করার জন্য।</p>
+                            </div>
+
+                            <div class="news-comment-item">
+                                <div class="news-comment-header">
+                                    <div class="news-comment-avatar">র</div>
+                                    <div>
+                                        <div class="news-comment-author">রফিকুল হক</div>
+                                        <div class="news-comment-date">১৪ অক্টোবর, ২০২৫ - ০৬:১৫ PM</div>
+                                    </div>
+                                </div>
+                                <p class="news-comment-text">প্রশিক্ষণ কোর্সের খরচ নিয়ে আরও বিস্তারিত জানতে চাই। কোথায় যোগাযোগ করব?</p>
+                            </div>
+
+                            <div class="news-comment-item">
+                                <div class="news-comment-header">
+                                    <div class="news-comment-avatar">ন</div>
+                                    <div>
+                                        <div class="news-comment-author">নাজমুল হাসান</div>
+                                        <div class="news-comment-date">১৩ অক্টোবর, ২০২৫ - ১০:২০ PM</div>
+                                    </div>
+                                </div>
+                                <p class="news-comment-text">খুবই গুরুত্বপূর্ণ আপডেট। আমরা মেরিনারদের এই বিষয়ে সচেতন হওয়া দরকার।</p>
+                            </div> -->
+                        {% endfor %}
+
+                        
+                    </div>
+                </div>
+
+                <!-- Right Column - Sidebar -->
+                <div class="col-lg-4">
+                    <div class="news-sidebar">
+                        <!-- Popular News Widget -->
+                        <div class="news-sidebar-widget" data-aos="fade-left">
+                            <h4 class="news-widget-title">Popular News</h4>
+                            {% for news in popular_news %}
+                                <div class="news-popular-item">
+                                    <img src="{{news.image.url}}" alt="Popular 1" class="news-popular-image">
+                                    <div class="news-popular-content">
+                                        <h6 class="news-popular-title">
+                                            <a href="{% url 'news_details_page' news.id %}">{{news.actual_title}}</a>
+                                        </h6>
+                                        <span class="news-popular-date">{{news.publish_date|date:"d M Y"}}</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                            <!-- <div class="news-popular-item">
+                                <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Popular 1" class="news-popular-image">
+                                <div class="news-popular-content">
+                                    <h6 class="news-popular-title">
+                                        <a href="#">মেরিনারদের জন্য নতুন ভিসা পলিসি ঘোষণা</a>
+                                    </h6>
+                                    <span class="news-popular-date">১২ অক্টোবর, ২০২৫</span>
+                                </div>
+                            </div>
+                            <div class="news-popular-item">
+                                <img src="https://images.unsplash.com/photo-1519452575417-564c1401ecc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Popular 2" class="news-popular-image">
+                                <div class="news-popular-content">
+                                    <h6 class="news-popular-title">
+                                        <a href="#">সমুদ্রে ডিজিটাল কানেক্টিভিটি উন্নয়ন</a>
+                                    </h6>
+                                    <span class="news-popular-date">১০ অক্টোবর, ২০২৫</span>
+                                </div>
+                            </div>
+                            <div class="news-popular-item">
+                                <img src="https://images.unsplash.com/photo-1562141961-7a1a862a3891?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Popular 3" class="news-popular-image">
+                                <div class="news-popular-content">
+                                    <h6 class="news-popular-title">
+                                        <a href="#">মেরিন ইঞ্জিনিয়ার চাহিদা বৃদ্ধি পাচ্ছে</a>
+                                    </h6>
+                                    <span class="news-popular-date">০৮ অক্টোবর, ২০২৫</span>
+                                </div>
+                            </div>
+                            <div class="news-popular-item">
+                                <img src="https://images.unsplash.com/photo-1569012871812-f38ee64cd54c?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Popular 4" class="news-popular-image">
+                                <div class="news-popular-content">
+                                    <h6 class="news-popular-title">
+                                        <a href="#">পরিবেশবান্ধব জাহাজ প্রযুক্তি</a>
+                                    </h6>
+                                    <span class="news-popular-date">০৫ অক্টোবর, ২০২৫</span>
+                                </div>
+                            </div> -->
+                        </div>
+
+                        <!-- Newsletter Widget -->
+                        <div class="news-sidebar-widget news-newsletter-widget" data-aos="fade-left" data-aos-delay="200">
+                            <h4 class="news-widget-title">Subscribe Newsletter</h4>
+                            <p class="mb-3">Please Subscribe and Get Weekly Update</p>
+                            <form id="newsletterForm">
+                                <input type="email" id="subscriber_email" class="news-newsletter-input" placeholder="your email" required>
+                                <button type="submit" class="news-newsletter-btn">
+                                    <i class="fas fa-envelope me-2"></i>Subscribe
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Categories Widget -->
+                        <div class="news-sidebar-widget" data-aos="fade-left" data-aos-delay="300">
+                            <h4 class="news-widget-title">Categories</h4>
+                            <div class="d-flex flex-column gap-2">
+                                {% for category in news_categories%}
+                                    <a href="{% url 'news_page'%}" class="news-tag d-block text-center"><b>{{category.category_name}} ({{ category.news_record.count }})</b></a>
+                                {%endfor%}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% endblock %}
+
+{% block js_extra %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-quart',
+            once: true,
+            offset: 100
+        });
+
+        // Copy link functionality
+        function copyNewsLink(event) {
+            event.preventDefault();
+            const currentURL = window.location.href;
+            
+            navigator.clipboard.writeText(currentURL).then(() => {
+                showNewsNotification('Link Copied!', 'success');
+            }).catch(() => {
+                showNewsNotification('failed to copy', 'error');
+            });
+        }
+
+        // Comment form submission
+        document.getElementById('commentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            // form data collection
+            const formData = {
+                name: document.getElementById("commentator_name").value.trim(),
+                email: document.getElementById("commentator_email").value.trim(),
+                description: document.getElementById("commentator_details").value.trim()
+            }
+            // news_id টা Django context থেকে আনো
+            const newsId = "{{ target_news.id }}";
+            // form data send through fetch api
+            try {
+                // Replace this URL with your backend API endpoint
+                const response = await fetch(`/api/comments_form_save/${newsId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        "X-CSRFToken": "{{ csrf_token }}"
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    this.reset();
+                    console.log(response.body)
+                    showNewsNotification('Your comments submitted successfully. Soon it will be published here', 'success!');
+                } 
+                else {
+                    throw new Error('Server responded with an error');
+                }
+            } 
+            catch (error) {
+                console.error('Submission error:', error);
+                showNewsNotification('Failed to submit. Something went wrong', 'error!');
+            } 
+            
+        });
+
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit',async function(e) {
+            e.preventDefault();
+            // form data collection
+            const formData = {
+                email: document.getElementById("subscriber_email").value.trim()
+            }
+            // form data send through fetch api
+            try {
+                // Replace this URL with your backend API endpoint
+                const response = await fetch('/api/newsletter_form_save/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        "X-CSRFToken": "{{ csrf_token }}"
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    this.reset();
+                    console.log(response.body)
+                    showNewsNotification('Thanks for subscribe, We will provide you more valuable news through email.', 'success!');
+                } 
+                else {
+                    throw new Error('Server responded with an error');
+                }
+            } 
+            catch (error) {
+                console.error('Submission error:', error);
+                showNewsNotification('Failed to submit. Something went wrong', 'error!');
+            } 
+        });
+
+        // Notification system
+        function showNewsNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            const bgColor = type === 'success' ? 'success' : type === 'error' ? 'danger' : 'info';
+            notification.className = `alert alert-${bgColor} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 400px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Social share functionality
+        document.querySelectorAll('.news-share-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.classList.contains('copy')) {
+                    return; // Already handled by copyNewsLink function
+                }
+                
+                e.preventDefault();
+                const newsTitle = document.querySelector('.news-main-title').textContent;
+                const newsURL = window.location.href;
+                
+                if (this.classList.contains('facebook')) {
+                    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(newsURL)}`, '_blank', 'width=600,height=400');
+                } else if (this.classList.contains('twitter')) {
+                    window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(newsURL)}&text=${encodeURIComponent(newsTitle)}`, '_blank', 'width=600,height=400');
+                } else if (this.classList.contains('linkedin')) {
+                    window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(newsURL)}&title=${encodeURIComponent(newsTitle)}`, '_blank', 'width=600,height=400');
+                } else if (this.classList.contains('whatsapp')) {
+                    window.open(`https://wa.me/?text=${encodeURIComponent(newsTitle + ' - ' + newsURL)}`, '_blank');
+                } else if (this.classList.contains('email')) {
+                    window.location.href = `mailto:?subject=${encodeURIComponent(newsTitle)}&body=${encodeURIComponent(newsURL)}`;
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Reading progress bar
+        function updateReadingProgress() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            // You can add a progress bar element if needed
+            // document.getElementById('readingProgressBar').style.width = scrolled + '%';
+        }
+
+        window.addEventListener('scroll', updateReadingProgress);
+
+        // Track reading time
+        let startTime = Date.now();
+        let totalReadingTime = 0;
+
+        window.addEventListener('beforeunload', function() {
+            totalReadingTime = Math.floor((Date.now() - startTime) / 1000);
+            console.log(`Total reading time: ${totalReadingTime} seconds`);
+            // You can send this data to your analytics service
+        });
+
+        // Related news card hover effects
+        document.querySelectorAll('.news-related-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Popular news hover effects
+        document.querySelectorAll('.news-popular-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.background = 'rgba(0, 49, 89, 0.05)';
+                this.style.transform = 'translateX(5px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.background = 'transparent';
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Auto-adjust sidebar on scroll (sticky behavior)
+        function adjustSidebar() {
+            const sidebar = document.querySelector('.news-sidebar');
+            const sidebarTop = sidebar.offsetTop;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > sidebarTop - 20) {
+                sidebar.style.position = 'sticky';
+                sidebar.style.top = '20px';
+            } else {
+                sidebar.style.position = 'static';
+            }
+        }
+
+        // Image lazy loading
+        document.querySelectorAll('img[data-src]').forEach(img => {
+            img.setAttribute('src', img.getAttribute('data-src'));
+            img.onload = function() {
+                img.removeAttribute('data-src');
+            };
+        });
+
+        // Print functionality
+        function printNewsArticle() {
+            window.print();
+        }
+
+        // Add print button functionality if needed
+        // document.getElementById('printBtn').addEventListener('click', printNewsArticle);
+
+        // Save article to reading list (localStorage)
+        function saveToReadingList() {
+            const articleData = {
+                title: document.querySelector('.news-main-title').textContent,
+                url: window.location.href,
+                date: new Date().toISOString(),
+                category: document.querySelector('.news-category-badge').textContent
+            };
+
+            try {
+                let readingList = JSON.parse(localStorage.getItem('readingList')) || [];
+                
+                // Check if article already exists
+                if (!readingList.some(item => item.url === articleData.url)) {
+                    readingList.push(articleData);
+                    localStorage.setItem('readingList', JSON.stringify(readingList));
+                    showNewsNotification('Listed article in the reading list!', 'success');
+                } else {
+                    showNewsNotification('Already listed in the reading list।', 'info');
+                }
+            } catch(e) {
+                console.log('localStorage not available');
+            }
+        }
+
+        // View tracking
+        function trackNewsView() {
+            const newsId = window.location.pathname.split('/').pop();
+            const viewData = {
+                newsId: newsId,
+                timestamp: new Date().toISOString(),
+                referrer: document.referrer
+            };
+            
+            // Send to analytics service
+            console.log('News view tracked:', viewData);
+            // You can send this to your backend analytics
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Track page view
+            trackNewsView();
+            
+            // Add loading animation
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+
+            // Add tooltips to share buttons
+            document.querySelectorAll('.news-share-btn').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    const title = this.getAttribute('title');
+                    if (title) {
+                        console.log(title);
+                    }
+                });
+            });
+        });
+
+        // Font size adjuster (accessibility)
+        let currentFontSize = 1.1;
+        function adjustFontSize(action) {
+            const content = document.querySelector('.news-content');
+            if (action === 'increase' && currentFontSize < 1.5) {
+                currentFontSize += 0.1;
+            } else if (action === 'decrease' && currentFontSize > 0.9) {
+                currentFontSize -= 0.1;
+            } else if (action === 'reset') {
+                currentFontSize = 1.1;
+            }
+            content.style.fontSize = currentFontSize + 'rem';
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + P for print
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                printNewsArticle();
+            }
+            
+            // Ctrl/Cmd + S for save to reading list
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                saveToReadingList();
+            }
+        });
+
+        // // Estimate reading time
+        // function estimateReadingTime() {
+        //     const content = document.querySelector('.news-content').textContent;
+        //     const wordsPerMinute = 200;
+        //     const wordCount = content.trim().split(/\s+/).length;
+        //     const readingTime = Math.ceil(wordCount / wordsPerMinute);
+        //     return readingTime;
+        // }
+
+        // // Update reading time display
+        // const readingTimeEl = document.querySelector('.news-meta-info .news-meta-item:nth-child(3) span');
+        // if (readingTimeEl) {
+        //     const calculatedTime = estimateReadingTime();
+        //     // You can update the display if needed
+        // }
+
+        // // Comment reply functionality (if needed in future)
+        // function replyToComment(commentId) {
+        //     const replyForm = `
+        //         <div class="news-comment-reply-form mt-3">
+        //             <textarea class="news-form-control news-form-textarea" placeholder="আপনার উত্তর লিখুন..."></textarea>
+        //             <button class="news-submit-btn mt-2">উত্তর জমা দিন</button>
+        //         </div>
+        //     `;
+        //     // Implementation can be added based on your needs
+        // }
+
+        // // Infinite scroll for related news (if implementing)
+        // let newsPage = 1;
+        // function loadMoreNews() {
+        //     // Fetch more news from API
+        //     console.log('Loading page:', newsPage + 1);
+        //     newsPage++;
+        // }
+
+        // // Detect if user is at bottom of page
+        // window.addEventListener('scroll', function() {
+        //     if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100) {
+        //         // User is near bottom, can load more content
+        //         loadMoreNews();
+        //     }
+        // });
+
+        // // Add to favorites functionality
+        // function toggleFavorite() {
+        //     const articleData = {
+        //         title: document.querySelector('.news-main-title').textContent,
+        //         url: window.location.href
+        //     };
+
+        //     try {
+        //         let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        //         const index = favorites.findIndex(item => item.url === articleData.url);
+
+        //         if (index > -1) {
+        //             favorites.splice(index, 1);
+        //             showNewsNotification('ফেভারিট থেকে সরানো হয়েছে', 'info');
+        //         } else {
+        //             favorites.push(articleData);
+        //             showNewsNotification('ফেভারিটে যোগ করা হয়েছে!', 'success');
+        //         }
+
+        //         localStorage.setItem('favorites', JSON.stringify(favorites));
+        //     } catch(e) {
+        //         console.log('localStorage not available');
+        //     }
+        // }
+
+        // // Tag click tracking
+        // document.querySelectorAll('.news-tag').forEach(tag => {
+        //     tag.addEventListener('click', function(e) {
+        //         e.preventDefault();
+        //         const tagName = this.textContent.trim();
+        //         console.log('Tag clicked:', tagName);
+        //         // You can navigate to tag page or filter news by tag
+        //         // window.location.href = '/news/tag/' + encodeURIComponent(tagName);
+        //     });
+        // });
+
+        // // Related news click tracking
+        // document.querySelectorAll('.news-related-card a').forEach(link => {
+        //     link.addEventListener('click', function() {
+        //         const title = this.textContent;
+        //         console.log('Related news clicked:', title);
+        //         // Track which related news are being clicked
+        //     });
+        // });
+
+        // // Breadcrumb navigation
+        // document.querySelectorAll('.news-breadcrumb-item').forEach(item => {
+        //     item.addEventListener('click', function(e) {
+        //         if (!this.classList.contains('active')) {
+        //             // Navigate to the page
+        //             console.log('Breadcrumb clicked:', this.textContent);
+        //         }
+        //     });
+        // });
+    </script>
+
+    <!-- show more / show less -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const toggleBtn = document.getElementById("toggle-related-btn");
+            const relatedItems = document.querySelectorAll(".related-news-item");
+            let expanded = false;
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener("click", function() {
+                    expanded = !expanded;
+
+                    relatedItems.forEach((item, index) => {
+                        if (index >= 3) {
+                            item.classList.toggle("hidden");
+                        }
+                    });
+
+                    toggleBtn.textContent = expanded ? "Show Less" : "Show More";
+                });
+            }
+        });
+    </script>
+
+    <style>
+    .hidden {
+        display: none;
+    }
+    </style>
+
+{% endblock %}

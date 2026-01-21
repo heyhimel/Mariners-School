@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Info - The Mariner's School</title>
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #003159;
+            --brand-secondary: #004a7c;
+            --brand-light: #f8f9fa;
+            --brand-success: #28a745;
+            --brand-warning: #ffc107;
+            --brand-danger: #dc3545;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Quick Stats */
+        .stats-section {
+            background: var(--brand-light);
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--brand-primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 49, 89, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--brand-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .exam-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .exam-card:hover {
+            border-color: var(--brand-primary);
+            box-shadow: 0 20px 40px rgba(0, 49, 89, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .exam-card-header {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .exam-card-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.3), white, rgba(255,255,255,0.3));
+        }
+
+        .exam-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .exam-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .exam-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .exam-content {
+            padding: 2.5rem;
+        }
+
+        .exam-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            color: var(--brand-primary);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-content {
+            background: var(--brand-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--brand-primary);
+        }
+
+        .exam-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exam-list li {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .exam-list li:hover {
+            border-color: var(--brand-primary);
+            background: var(--brand-light);
+            transform: translateX(5px);
+        }
+
+        .exam-list li i {
+            color: var(--brand-primary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .requirement-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .requirement-card:hover {
+            border-color: var(--brand-primary);
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.1);
+        }
+
+        .requirement-title {
+            color: var(--brand-primary);
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--brand-primary);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.8rem;
+            top: 1.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--brand-primary);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--brand-primary);
+        }
+
+        .timeline-title {
+            color: var(--brand-primary);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-custom {
+            background: var(--brand-primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .alert-custom {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 1px solid #ffc107;
+            color: #856404;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .alert-custom i {
+            margin-right: 8px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .cta-text {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background: white;
+            color: var(--brand-primary);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn:hover {
+            background: var(--brand-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            color: var(--brand-primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .exam-content {
+                padding: 1.5rem;
+            }
+            
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .exam-card-header {
+                padding: 1.5rem;
+            }
+            
+            .timeline {
+                padding-left: 1.5rem;
+            }
+            
+            .timeline-item::before {
+                left: -1.3rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .exam-card:nth-child(1) { animation-delay: 0.1s; }
+        .exam-card:nth-child(2) { animation-delay: 0.2s; }
+        .exam-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center hero-content">
+                    <div class="hero-icon">📋</div>
+                    <h1 class="hero-title">Exam Information</h1>
+                    <p class="hero-subtitle">
+                        Complete guide to maritime examinations, certifications, and licensing requirements. 
+                        Everything you need to advance your maritime career with confidence.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Exam Types</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Students Helped</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <!-- STCW Certifications -->
+            <div class="exam-card fade-in">
+                <div class="exam-card-header">
+                    <span class="exam-icon">🛡️</span>
+                    <h2 class="exam-title">STCW Certifications</h2>
+                    <p class="exam-subtitle">Standards of Training, Certification and Watchkeeping for Seafarers</p>
+                </div>
+                
+                <div class="exam-content">
+                    <!-- Booking Process -->
+                    <div class="exam-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-calendar-check"></i>
+                            Booking Process
+                        </h3>
+                        <div class="section-content">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-title">1. Registration</div>
+                                    <p>Register online through approved training centers or maritime authorities. Create account and verify identity documents.</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-title">2. Document Submission</div>
+                                    <p>Submit required documents including medical certificates, sea service testimonials, and educational qualifications.</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-title">3. Payment & Scheduling</div>
+                                    <p>Pay examination fees and schedule your exam date. Early booking recommended due to limited slots.</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-title">4. Confirmation</div>
+                                    <p>Receive exam confirmation with venue details, timing, and required materials list.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exam Schedule -->
+                    <div class="exam-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-clock"></i>
+                            Exam Schedule
+                        </h3>
+                        <div class="section-content">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5 class="text-primary mb-3">Regular Sessions</h5>
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-calendar"></i> Monthly theory exams</li>
+                                        <li><i class="fas fa-clock"></i> 2-3 practical sessions per month</li>
+                                        <li><i class="fas fa-map-marker-alt"></i> Multiple examination centers</li>
+                                        <li><i class="fas fa-users"></i> Small batch sizes (15-20 candidates)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="text-primary mb-3">Peak Periods</h5>
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-exclamation-triangle"></i> High demand: March-May, Sept-Nov</li>
+                                        <li><i class="fas fa-hourglass-half"></i> Booking window: 2-3 months advance</li>
+                                        <li><i class="fas fa-money-bill"></i> Peak season surcharges may apply</li>
+                                        <li><i class="fas fa-redo"></i> Limited re-examination slots</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="alert-custom">
+                                <i class="fas fa-info-circle"></i>
+                                <strong>Important:</strong> Plan ahead and book early. Processing time can take up to 28 business days once all documents are received.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eligibility Criteria -->
+                    <div class="exam-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-check-circle"></i>
+                            Eligibility Criteria
+                        </h3>
+                        <div class="section-content">
+                            <div class="requirements-grid">
+                                <div class="requirement-card">
+                                    <div class="requirement-title">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        Educational Requirements
+                                    </div>
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-certificate"></i> Class 12 (Science stream) - 60% minimum</li>
+                                        <li><i class="fas fa-calculator"></i> Physics, Chemistry, Mathematics mandatory</li>
+                                        <li><i class="fas fa-language"></i> English proficiency required</li>
+                                        <li><i class="fas fa-award"></i> Degree preferred for officer level</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="requirement-card">
+                                    <div class="requirement-title">
+                                        <i class="fas fa-heartbeat"></i>
+                                        Medical Fitness
+                                    </div>
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-stethoscope"></i> Medical fitness certificate</li>
+                                        <li><i class="fas fa-eye"></i> Vision test (correctable to 6/6)</li>
+                                        <li><i class="fas fa-ear-listen"></i> Hearing test requirements</li>
+                                        <li><i class="fas fa-pills"></i> Color vision assessment</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="requirement-card">
+                                    <div class="requirement-title">
+                                        <i class="fas fa-ship"></i>
+                                        Sea Service
+                                    </div>
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-calendar-alt"></i> Minimum sea service as per grade</li>
+                                        <li><i class="fas fa-file-alt"></i> Service testimonials required</li>
+                                        <li><i class="fas fa-signature"></i> Approved by maritime authority</li>
+                                        <li><i class="fas fa-ship"></i> Vessel type restrictions may apply</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="requirement-card">
+                                    <div class="requirement-title">
+                                        <i class="fas fa-calendar-check"></i>
+                                        Age Requirements
+                                    </div>
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-child"></i> Minimum 17 years for basic training</li>
+                                        <li><i class="fas fa-user"></i> 18+ for watchkeeping duties</li>
+                                        <li><i class="fas fa-user-tie"></i> 20+ for officer of watch</li>
+                                        <li><i class="fas fa-crown"></i> 24+ for master/chief engineer</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificate of Competency (CoC) -->
+            <div class="exam-card fade-in">
+                <div class="exam-card-header">
+                    <span class="exam-icon">🏆</span>
+                    <h2 class="exam-title">Certificate of Competency (CoC)</h2>
+                    <p class="exam-subtitle">Professional certification for deck and engine officers</p>
+                </div>
+                
+                <div class="exam-content">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="exam-section">
+                                <h4 class="section-title">
+                                    <i class="fas fa-anchor"></i>
+                                    Deck Department
+                                </h4>
+                                <div class="section-content">
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-star"></i> <strong>Class IV:</strong> Officer of Watch (OOW)</li>
+                                        <li><i class="fas fa-star"></i> <strong>Class III:</strong> Chief Officer</li>
+                                        <li><i class="fas fa-star"></i> <strong>Class II:</strong> Master (Near Coastal)</li>
+                                        <li><i class="fas fa-star"></i> <strong>Class I:</strong> Master (Unlimited)</li>
+                                    </ul>
+                                    
+                                    <div class="alert-custom">
+                                        <i class="fas fa-info-circle"></i>
+                                        <strong>Sea Service Required:</strong> Progressive requirements from 12 months (Class IV) to 24 months (Class I)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="exam-section">
+                                <h4 class="section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    Engine Department
+                                </h4>
+                                <div class="section-content">
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-wrench"></i> <strong>Class V:</strong> Engineer Officer of Watch</li>
+                                        <li><i class="fas fa-wrench"></i> <strong>Class IV:</strong> Second Engineer</li>
+                                        <li><i class="fas fa-wrench"></i> <strong>Class II:</strong> Chief Engineer (Near Coastal)</li>
+                                        <li><i class="fas fa-wrench"></i> <strong>Class I:</strong> Chief Engineer (Unlimited)</li>
+                                    </ul>
+                                    
+                                    <div class="alert-custom">
+                                        <i class="fas fa-info-circle"></i>
+                                        <strong>Power Requirements:</strong> Certifications based on engine power (kW) limitations
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specialized Training -->
+            <div class="exam-card fade-in">
+                <div class="exam-card-header">
+                    <span class="exam-icon">⚙️</span>
+                    <h2 class="exam-title">Specialized Maritime Training</h2>
+                    <p class="exam-subtitle">Additional certifications for specialized maritime operations</p>
+                </div>
+                
+                <div class="exam-content">
+                    <div class="requirements-grid">
+                        <div class="requirement-card">
+                            <div class="requirement-title">
+                                <i class="fas fa-fire"></i>
+                                Advanced Fire Fighting
+                            </div>
+                            <ul class="exam-list">
+                                <li><i class="fas fa-clock"></i> 5-day intensive training</li>
+                                <li><i class="fas fa-hands-helping"></i> Practical & theoretical assessment</li>
+                                <li><i class="fas fa-redo"></i> Valid for 5 years</li>
+                                <li><i class="fas fa-dollar-sign"></i> Cost: $400-600</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="requirement-card">
+                            <div class="requirement-title">
+                                <i class="fas fa-life-ring"></i>
+                                Personal Survival Techniques
+                            </div>
+                            <ul class="exam-list">
+                                <li><i class="fas fa-clock"></i> 2-day training program</li>
+                                <li><i class="fas fa-water"></i> Pool-based survival exercises</li>
+                                <li><i class="fas fa-redo"></i> Valid for 5 years</li>
+                                <li><i class="fas fa-dollar-sign"></i> Cost: $200-350</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="requirement-card">
+                            <div class="requirement-title">
+                                <i class="fas fa-first-aid"></i>
+                                Medical First Aid
+                            </div>
+                            <ul class="exam-list">
+                                <li><i class="fas fa-clock"></i> 3-day comprehensive course</li>
+                                <li><i class="fas fa-stethoscope"></i> CPR & emergency procedures</li>
+                                <li><i class="fas fa-redo"></i> Valid for 5 years</li>
+                                <li><i class="fas fa-dollar-sign"></i> Cost: $300-450</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="requirement-card">
+                            <div class="requirement-title">
+                                <i class="fas fa-broadcast-tower"></i>
+                                GMDSS Radio Operation
+                            </div>
+                            <ul class="exam-list">
+                                <li><i class="fas fa-clock"></i> 5-day radio operation course</li>
+                                <li><i class="fas fa-satellite"></i> Satellite & terrestrial communication</li>
+                                <li><i class="fas fa-infinity"></i> Lifetime validity</li>
+                                <li><i class="fas fa-dollar-sign"></i> Cost: $500-750</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="requirement-card">
+                            <div class="requirement-title">
+                                <i class="fas fa-ship"></i>
+                                Ship Security Officer
+                            </div>
+                            <ul class="exam-list">
+                                <li><i class="fas fa-clock"></i> 6-day security training</li>
+                                <li><i class="fas fa-shield-alt"></i> ISPS Code compliance</li>
+                                <li><i class="fas fa-redo"></i> Valid for 5 years</li>
+                                <li><i class="fas fa-dollar-sign"></i> Cost: $600-800</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="requirement-card">
+                            <div class="requirement-title">
+                                <i class="fas fa-oil-can"></i>
+                                Tanker Operations
+                            </div>
+                            <ul class="exam-list">
+                                <li><i class="fas fa-clock"></i> Specialized 5-day course</li>
+                                <li><i class="fas fa-flask"></i> Chemical/Oil/Gas variants</li>
+                                <li><i class="fas fa-redo"></i> Valid for 5 years</li>
+                                <li><i class="fas fa-dollar-sign"></i> Cost: $700-950</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-custom">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>Pro Tip:</strong> Bundle multiple specialized courses together for discounted rates. Many training centers offer package deals for combined certifications.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical & Documentation -->
+            <div class="exam-card fade-in">
+                <div class="exam-card-header">
+                    <span class="exam-icon">🏥</span>
+                    <h2 class="exam-title">Medical Certification & Documentation</h2>
+                    <p class="exam-subtitle">Health requirements and document processing for maritime careers</p>
+                </div>
+                
+                <div class="exam-content">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="exam-section">
+                                <h4 class="section-title">
+                                    <i class="fas fa-user-md"></i>
+                                    Medical Examination
+                                </h4>
+                                <div class="section-content">
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-hospital"></i> Authorized medical centers only</li>
+                                        <li><i class="fas fa-eye"></i> Vision: 6/6 (correctable)</li>
+                                        <li><i class="fas fa-ear-listen"></i> Hearing: Whisper test required</li>
+                                        <li><i class="fas fa-palette"></i> Color vision: Ishihara test</li>
+                                        <li><i class="fas fa-heartbeat"></i> Cardiovascular fitness</li>
+                                        <li><i class="fas fa-lungs"></i> Respiratory function</li>
+                                        <li><i class="fas fa-vial"></i> Blood & urine analysis</li>
+                                        <li><i class="fas fa-x-ray"></i> Chest X-ray mandatory</li>
+                                    </ul>
+                                    
+                                    <span class="badge-custom">Valid for 2 years</span>
+                                    <span class="badge-custom">Cost: $150-250</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="exam-section">
+                                <h4 class="section-title">
+                                    <i class="fas fa-file-alt"></i>
+                                    Required Documents
+                                </h4>
+                                <div class="section-content">
+                                    <ul class="exam-list">
+                                        <li><i class="fas fa-id-card"></i> Valid passport/national ID</li>
+                                        <li><i class="fas fa-graduation-cap"></i> Educational certificates</li>
+                                        <li><i class="fas fa-camera"></i> Passport-size photographs</li>
+                                        <li><i class="fas fa-stamp"></i> Police clearance certificate</li>
+                                        <li><i class="fas fa-ship"></i> Sea service discharge books</li>
+                                        <li><i class="fas fa-signature"></i> Experience certificates</li>
+                                        <li><i class="fas fa-certificate"></i> Previous maritime certificates</li>
+                                        <li><i class="fas fa-money-check"></i> Fee payment receipts</li>
+                                    </ul>
+                                    
+                                    <div class="alert-custom">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        All documents must be original or certified copies. Translation required for non-English documents.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="cta-title">Ready to Start Your Maritime Career?</h2>
+                    <p class="cta-text">
+                        Get personalized guidance for your maritime examinations and certifications. 
+                        Our expert team is here to help you navigate through the entire process successfully.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="{% url 'help_center_page' %}" class="cta-btn">
+                            <i class="fas fa-question-circle"></i>
+                            Get Help
+                        </a>
+                        <a href="{% url 'contact_page' %}" class="cta-btn">
+                            <i class="fas fa-phone"></i>
+                            Contact Advisor
+                        </a>
+                        <a href="{% url 'knowledge_center_page' %}" class="cta-btn">
+                            <i class="fas fa-book"></i>
+                            Study Materials
+                        </a>
+                        <a href="{% url 'onboard_support_page' %}" class="cta-btn">
+                            <i class="fas fa-headset"></i>
+                            24/7 Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap 5.3.0 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate statistics on scroll
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const statsObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        animateNumber(entry.target);
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            statNumbers.forEach(function(stat) {
+                statsObserver.observe(stat);
+            });
+            
+            function animateNumber(element) {
+                const finalNumber = element.textContent;
+                const isPercentage = finalNumber.includes('%');
+                const isPlus = finalNumber.includes('+');
+                const isSlash = finalNumber.includes('/');
+                
+                let numericValue;
+                let suffix = '';
+                
+                if (isPercentage) {
+                    numericValue = parseInt(finalNumber);
+                    suffix = '%';
+                } else if (isPlus) {
+                    numericValue = parseInt(finalNumber);
+                    suffix = '+';
+                } else if (isSlash) {
+                    element.textContent = finalNumber; // Don't animate fractions
+                    return;
+                } else {
+                    numericValue = parseInt(finalNumber);
+                }
+                
+                let currentNumber = 0;
+                const increment = numericValue / 50;
+                const timer = setInterval(function() {
+                    currentNumber += increment;
+                    if (currentNumber >= numericValue) {
+                        currentNumber = numericValue;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(currentNumber) + suffix;
+                }, 30);
+            }
+            
+            // Smooth scroll for CTA buttons
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Add loading effect for exam cards
+            const examCards = document.querySelectorAll('.exam-card');
+            const cardObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                        cardObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            examCards.forEach(function(card) {
+                cardObserver.observe(card);
+            });
+            
+            // Interactive hover effects for requirement cards
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            requirementCards.forEach(function(card) {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Add click-to-expand functionality for timeline items
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            timelineItems.forEach(function(item, index) {
+                item.style.cursor = 'pointer';
+                item.addEventListener('click', function() {
+                    // Add subtle animation when clicked
+                    this.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+            
+            // Add copy functionality for important information
+            const alertBoxes = document.querySelectorAll('.alert-custom');
+            alertBoxes.forEach(function(alert) {
+                alert.addEventListener('dblclick', function() {
+                    const textToCopy = this.textContent.trim();
+                    navigator.clipboard.writeText(textToCopy).then(function() {
+                        // Show feedback
+                        const originalBg = alert.style.background;
+                        alert.style.background = 'linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%)';
+                        alert.innerHTML += ' <span style="color: #155724; font-weight: bold;">[Copied to clipboard!]</span>';
+                        
+                        setTimeout(() => {
+                            alert.style.background = originalBg;
+                            alert.innerHTML = alert.innerHTML.replace(' <span style="color: #155724; font-weight: bold;">[Copied to clipboard!]</span>', '');
+                        }, 2000);
+                    });
+                });
+            });
+        });
+        
+        // Utility function to format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            }).format(amount);
+        }
+        
+        // Function to calculate total exam costs
+        function calculateExamCosts() {
+            const basicSTCW = 1500; // Average STCW basic training cost
+            const coc = 800; // Certificate of Competency exam fee
+            const medical = 200; // Medical examination
+            const specialized = 2000; // Average for 3-4 specialized courses
+            
+            const total = basicSTCW + coc + medical + specialized;
+            
+            console.log('Estimated Total Maritime Certification Cost:', formatCurrency(total));
+            return total;
+        }
+        
+        // Add this information as a tooltip or modal if needed
+        // calculateExamCosts();
+    </script>
+</body>
+</html>

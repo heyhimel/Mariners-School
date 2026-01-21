@@ -1,0 +1,2350 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <meta name="description" content="">
+    <title>Business Services - The Mariner's School</title>
+    <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"> -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Contact Hero Section */
+        .contact-hero-section {
+            background: #003159;
+            color: white;
+            padding: 120px 0 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="contact-pattern" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23contact-pattern)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .contact-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #b3d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            .contact-main-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        .contact-cta-btn {
+            background: white;
+            color: var(--brand-primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+            display: inline-block;
+        }
+
+        .contact-cta-btn:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .business-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .business-title {
+            text-align: center;
+            color: #003159;
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            border-bottom: 4px solid #003159;
+            padding-bottom: 1rem;
+            position: relative;
+        }
+
+        .business-title::after {
+            content: "🚢";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            opacity: 0.7;
+        }
+
+        .business-subtitle {
+            text-align: center;
+            color: #003159;
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #003159;
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 49, 89, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #003159, #004a7c, #003159);
+        }
+
+        .service-section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 49, 89, 0.2);
+            border-color: #004a7c;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 15px;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #003159 0%, #004a7c 100%);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.3);
+        }
+
+        .service-title {
+            color: #003159;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-target {
+            background: #003159;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-description {
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            text-align: justify;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-item {
+            background: white;
+            border-left: 4px solid #003159;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .service-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.15);
+            border-left-color: #004a7c;
+        }
+
+        .service-item-icon {
+            font-size: 1.2rem;
+            color: #003159;
+            min-width: 20px;
+        }
+
+        .service-item-text {
+            color: #444;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* newly added service section */
+        .desc-short {
+        display: -webkit-box;
+        -webkit-line-clamp: 3; /* আড়াই/৩ লাইন */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: all 0.3s ease;
+        max-height: 4.5em;
+        }
+
+        .content-expanded .desc-short {
+            -webkit-line-clamp: unset;
+            max-height: none;
+            overflow: visible;
+        }
+
+        .feature-list {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .content-expanded .feature-list {
+            display: block;
+        }
+
+        .toggle-link {
+            color: blue;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #003159 0%, #004a7c 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: 0 15px 35px rgba(0, 49, 89, 0.3);
+        }
+
+        .cta-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .cta-description {
+            color: #003159;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background: white;
+            color: #003159;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn:hover {
+            background: #f8f9fa;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .features-highlight {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            border-color: #003159;
+            box-shadow: 0 10px 25px rgba(0, 49, 89, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            color: #003159;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .feature-text {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .business-container {
+                padding: 1rem;
+            }
+            
+            .business-title {
+                font-size: 2.5rem;
+            }
+            
+            .business-title::after {
+                display: none;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-section {
+                padding: 2rem;
+            }
+            
+            .service-title {
+                font-size: 1.6rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .business-title {
+                font-size: 2rem;
+            }
+            
+            .service-section {
+                padding: 1.5rem;
+            }
+            
+            .service-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            
+            .cta-section {
+                padding: 2rem;
+            }
+        }
+
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .service-section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .business-title {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .cta-section {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* business contact form */
+        :root {
+            --brand-primary: #003159;
+            --brand-secondary: #004a73;
+            --brand-success: #28a745;
+            --brand-danger: #dc3545;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+
+        .business-form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 49, 89, 0.15);
+            overflow: hidden;
+        }
+
+        .form-header-section {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .form-header-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-header-section p {
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        .form-content-section {
+            padding: 40px;
+        }
+
+        .business-type-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .type-option {
+            flex: 1;
+            padding: 20px;
+            border: 3px solid #e9ecef;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .type-option:hover {
+            border-color: var(--brand-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.1);
+        }
+
+        .type-option.active {
+            border-color: var(--brand-primary);
+            background: linear-gradient(135deg, rgba(0, 49, 89, 0.05) 0%, rgba(0, 74, 115, 0.05) 100%);
+        }
+
+        .type-option input[type="radio"] {
+            display: none;
+        }
+
+        .type-option i {
+            font-size: 2.5rem;
+            color: var(--brand-primary);
+            margin-bottom: 10px;
+        }
+
+        .type-option h5 {
+            color: var(--brand-primary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .type-option p {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        .form-fields {
+            display: none;
+        }
+
+        .form-fields.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-floating > .form-control,
+        .form-floating > .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .form-floating > .form-control:focus,
+        .form-floating > .form-select:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 0.25rem rgba(0, 49, 89, 0.25);
+        }
+
+        .form-floating > label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .form-control.is-invalid,
+        .form-select.is-invalid {
+            border-color: var(--brand-danger);
+        }
+
+        .form-control.is-valid,
+        .form-select.is-valid {
+            border-color: var(--brand-success);
+        }
+
+        .invalid-feedback {
+            display: none;
+            color: var(--brand-danger);
+            font-size: 0.875rem;
+            margin-top: 5px;
+        }
+
+        .form-control.is-invalid ~ .invalid-feedback,
+        .form-select.is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        .iti {
+            width: 100%;
+        }
+
+        .iti__flag-container {
+            border-radius: 10px 0 0 10px;
+        }
+
+        #phoneNumber {
+            padding-left: 52px;
+        }
+
+        .btn-submit-form {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-submit-form:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 49, 89, 0.3);
+        }
+
+        .btn-submit-form:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .alert-custom {
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-top: 20px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-custom.show {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success-custom {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-error-custom {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .section-title {
+            color: var(--brand-primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        @media (max-width: 768px) {
+            .business-type-selector {
+                flex-direction: column;
+            }
+
+            .form-content-section {
+                padding: 30px 20px;
+            }
+
+            .form-header-section h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .business-container {
+                padding: 1rem;
+            }
+            
+            .business-title {
+                font-size: 2.5rem;
+            }
+            
+            .business-title::after {
+                display: none;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-section {
+                padding: 2rem;
+            }
+            
+            .service-title {
+                font-size: 1.6rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .business-title {
+                font-size: 2rem;
+            }
+            
+            .service-section {
+                padding: 1.5rem;
+            }
+            
+            .service-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            
+            .cta-section {
+                padding: 2rem;
+            }
+        }
+
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .service-section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .business-title {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .cta-section {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* Expert Team Section Styles */
+        .expert-team-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 5rem;
+            margin-top: 4rem;
+        }
+
+        .section-header-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #003159, #004a7c);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-main-title {
+            color: #003159;
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-main-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Team Stats */
+        .team-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .team-stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 49, 89, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #003159;
+        }
+
+        .team-stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 49, 89, 0.2);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #003159;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Team Members Grid */
+        .team-members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .team-member-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 49, 89, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .team-member-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0, 49, 89, 0.2);
+        }
+
+        .member-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+            background: linear-gradient(135deg, #003159, #004a7c);
+        }
+
+        .member-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+
+        .team-member-card:hover .member-image {
+            transform: scale(1.1);
+        }
+
+        .member-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 49, 89, 0.9) 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .team-member-card:hover .member-overlay {
+            opacity: 1;
+        }
+
+        .member-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #003159;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .member-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #003159;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .member-info {
+            padding: 2rem;
+        }
+
+        .member-name {
+            color: #003159;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-position {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .member-credentials {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .credential-badge {
+            background: linear-gradient(135deg, #003159, #004a7c);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .member-description {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .member-expertise {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .expertise-tag {
+            background: #f8f9fa;
+            color: #003159;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #e9ecef;
+        }
+
+        /* Team Certifications */
+        .team-certifications {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 49, 89, 0.1);
+        }
+
+        .certifications-title {
+            color: #003159;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .certification-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            border-left: 4px solid #003159;
+            transition: all 0.3s ease;
+        }
+
+        .certification-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.1);
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .cert-name {
+            color: #003159;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Why Choose Team */
+        .why-choose-team {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .why-choose-title {
+            color: #003159;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .why-choose-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 49, 89, 0.08);
+            transition: all 0.3s ease;
+            border-top: 3px solid #003159;
+        }
+
+        .why-choose-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 49, 89, 0.15);
+        }
+
+        .why-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .why-choose-card h4 {
+            color: #003159;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .why-choose-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Hidden Members */
+        .hidden-member {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hidden-member.show {
+            display: block;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Show More Button team member*/
+        .show-more-container {
+            text-align: center;
+            margin: 3rem 0 2rem;
+        }
+
+        .show-more-btn {
+            background: linear-gradient(135deg, #003159 0%, #004a7c 100%);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0, 49, 89, 0.3);
+        }
+
+        .show-more-btn:hover {
+            background: linear-gradient(135deg, #004a7c 0%, #003159 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 49, 89, 0.4);
+        }
+
+        .show-more-btn:active {
+            transform: translateY(-1px);
+        }
+
+        #btnIcon {
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .show-more-btn.expanded #btnIcon {
+            transform: rotate(180deg);
+        }
+
+        .member-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-left: 5px;
+        }
+
+        .no-team-members {
+            grid-column: 1 / -1;
+            padding: 3rem;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            border: 2px dashed #ddd;
+        }
+
+        /* Loading Animation for Members */
+        @keyframes memberFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+        /* Responsive Design for Team Section */
+        @media (max-width: 1024px) {
+            .section-main-title {
+                font-size: 2.3rem;
+            }
+            
+            .team-members-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .expert-team-section {
+                padding: 3rem 0;
+            }
+            
+            .section-main-title {
+                font-size: 2rem;
+            }
+            
+            .section-main-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .team-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .team-members-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .member-image-container {
+                height: 300px;
+            }
+            
+            .certifications-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .why-choose-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-main-title {
+                font-size: 1.8rem;
+            }
+            
+            .team-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-stat-card {
+                padding: 1.5rem;
+            }
+            
+            .member-info {
+                padding: 1.5rem;
+            }
+            
+            .team-certifications {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+    <!-- business Hero Section -->
+    <section class="contact-hero-section">
+        <div class="contact-hero-content">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mx-auto text-center">
+                        {% if banner%}
+                            <h1 class="contact-main-title" data-aos="fade-up">{{banner.banner_title}}</h1>
+                            <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">{{banner.banner_description}}</p>
+                        {%else%}
+                            <p>please insert data in database</p>
+                        {%endif%}
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            <a href="#business-form" class="contact-cta-btn m-3">Contact For Business</a>
+                            <!-- <a href="#contact-office" class="btn btn-outline-light ">Visit Our Office</a> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="business-container">
+        <h1 class="business-title">Business</h1>
+        <p class="business-subtitle">Empowering maritime professionals through comprehensive training solutions and expert guidance</p>
+        
+        {%if service_data%}
+        <!-- service grid -->
+        <div class="services-grid">
+            <!-- For Company or institute individual Section -->
+            <!-- {%for item in service_item%}
+            <div class="service-section">
+                <div class="service-header">
+                    <div class="service-icon">{{item.service_title_icon}}</div>
+                    <div>
+                        <h2 class="service-title">{{item.service_title}}</h2>
+                        <div class="service-target">{{item.service_target}}</div>
+                    </div>
+                </div>
+                
+                <p class="service-description desc-short">
+                    {{item.service_description}}
+                </p>
+                
+                <ul class="service-list feature-list">
+                    {% for service in service_highlights %}
+                        {% for icon, text in service %}
+                            <li class="service-item">
+                                <span class="service-item-icon">{{ icon }}</span>
+                                <span class="service-item-text">{{ text }}</span>
+                            </li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+
+                <span class="toggle-link3">Show more</span>
+            </div>
+            {%endfor%} -->
+            {% for data in service_data %}
+            <div class="service-section">
+                <div class="service-header">
+                    <div class="service-icon">{{ data.item.service_title_icon }}</div>
+                    <div>
+                        <h2 class="service-title">{{ data.item.service_title }}</h2>
+                        <div class="service-target">{{ data.item.service_target }}</div>
+                    </div>
+                </div>
+
+                <p class="service-description desc-short">
+                    {{ data.item.service_description }}
+                </p>
+
+                <ul class="service-list feature-list">
+                    {% for icon, text in data.highlights %}
+                    <li class="service-item">
+                        <span class="service-item-icon">{{ icon }}</span>
+                        <span class="service-item-text">{{ text }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <span class="toggle-link3">Show more</span>
+            </div>
+            {% endfor %}
+
+        </div>
+        {%else%}
+        <!-- service grid -->
+        <div class="services-grid">
+            <!-- For Company Section -->
+            <div class="service-section" id="infoBox">
+                <div class="service-header">
+                    <div class="service-icon">🏢</div>
+                    <div>
+                        <h2 class="service-title">For Company</h2>
+                        <div class="service-target">Corporate Solutions</div>
+                    </div>
+                </div>
+                
+                <p class="service-description desc-short">
+                    Mariner's School helps your business make useful training materials for your crew onboard. We also support training for crew who are waiting to join ships. Our team can prepare clear reports for accident investigations. We help write simple technical notes and safety warnings. You can count on us for easy-to-read navigational updates. All our materials are made to be helpful and easy to understand. We work with you to make sure your crew learns the right way. Our goal is to keep your team safe, skilled, and ready. We stay beside you like a trusted friend at sea. With Mariner's School, your crew is never alone in learning.
+                </p>
+                
+                <ul class="service-list feature-list">
+                    <li class="service-item">
+                        <span class="service-item-icon">📚</span>
+                        <span class="service-item-text">Custom training materials for onboard crews</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">🎓</span>
+                        <span class="service-item-text">Pre-joining crew training programs</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">📋</span>
+                        <span class="service-item-text">Clear accident investigation reports</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">⚠️</span>
+                        <span class="service-item-text">Technical notes and safety warnings</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">🧭</span>
+                        <span class="service-item-text">Easy-to-read navigational updates</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">🛡️</span>
+                        <span class="service-item-text">Safety-focused learning solutions</span>
+                    </li>
+                </ul>
+
+                <span class="toggle-link" id="toggleLink">Show more</span>
+            </div>
+
+            <!-- For Institute Section -->
+            <div class="service-section" id="infoBox1">
+                <div class="service-header">
+                    <div class="service-icon">🏫</div>
+                    <div>
+                        <h2 class="service-title">For Institute</h2>
+                        <div class="service-target">Educational Support</div>
+                    </div>
+                </div>
+                
+                <p class="service-description desc-short">
+                    Mariner's School helps your institute with learning tools. We make training materials that are easy to use. You can get hand notes for your students. We also help create question papers for exams. Everything is made to save time and cost.
+                </p>
+                
+                <ul class="service-list feature-list">
+                    <li class="service-item">
+                        <span class="service-item-icon">🛠️</span>
+                        <span class="service-item-text">Easy-to-use learning tools and resources</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">📝</span>
+                        <span class="service-item-text">Comprehensive training materials</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">✏️</span>
+                        <span class="service-item-text">Hand notes for student reference</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">📄</span>
+                        <span class="service-item-text">Custom question papers for examinations</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">💰</span>
+                        <span class="service-item-text">Cost-effective educational solutions</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-item-icon">⏰</span>
+                        <span class="service-item-text">Time-saving preparation materials</span>
+                    </li>
+                </ul>
+                <span class="toggle-link" id="toggleLink1">Show more</span>
+            </div>
+        </div>
+        {%endif%}
+
+        <!-- contact form -->
+        <div class="business-form-container"  id="business-form">
+            <div class="form-header-section">
+                <h2><i class="fas fa-handshake me-2"></i>Business Partnership</h2>
+                <p>Send message and connect with us for Corporate Solutions & Educational Support</p>
+            </div>
+
+            <div class="form-content-section">
+                <!-- Business Type Selection -->
+                <div class="business-type-selector">
+                    <label class="type-option" id="companyOption">
+                        <input type="radio" name="businessType" value="company">
+                        <i class="fas fa-building"></i>
+                        <h5>Company</h5>
+                        <p>Corporate Solutions</p>
+                    </label>
+                    <label class="type-option" id="instituteOption">
+                        <input type="radio" name="businessType" value="institute">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h5>Institute</h5>
+                        <p>Educational Support</p>
+                    </label>
+                </div>
+
+                <div id="typeError" class="text-danger text-center mb-3" style="display: none;">
+                    <i class="fas fa-exclamation-circle me-2"></i>Please select a business type
+                </div>
+
+                <!-- Company Form -->
+                <form id="companyForm" class="form-fields">
+                    <h4 class="section-title"><i class="fas fa-building me-2"></i>Company Information</h4>
+                    
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="companyName" placeholder="Company Name" required>
+                            <label for="companyName">Company Name *</label>
+                            <div class="invalid-feedback">Please enter company name</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="companyPlace" placeholder="Company Location" required>
+                            <label for="companyPlace">Location of Company *</label>
+                            <div class="invalid-feedback">Please enter company location</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-muted">Company Phone Number *</label>
+                        <input type="tel" class="form-control" id="companyPhone" placeholder="" required>
+                        <div class="invalid-feedback">Please enter a valid phone number</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="companyEmail" placeholder="Company Email" required>
+                            <label for="companyEmail">Company Email ID *</label>
+                            <div class="invalid-feedback">Please enter a valid email address</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <input type="url" class="form-control" id="companySocial" placeholder="Social Media or Website">
+                            <label for="companySocial">Social Page or Website Link (Optional)</label>
+                            <div class="invalid-feedback">Please enter a valid URL</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <textarea class="form-control" id="companyComments" placeholder="Comments" style="height: 120px" required></textarea>
+                            <label for="companyComments">Comments for Support Required *</label>
+                            <div class="invalid-feedback">Please describe your support requirements</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit-form" id="companySubmitBtn">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Company Request
+                    </button>
+                </form>
+
+                <!-- Institute Form -->
+                <form id="instituteForm" class="form-fields">
+                    <h4 class="section-title"><i class="fas fa-graduation-cap me-2"></i>Institute Information</h4>
+                    
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="instituteName" placeholder="Institute Name" required>
+                            <label for="instituteName">Name of Institute *</label>
+                            <div class="invalid-feedback">Please enter institute name</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="institutePlace" placeholder="Institute Location" required>
+                            <label for="institutePlace">Location of Institute *</label>
+                            <div class="invalid-feedback">Please enter institute location</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-muted">Institute Phone Number *</label>
+                        <input type="tel" class="form-control" id="institutePhone" placeholder="Phone Number" required>
+                        <div class="invalid-feedback">Please enter a valid phone number</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="instituteEmail" placeholder="Institute Email" required>
+                            <label for="instituteEmail">Institute Email ID *</label>
+                            <div class="invalid-feedback">Please enter a valid email address</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <input type="url" class="form-control" id="instituteWebsite" placeholder="Website Link">
+                            <label for="instituteWebsite">Institute Website Link (Optional)</label>
+                            <div class="invalid-feedback">Please enter a valid URL</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-floating">
+                            <textarea class="form-control" id="instituteComments" placeholder="Comments" style="height: 120px" required></textarea>
+                            <label for="instituteComments">Comments for Support Required *</label>
+                            <div class="invalid-feedback">Please describe your support requirements</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit-form" id="instituteSubmitBtn">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Institute Request
+                    </button>
+                </form>
+
+                <!-- Success Alert -->
+                <div class="alert-custom alert-success-custom" id="successAlert">
+                    <i class="fas fa-check-circle fs-4"></i>
+                    <div>
+                        <strong>Success!</strong>
+                        <p class="mb-0">Your request has been submitted successfully. We'll contact you soon.</p>
+                    </div>
+                </div>
+
+                <!-- Error Alert -->
+                <div class="alert-custom alert-error-custom" id="errorAlert">
+                    <i class="fas fa-exclamation-circle fs-4"></i>
+                    <div>
+                        <strong>Error!</strong>
+                        <p class="mb-0" id="errorMessage">Something went wrong. Please try again.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Highlight -->
+        <div class="features-highlight">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Tailored Solutions</h3>
+                <p class="feature-text">Custom-designed materials that meet your specific needs and requirements</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3 class="feature-title">Expert Team</h3>
+                <p class="feature-text">Experienced maritime professionals dedicated to quality education</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Proven Results</h3>
+                <p class="feature-text">Track record of successful training programs and satisfied clients</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3 class="feature-title">Partnership</h3>
+                <p class="feature-text">We work closely with you as your trusted maritime education partner</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expert Team Section -->
+    <section class="expert-team-section">
+        <div class="section-header-container">
+            <span class="section-badge">Our Strength</span>
+            <h2 class="section-main-title">Meet Our Expert Team</h2>
+            <p class="section-main-subtitle">
+                Our team of highly qualified maritime professionals brings decades of combined experience 
+                in training, operations, and technical expertise. Each expert is dedicated to delivering 
+                exceptional service and ensuring your success at sea.
+            </p>
+        </div>
+
+        <!-- Team Stats -->
+        <div class="team-stats">
+            <div class="team-stat-card">
+                <div class="stat-icon">🎓</div>
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Years Combined Experience</div>
+            </div>
+            <div class="team-stat-card">
+                <div class="stat-icon">⚓</div>
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Maritime Experts</div>
+            </div>
+            <div class="team-stat-card">
+                <div class="stat-icon">🌍</div>
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Successful Projects</div>
+            </div>
+            <div class="team-stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Client Satisfaction</div>
+            </div>
+        </div>
+
+        <!-- Team Members Grid -->
+        <div class="team-members-grid" id="teamMembersGrid">
+            {% for member in team_members %}
+            <div class="team-member-card {% if forloop.counter > 3 %}hidden-member{% endif %}" data-member-index="{{ forloop.counter }}">
+                <div class="member-image-container">
+                    <img src="{{ member.photo.url|default:'https://via.placeholder.com/300x300/003159/ffffff?text=Expert' }}" 
+                            alt="{{ member.name }}" 
+                            class="member-image"
+                            loading="lazy">
+                    <div class="member-overlay">
+                        <div class="member-social">
+                            {% if member.linkedin_url %}
+                            <a href="{{ member.linkedin_url }}" class="social-link" target="_blank" rel="noopener">💼</a>
+                            {% endif %}
+                            <!-- <a href="mailto:{{ member.email }}" class="social-link">📧</a> -->
+                        </div>
+                    </div>
+                    <div class="member-badge">{{ member.position_type_display }}</div>
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">{{ member.name }}</h3>
+                    <p class="member-position">{{ member.designation }}</p>
+                    <div class="member-credentials">
+                        <span class="credential-badge">{{ member.primary_credential }}</span>
+                        <span class="credential-badge">{{ member.experience_years }}</span>
+                        <span class="credential-badge">{{ member.additional_credential }}</span>
+                    </div>
+                    <p class="member-description">
+                        {{ member.bio|truncatewords:50 }}
+                    </p>
+                    <div class="member-expertise">
+                        <span class="expertise-tag">{{ member.expertise_1 }}</span>
+                        <span class="expertise-tag">{{ member.expertise_2 }}</span>
+                        <span class="expertise-tag">{{ member.expertise_3 }}</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-team-members">
+                <p style="text-align: center; color: #666; padding: 3rem;">
+                    Our expert team information will be available soon.
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Show More/Less Button -->
+        {% if team_members|length > 3 %}
+        <div class="show-more-container">
+            <button class="show-more-btn" id="showMoreBtn" onclick="toggleTeamMembers()">
+                <span id="btnText">Show More Team Members</span>
+                <span id="btnIcon">▼</span>
+                <span class="member-count">({{ team_members|length|add:"-3" }} more)</span>
+            </button>
+        </div>
+        {% endif %}
+
+        <!-- Team Certifications -->
+        <div class="team-certifications">
+            <h3 class="certifications-title">Our Team's Certifications & Accreditations</h3>
+            <div class="certifications-grid">
+                {% if certifications %}
+                    {%for item in certifications%}
+                        <div class="certification-item">
+                            <div class="cert-icon">{{item.certification_icon}}</div>
+                            <div class="cert-name">{{item.certification_details}}</div>
+                        </div>
+                    {%endfor%}
+                {%else%}
+                <div class="certification-item">
+                    <div class="cert-icon">🏆</div>
+                    <div class="cert-name">STCW Certified Instructors</div>
+                </div>
+                <div class="certification-item">
+                    <div class="cert-icon">📜</div>
+                    <div class="cert-name">ISM/ISPS Code Auditors</div>
+                </div>
+                <div class="certification-item">
+                    <div class="cert-icon">⚓</div>
+                    <div class="cert-name">Master Mariners & Chief Engineers</div>
+                </div>
+                <div class="certification-item">
+                    <div class="cert-icon">🎓</div>
+                    <div class="cert-name">Advanced Degrees in Maritime Studies</div>
+                </div>
+                <div class="certification-item">
+                    <div class="cert-icon">🔍</div>
+                    <div class="cert-name">Accident Investigation Specialists</div>
+                </div>
+                <div class="certification-item">
+                    <div class="cert-icon">💼</div>
+                    <div class="cert-name">Industry Recognized Consultants</div>
+                </div>
+            </div>
+            {%endif%}
+        </div>
+
+        <!-- Why Choose Our Team -->
+        <div class="why-choose-team">
+            <h3 class="why-choose-title">Why Our Team Makes the Difference</h3>
+            <div class="why-choose-grid">
+                {% if choose_our_team %}
+                    {%for item in choose_our_team%}
+                        <div class="why-choose-card">
+                            <div class="why-icon">{{item.icon}}</div>
+                            <h4>{{item.title}}</h4>
+                            <p>{{item.explain_reason}}</p>
+                        </div>
+                    {%endfor%}
+                {%else%}
+                <div class="why-choose-card">
+                    <div class="why-icon">🌊</div>
+                    <h4>Real Sea Experience</h4>
+                    <p>Every team member has extensive hands-on experience working aboard vessels, understanding the real challenges you face.</p>
+                </div>
+                <div class="why-choose-card">
+                    <div class="why-icon">📚</div>
+                    <h4>Educational Excellence</h4>
+                    <p>Advanced qualifications in maritime education combined with practical teaching experience ensure effective knowledge transfer.</p>
+                </div>
+                <div class="why-choose-card">
+                    <div class="why-icon">🔧</div>
+                    <h4>Technical Mastery</h4>
+                    <p>Deep technical knowledge across all ship systems, from navigation to engineering, ensuring comprehensive support.</p>
+                </div>
+                <div class="why-choose-card">
+                    <div class="why-icon">🤝</div>
+                    <h4>Client-Focused Approach</h4>
+                    <p>We listen, understand your unique needs, and tailor our services to deliver exactly what you require.</p>
+                </div>
+                <div class="why-choose-card">
+                    <div class="why-icon">⚡</div>
+                    <h4>Quick Response</h4>
+                    <p>Available 24/7 to address urgent needs, our team is always ready to support you when it matters most.</p>
+                </div>
+                <div class="why-choose-card">
+                    <div class="why-icon">🌍</div>
+                    <h4>Global Standards</h4>
+                    <p>Up-to-date with international maritime regulations and best practices from around the world.</p>
+                </div>
+                {%endif%}
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <div class="cta-section">
+        <h2 class="cta-title">Ready to Transform Your Maritime Training?</h2>
+        <p class="cta-description">
+            Join the growing number of companies and institutes who trust The Mariner's School for their training needs. Let us help you create safer, more skilled maritime professionals.
+        </p>
+        <div class="cta-buttons">
+            <a href="#business-form" class="cta-btn">
+                <span>🏢</span>
+                <span>Contact for Company</span>
+            </a>
+            <a href="#business-form" class="cta-btn">
+                <span>🏫</span>
+                <span>Contact for Institute</span>
+            </a>
+            <a href="{% url 'help_center_page' %}" class="cta-btn">
+                <span>❓</span>
+                <span>Get Help</span>
+            </a>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block js_extra %}
+    <!-- all business service item show more show less -->
+    <script>
+    // সব toggle link select করুন
+    const toggleLinks = document.querySelectorAll('.toggle-link3');
+
+    // প্রতিটি toggle link এ click event add করুন
+    toggleLinks.forEach(function(toggleLink) {
+        toggleLink.addEventListener('click', function() {
+            // closest() দিয়ে parent service-section খুঁজে বের করুন
+            const serviceSection = this.closest('.service-section');
+            
+            // toggle class
+            serviceSection.classList.toggle('content-expanded');
+            
+            // text change করুন
+            if (serviceSection.classList.contains('content-expanded')) {
+                this.textContent = "Show less";
+            } else {
+                this.textContent = "Show more";
+            }
+        });
+    });
+    </script>
+    <!-- js for contact form -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+    <script>
+        // Initialize phone input with country code
+        let companyPhoneInput, institutePhoneInput;
+
+        function initPhoneInputs() {
+            const companyPhoneField = document.getElementById('companyPhone');
+            const institutePhoneField = document.getElementById('institutePhone');
+
+            // Destroy if already initialized (prevent duplicate)
+            if (companyPhoneField && companyPhoneInput) {
+                companyPhoneInput.destroy();
+                companyPhoneInput = null;
+            }
+            if (institutePhoneField && institutePhoneInput) {
+                institutePhoneInput.destroy();
+                institutePhoneInput = null;
+            }
+
+            if (companyPhoneField) {
+                companyPhoneInput = window.intlTelInput(companyPhoneField, {
+                    initialCountry: 'bd',
+                    preferredCountries: ['bd', 'in', 'us', 'gb'],
+                    separateDialCode: true,
+                    utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
+                });
+            }
+
+            if (institutePhoneField) {
+                institutePhoneInput = window.intlTelInput(institutePhoneField, {
+                    initialCountry: 'bd',
+                    preferredCountries: ['bd', 'in', 'us', 'gb'],
+                    separateDialCode: true,
+                    utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
+                });
+            }
+        }
+
+        // Business type selection
+        const companyOption = document.getElementById('companyOption');
+        const instituteOption = document.getElementById('instituteOption');
+        const companyForm = document.getElementById('companyForm');
+        const instituteForm = document.getElementById('instituteForm');
+        const typeError = document.getElementById('typeError');
+
+        companyOption.addEventListener('click', function () {
+            companyOption.classList.add('active');
+            instituteOption.classList.remove('active');
+            companyForm.classList.add('show');
+            instituteForm.classList.remove('show');
+            typeError.style.display = 'none';
+            initPhoneInputs();
+        });
+
+        instituteOption.addEventListener('click', function () {
+            instituteOption.classList.add('active');
+            companyOption.classList.remove('active');
+            instituteForm.classList.add('show');
+            companyForm.classList.remove('show');
+            typeError.style.display = 'none';
+            initPhoneInputs();
+        });
+
+        // Form validation function
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+            }
+
+            if (field.type === 'email' && value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                isValid = emailRegex.test(value);
+            }
+
+            if (field.type === 'url' && value) {
+                try {
+                    new URL(value);
+                } catch {
+                    isValid = false;
+                }
+            }
+
+            if (isValid) {
+                field.classList.remove('is-invalid');
+                field.classList.add('is-valid');
+            } else {
+                field.classList.remove('is-valid');
+                field.classList.add('is-invalid');
+            }
+
+            return isValid;
+        }
+
+        // Real-time validation
+        function setupValidation(formId) {
+            const form = document.getElementById(formId);
+            const inputs = form.querySelectorAll('input, textarea');
+
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('is-invalid')) {
+                        validateField(this);
+                    }
+                });
+            });
+        }
+
+        setupValidation('companyForm');
+        setupValidation('instituteForm');
+
+        // Hide alerts
+        function hideAlerts() {
+            document.getElementById('successAlert').classList.remove('show');
+            document.getElementById('errorAlert').classList.remove('show');
+        }
+
+        // Show success alert
+        function showSuccess() {
+            hideAlerts();
+            const successAlert = document.getElementById('successAlert');
+            successAlert.classList.add('show');
+            successAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Show error alert
+        function showError(message) {
+            hideAlerts();
+            const errorAlert = document.getElementById('errorAlert');
+            document.getElementById('errorMessage').textContent = message;
+            errorAlert.classList.add('show');
+            errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Company form submission
+        document.getElementById('companyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            hideAlerts();
+
+            const submitBtn = document.getElementById('companySubmitBtn');
+            const fields = this.querySelectorAll('input, textarea');
+            let isFormValid = true;
+
+            // Validate all fields
+            fields.forEach(field => {
+                if (!validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            // Validate phone number
+            const phoneValid = companyPhoneInput.isValidNumber();
+            const phoneField = document.getElementById('companyPhone');
+            if (!phoneValid) {
+                phoneField.classList.add('is-invalid');
+                isFormValid = false;
+            } else {
+                phoneField.classList.remove('is-invalid');
+                phoneField.classList.add('is-valid');
+            }
+
+            if (!isFormValid) {
+                showError('Please fill in all required fields correctly.');
+                return;
+            }
+
+            // Prepare data
+            const formData = {
+                businessType: 'company',
+                name: document.getElementById('companyName').value.trim(),
+                place: document.getElementById('companyPlace').value.trim(),
+                phone: companyPhoneInput.getNumber(),
+                email: document.getElementById('companyEmail').value.trim(),
+                socialOrWebsite: document.getElementById('companySocial').value.trim(),
+                comments: document.getElementById('companyComments').value.trim(),
+                timestamp: new Date().toISOString()
+            };
+
+            // Submit form
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+
+            try {
+                // Replace this URL with your backend API endpoint
+                const response = await fetch('/api/business_form_save/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        "X-CSRFToken": "{{ csrf_token }}"
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    showSuccess();
+                    this.reset();
+                    fields.forEach(field => {
+                        field.classList.remove('is-valid', 'is-invalid');
+                    });
+                    companyPhoneInput.setNumber('');
+                } else {
+                    throw new Error('Server responded with an error');
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                showError('Failed to submit request. Please check your connection and try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit Company Request';
+            }
+        });
+
+        // Institute form submission
+        document.getElementById('instituteForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            hideAlerts();
+
+            const submitBtn = document.getElementById('instituteSubmitBtn');
+            const fields = this.querySelectorAll('input, textarea');
+            let isFormValid = true;
+
+            // Validate all fields
+            fields.forEach(field => {
+                if (!validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            // Validate phone number
+            const phoneValid = institutePhoneInput.isValidNumber();
+            const phoneField = document.getElementById('institutePhone');
+            if (!phoneValid) {
+                phoneField.classList.add('is-invalid');
+                isFormValid = false;
+            } else {
+                phoneField.classList.remove('is-invalid');
+                phoneField.classList.add('is-valid');
+            }
+
+            if (!isFormValid) {
+                showError('Please fill in all required fields correctly.');
+                return;
+            }
+
+            // Prepare data
+            const formData = {
+                businessType: 'institute',
+                name: document.getElementById('instituteName').value.trim(),
+                place: document.getElementById('institutePlace').value.trim(),
+                phone: institutePhoneInput.getNumber(),
+                email: document.getElementById('instituteEmail').value.trim(),
+                socialOrWebsite: document.getElementById('instituteWebsite').value.trim(),
+                comments: document.getElementById('instituteComments').value.trim(),
+                timestamp: new Date().toISOString()
+            };
+
+            // Submit form
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+
+            try {
+                // Replace this URL with your backend API endpoint
+                const response = await fetch('/api/business_form_save/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        "X-CSRFToken": "{{ csrf_token }}"
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    showSuccess();
+                    this.reset();
+                    fields.forEach(field => {
+                        field.classList.remove('is-valid', 'is-invalid');
+                    });
+                    institutePhoneInput.setNumber('');
+                } else {
+                    throw new Error('Server responded with an error');
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                showError('Failed to submit request. Please check your connection and try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit Institute Request';
+            }
+        });
+    </script>
+    <!-- team section -->
+    <script>
+        // Toggle team members visibility
+        function toggleTeamMembers() {
+            const hiddenMembers = document.querySelectorAll('.hidden-member');
+            const showMoreBtn = document.getElementById('showMoreBtn');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            const memberCount = document.querySelector('.member-count');
+            
+            const isExpanded = showMoreBtn.classList.contains('expanded');
+            
+            if (isExpanded) {
+                // Hide members
+                hiddenMembers.forEach((member, index) => {
+                    setTimeout(() => {
+                        member.classList.remove('show');
+                        setTimeout(() => {
+                            member.style.display = 'none';
+                        }, 300);
+                    }, index * 50);
+                });
+                
+                btnText.textContent = 'Show More Team Members';
+                showMoreBtn.classList.remove('expanded');
+                
+                // Scroll to team section
+                setTimeout(() => {
+                    document.getElementById('teamMembersGrid').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 200);
+            } else {
+                // Show members
+                hiddenMembers.forEach((member, index) => {
+                    member.style.display = 'block';
+                    setTimeout(() => {
+                        member.classList.add('show');
+                    }, index * 100);
+                });
+                
+                btnText.textContent = 'Show Less';
+                showMoreBtn.classList.add('expanded');
+                
+                // Hide member count when expanded
+                if (memberCount) {
+                    memberCount.style.display = 'none';
+                }
+            }
+            
+            // Toggle member count visibility
+            if (memberCount) {
+                memberCount.style.display = isExpanded ? 'inline' : 'none';
+            }
+        }
+
+        // Animate stats counter when in view
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const text = counter.textContent;
+                const hasPlus = text.includes('+');
+                const hasPercent = text.includes('%');
+                const target = parseInt(text.replace(/[^0-9]/g, ''));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    
+                    let displayText = Math.floor(current).toString();
+                    if (hasPlus) displayText += '+';
+                    if (hasPercent) displayText += '%';
+                    
+                    counter.textContent = displayText;
+                }, 16);
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    
+                    // Animate counters when team stats come into view
+                    if (entry.target.classList.contains('team-stats')) {
+                        animateCounters();
+                    }
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Observe all team cards and sections
+            const teamCards = document.querySelectorAll('.team-member-card:not(.hidden-member)');
+            const teamStats = document.querySelector('.team-stats');
+            const whyCards = document.querySelectorAll('.why-choose-card');
+            const certifications = document.querySelector('.team-certifications');
+            
+            teamCards.forEach(card => observer.observe(card));
+            if (teamStats) observer.observe(teamStats);
+            whyCards.forEach(card => observer.observe(card));
+            if (certifications) observer.observe(certifications);
+            
+            // Add stagger animation to visible team members
+            const visibleMembers = document.querySelectorAll('.team-member-card:not(.hidden-member)');
+            visibleMembers.forEach((member, index) => {
+                member.style.animationDelay = `${index * 0.15}s`;
+            });
+        });
+
+        // Smooth scroll for CTA buttons
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add lazy loading for images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.member-image').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+    <!-- show more less button for company and institute-->
+    <script>
+    const infoBox1 = document.getElementById('infoBox1');
+    const toggleLink1 = document.getElementById('toggleLink1');
+
+    toggleLink1.addEventListener('click', function () {
+        infoBox1.classList.toggle('content-expanded');
+        if (infoBox1.classList.contains('content-expanded')) {
+            toggleLink1.textContent = "Show less";
+        } else {
+            toggleLink1.textContent = "Show more";
+        }
+    });
+    const infoBox = document.getElementById('infoBox');
+    const toggleLink = document.getElementById('toggleLink');
+
+    toggleLink.addEventListener('click', function () {
+        infoBox.classList.toggle('content-expanded');
+        if (infoBox.classList.contains('content-expanded')) {
+            toggleLink.textContent = "Show less";
+        } else {
+            toggleLink.textContent = "Show more";
+        }
+    });
+    </script>
+{% endblock %}

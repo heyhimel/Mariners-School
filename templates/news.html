@@ -1,0 +1,512 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <meta name="description" content="">
+    <title>News - The Mariner's School</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .news-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .news-title {
+            text-align: center;
+            color: #003159;
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            border-bottom: 4px solid #003159;
+            padding-bottom: 1rem;
+            position: relative;
+        }
+
+        .news-title::after {
+            content: "⚓";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            opacity: 0.7;
+        }
+
+        .news-subtitle {
+            text-align: center;
+            color: #003159;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .news-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .news-category {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #003159;
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-category::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #003159, #004a7c);
+        }
+
+        .news-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 49, 89, 0.15);
+            border-color: #004a7c;
+        }
+
+        .category-title {
+            color: #003159;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title::before {
+            content: "📰";
+            font-size: 1.2rem;
+        }
+
+        .category-description {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .news-list {
+            list-style: none;
+        }
+
+        .news-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .news-item:hover {
+            border-color: #003159;
+            box-shadow: 0 5px 15px rgba(0, 49, 89, 0.1);
+            transform: translateX(5px);
+        }
+
+        .news-link {
+            display: block;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: background-color 0.3s ease;
+        }
+
+        .news-link:hover {
+            background-color: #f8f9fa;
+        }
+
+        .news-item-title {
+            color: #003159;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .news-link:hover .news-item-title {
+            color: #004a7c;
+        }
+
+        .news-item-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .news-item-date::before {
+            content: "📅";
+            font-size: 0.8rem;
+        }
+
+        .news-item-excerpt {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .news-badge {
+            display: inline-block;
+            background: #003159;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .load-more-btn {
+            background: linear-gradient(135deg, #003159 0%, #004a7c 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .load-more-btn:hover {
+            background: linear-gradient(135deg, #004a7c 0%, #003159 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 49, 89, 0.3);
+        }
+
+        .no-news {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 2rem;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .news-container {
+                padding: 1rem;
+            }
+            
+            .news-title {
+                font-size: 2.5rem;
+            }
+            
+            .news-title::after {
+                display: none;
+            }
+            
+            .news-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-category {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .news-title {
+                font-size: 2rem;
+            }
+            
+            .category-title {
+                font-size: 1.3rem;
+            }
+            
+            .news-link {
+                padding: 1rem;
+            }
+        }
+
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .news-category {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .news-category:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .news-category:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .news-category:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .news-title {
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        /* Loading animation for dynamic content */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #003159;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+    <div class="news-container">
+        <h1 class="news-title">News</h1>
+        <p class="news-subtitle">Stay updated with the latest maritime industry developments</p>
+        
+        <div class="news-categories">
+            <!-- Recent News Section -->
+            {% for category in category_news%}
+                <div class="news-category">
+                    <h2 class="category-title">{{category.category_name}}</h2>
+                    <!-- <p class="category-description">{{category.category_description}}</p> -->
+                    
+                    <ul class="news-list" id="recent-news">
+                        {% for news in category.news_record.all %}
+                        <li class="news-item">
+                            <a href="{% url 'news_details_page' news.id %}" class="news-link">
+                                <h3 class="news-item-title">{{ news.short_title }}</h3>
+                                <div class="news-item-date">{{ news.publish_date|date:"F d, Y" }} <span style="color: #999; font-size: 0.8rem; float: right;">{{news.time_to_read}}</span></div>
+                                <p class="news-item-excerpt">{{ news.actual_title|truncatewords:10 }}</p>
+                            </a>
+                        </li>
+                        {% empty %}
+                        <div class="no-news">No recent news available at the moment.</div>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {%endfor%}
+
+            <!--             
+            <div class="news-category">
+                <div class="news-badge">SOLAS</div>
+                <h2 class="category-title">SOLAS</h2>
+                <p class="category-description">SOLAS new amendments will be published here.</p>
+                
+                <ul class="news-list" id="solas-news">
+                    {% for news in solas_news %}
+                    <li class="news-item">
+                        <a href="{% url 'news_detail' news.id %}" class="news-link">
+                            <h3 class="news-item-title">{{ news.title }}</h3>
+                            <div class="news-item-date">{{ news.publish_date|date:"F d, Y" }}</div>
+                            <p class="news-item-excerpt">{{ news.excerpt|truncatewords:10 }}</p>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <div class="no-news">No SOLAS amendments available at the moment.</div>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            
+            <div class="news-category">
+                <div class="news-badge">MARPOL</div>
+                <h2 class="category-title">MARPOL</h2>
+                <p class="category-description">MARPOL new amendments will be published here.</p>
+                
+                <ul class="news-list" id="marpol-news">
+                    {% for news in marpol_news %}
+                    <li class="news-item">
+                        
+                        <a href="" class="news-link">
+                            <h3 class="news-item-title">{{ news.title }}</h3>
+                            <div class="news-item-date">{{ news.publish_date|date:"F d, Y" }}</div>
+                            <p class="news-item-excerpt">{{ news.excerpt|truncatewords:10 }}</p>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <div class="no-news">No MARPOL amendments available at the moment.</div>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            
+            <div class="news-category">
+                <div class="news-badge">MLC</div>
+                <h2 class="category-title">MLC</h2>
+                <p class="category-description">MLC new amendments will be published here.</p>
+                
+                <ul class="news-list" id="mlc-news">
+                    {% for news in mlc_news %}
+                    <li class="news-item">
+                        <a href="{% url 'news_detail' news.id %}" class="news-link">
+                            <h3 class="news-item-title">{{ news.title }}</h3>
+                            <div class="news-item-date">{{ news.publish_date|date:"F d, Y" }}</div>
+                            <p class="news-item-excerpt">{{ news.excerpt|truncatewords:10 }}</p>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <div class="no-news">No MLC amendments available at the moment.</div>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            
+            <div class="news-category">
+                <div class="news-badge">Others</div>
+                <h2 class="category-title">Others</h2>
+                <p class="category-description">Others news will be published here.</p>
+                
+                <ul class="news-list" id="mlc-news">
+                    {% for news in others_news %}
+                    <li class="news-item">
+                        <a href="{% url 'news_detail' news.id %}" class="news-link">
+                            <h3 class="news-item-title">{{ news.title }}</h3>
+                            <div class="news-item-date">{{ news.publish_date|date:"F d, Y" }}</div>
+                            <p class="news-item-excerpt">{{ news.excerpt|truncatewords:10 }}</p>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <div class="no-news">No others news available at the moment.</div>
+                    {% endfor %}
+                </ul>
+            </div> -->
+        </div>
+
+        {% if has_more_news %}
+        <button class="load-more-btn" onclick="loadMoreNews()">Load More News</button>
+        {% endif %}
+    </div>
+    {% endblock %}
+
+{% block js_extra %}
+    <script>
+        // Enhanced functionality for news page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click analytics (you can implement this with your analytics)
+            const newsLinks = document.querySelectorAll('.news-link');
+            newsLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // You can add analytics tracking here
+                    console.log('News clicked:', this.querySelector('.news-item-title').textContent);
+                });
+            });
+
+            // Add smooth scrolling for better UX
+            const newsItems = document.querySelectorAll('.news-item');
+            newsItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Load more news functionality (for pagination)
+        function loadMoreNews() {
+            const loadBtn = document.querySelector('.load-more-btn');
+            const originalText = loadBtn.textContent;
+            
+            // Show loading state
+            loadBtn.innerHTML = originalText + '<span class="loading"></span>';
+            loadBtn.disabled = true;
+            
+            // You can implement AJAX call here to load more news
+            // For now, simulating the loading
+            setTimeout(() => {
+                // Reset button state
+                loadBtn.innerHTML = originalText;
+                loadBtn.disabled = false;
+                
+                // You would typically append new news items here
+                // and hide the button if no more news available
+            }, 1500);
+        }
+
+        // Search functionality (you can expand this)
+        function addSearchFunctionality() {
+            // Create search input
+            const searchContainer = document.createElement('div');
+            searchContainer.style.cssText = 'text-align: center; margin-bottom: 2rem;';
+            
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.placeholder = 'Search news...';
+            searchInput.style.cssText = 'padding: 1rem; border: 2px solid #ddd; border-radius: 8px; width: 300px; font-size: 1rem;';
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const newsItems = document.querySelectorAll('.news-item');
+                
+                newsItems.forEach(item => {
+                    const title = item.querySelector('.news-item-title').textContent.toLowerCase();
+                    const excerpt = item.querySelector('.news-item-excerpt').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || excerpt.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+            
+            searchContainer.appendChild(searchInput);
+            
+            // Insert search before news categories
+            const newsCategories = document.querySelector('.news-categories');
+            newsCategories.parentNode.insertBefore(searchContainer, newsCategories);
+        }
+
+        // Uncomment to add search functionality
+        // addSearchFunctionality();
+
+        // Add reading time estimation
+        // document.querySelectorAll('.news-item-excerpt').forEach(excerpt => {
+        //     const wordCount = excerpt.textContent.split(' ').length;
+        //     const readingTime = Math.ceil(wordCount / 200); // Average reading speed
+            
+        //     const timeSpan = document.createElement('span');
+        //     timeSpan.style.cssText = 'color: #999; font-size: 0.8rem; float: right;';
+        //     timeSpan.textContent = `${readingTime} min read`;
+            
+        //     const dateElement = excerpt.parentElement.querySelector('.news-item-date');
+        //     dateElement.appendChild(timeSpan);
+        // });
+    </script>
+{% endblock %}

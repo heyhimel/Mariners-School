@@ -1,0 +1,1508 @@
+{% extends 'base_template.html' %}
+{% load static %}
+
+    {% block meta_title_css%}
+    <meta name="description" content="">
+    <title>Exam information - Marine Engineers Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --exam-primary: #003159;
+            --exam-secondary: #004a7a;
+            --exam-success: #28a745;
+            --exam-warning: #ffc107;
+            --exam-danger: #dc3545;
+            --exam-info: #17a2b8;
+            --exam-light: #e6f3ff;
+            --exam-gradient: linear-gradient(135deg, #003159 0%, #004a7a 100%);
+            --exam-shadow: 0 15px 35px rgba(0, 49, 89, 0.1);
+            --exam-hover-shadow: 0 20px 40px rgba(0, 49, 89, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Exam Hero Section */
+        .exam-hero-section {
+            background: var(--exam-gradient);
+            color: white;
+            padding: 120px 0 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exam-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="exam-pattern" width="30" height="30" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="10" height="10" fill="rgba(255,255,255,0.05)"/><circle cx="15" cy="15" r="2" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23exam-pattern)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .exam-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .exam-main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #b3d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            .exam-main-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Exam Type Cards */
+        .exam-type-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(0, 49, 89, 0.02) 0%, rgba(0, 74, 122, 0.02) 100%);
+        }
+
+        .exam-type-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--exam-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .exam-type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--exam-hover-shadow);
+            border-color: var(--exam-primary);
+        }
+
+        .exam-type-card.deck {
+            border-top: 5px solid #17a2b8;
+        }
+
+        .exam-type-card.engine {
+            border-top: 5px solid #dc3545;
+        }
+
+        .exam-type-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .exam-type-icon.deck {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+        }
+
+        .exam-type-icon.engine {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+        }
+
+        .exam-type-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--exam-primary);
+            margin-bottom: 15px;
+        }
+
+        .exam-type-desc {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .exam-levels-list {
+            text-align: left;
+            background: rgba(0, 49, 89, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .exam-level-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 49, 89, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .exam-level-item:last-child {
+            border-bottom: none;
+        }
+
+        .exam-level-item i {
+            color: var(--exam-success);
+            margin-right: 10px;
+        }
+
+        /* Certificate Cards */
+        .exam-certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .exam-certificate-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--exam-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exam-certificate-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 49, 89, 0.03) 0%, transparent 70%);
+            transition: all 0.5s ease;
+        }
+
+        .exam-certificate-card:hover::before {
+            top: -30%;
+            right: -30%;
+        }
+
+        .exam-certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--exam-hover-shadow);
+        }
+
+        .exam-cert-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .exam-cert-badge {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--exam-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .exam-cert-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--exam-primary);
+            margin: 0;
+        }
+
+        .exam-cert-subtitle {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .exam-cert-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .exam-requirement-box {
+            background: rgba(0, 49, 89, 0.05);
+            border-left: 4px solid var(--exam-primary);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .exam-requirement-box h6 {
+            color: var(--exam-primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .exam-requirement-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .exam-requirement-box li {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        /* Exam Schedule Section */
+        .exam-schedule-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .exam-schedule-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .exam-schedule-card:hover {
+            border-color: var(--exam-primary);
+            box-shadow: var(--exam-shadow);
+        }
+
+        .exam-schedule-header {
+            background: var(--exam-gradient);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .exam-schedule-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .exam-schedule-date {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .exam-schedule-body {
+            padding: 25px;
+        }
+
+        .exam-schedule-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .exam-info-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .exam-info-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 49, 89, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--exam-primary);
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .exam-info-content h6 {
+            font-weight: 600;
+            color: var(--exam-primary);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .exam-info-content p {
+            margin: 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Application Process */
+        .exam-process-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(0, 49, 89, 0.02) 0%, rgba(0, 74, 122, 0.02) 100%);
+        }
+
+        .exam-process-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .exam-process-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--exam-gradient);
+            transform: translateX(-50%);
+        }
+
+        .exam-process-item {
+            position: relative;
+            margin: 50px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .exam-process-item:nth-child(odd) .exam-process-content {
+            margin-right: 55%;
+            text-align: right;
+        }
+
+        .exam-process-item:nth-child(even) .exam-process-content {
+            margin-left: 55%;
+            text-align: left;
+        }
+
+        .exam-process-marker {
+            position: absolute;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            background: var(--exam-primary);
+            border: 5px solid white;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 0 0 4px rgba(0, 49, 89, 0.2);
+        }
+
+        .exam-process-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--exam-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .exam-process-content:hover {
+            transform: scale(1.02);
+            box-shadow: var(--exam-hover-shadow);
+        }
+
+        .exam-process-step {
+            font-weight: 700;
+            color: var(--exam-primary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .exam-process-desc {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .exam-process-docs {
+            background: rgba(0, 49, 89, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .exam-process-docs ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .exam-process-docs li {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        /* Important Notes */
+        .exam-notes-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .exam-alert-box {
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .exam-alert-box.info {
+            background: rgba(23, 162, 184, 0.1);
+            border-left-color: var(--exam-info);
+        }
+
+        .exam-alert-box.warning {
+            background: rgba(255, 193, 7, 0.1);
+            border-left-color: var(--exam-warning);
+        }
+
+        .exam-alert-box.success {
+            background: rgba(40, 167, 69, 0.1);
+            border-left-color: var(--exam-success);
+        }
+
+        .exam-alert-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .exam-alert-icon.info {
+            color: var(--exam-info);
+        }
+
+        .exam-alert-icon.warning {
+            color: var(--exam-warning);
+        }
+
+        .exam-alert-icon.success {
+            color: var(--exam-success);
+        }
+
+        .exam-alert-content h5 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* FAQ Accordion */
+        .exam-faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: var(--exam-shadow);
+            overflow: hidden;
+        }
+
+        .exam-faq-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .exam-faq-header:hover {
+            background: rgba(0, 49, 89, 0.05);
+        }
+
+        .exam-faq-question {
+            font-weight: 600;
+            color: var(--exam-primary);
+            margin: 0;
+            flex: 1;
+        }
+
+        .exam-faq-toggle {
+            color: var(--exam-primary);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .exam-faq-item.active .exam-faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .exam-faq-body {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .exam-faq-item.active .exam-faq-body {
+            padding: 20px 25px;
+            max-height: 1000px;
+        }
+
+        .exam-faq-answer {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Download Section */
+        .exam-download-section {
+            background: var(--exam-gradient);
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .exam-download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .exam-download-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .exam-download-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .exam-download-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .exam-download-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .exam-download-btn {
+            background: white;
+            color: var(--exam-primary);
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .exam-download-btn:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Title */
+        .exam-section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--exam-primary);
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .exam-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--exam-gradient);
+            border-radius: 2px;
+        }
+
+        .exam-section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .exam-certificate-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exam-process-line {
+                left: 20px;
+            }
+
+            .exam-process-item .exam-process-content {
+                margin-left: 60px !important;
+                margin-right: 0 !important;
+                text-align: left !important;
+            }
+
+            .exam-process-marker {
+                left: 20px;
+            }
+
+            .exam-download-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    {% endblock %}
+
+{% block main_content%}
+    <!-- Hero Section -->
+    <section class="exam-hero-section">
+        <div class="exam-hero-content">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="exam-main-title" data-aos="fade-up">Complete information about the Marine Exam</h1>
+                        <!-- <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">ডেক এবং ইঞ্জিন অফিসার সার্টিফিকেট অফ কম্পিটেন্সি (COC) পরীক্ষার জন্য সম্পূর্ণ গাইড। STCW Convention অনুযায়ী সকল প্রয়োজনীয় তথ্য এক জায়গায়।</p> -->
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            <a href="#download-docs" class="btn btn-light btn-lg m-3">Download Docs</a>
+                            <a href="#exam-schedule" class="btn btn-outline-light btn-lg">How to Apply</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exam Schedule Section -->
+    <section class="exam-schedule-section" id="exam-schedule">
+        <div class="container">
+            <h2 class="exam-section-title" data-aos="fade-up">Exam Schedule</h2>
+            <!-- <p class="exam-section-subtitle" data-aos="fade-up" data-aos-delay="200">২০২৫-২০২৬ সালের পরীক্ষা তারিখ ও আবেদনের শেষ সময়</p> -->
+            
+            <div class="row">
+                <div class="col-lg-12 mx-auto">
+                    <!-- Schedule 1 -->
+                    <div class="exam-schedule-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="exam-schedule-header">
+                            <h4 class="exam-schedule-title">{{exam_basic_info.exam_title}}</h4>
+                            <span class="exam-schedule-date">
+                                <i class="far fa-calendar-alt me-2"></i>{{exam_basic_info.exam_taken_date}}
+                            </span>
+                        </div>
+                        <div class="exam-schedule-body">
+                            <div class="exam-schedule-info">
+                                <div class="exam-info-item">
+                                    <div class="exam-info-icon">
+                                        <i class="fas fa-anchor"></i>
+                                        <!-- <i class="fas fa-cogs"></i> -->
+                                    </div>
+                                    <div class="exam-info-content">
+                                        <h6>Department</h6>
+                                        <p>{{exam_basic_info.department}}</p>
+                                    </div>
+                                </div>
+                                <div class="exam-info-item">
+                                    <div class="exam-info-icon">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div class="exam-info-content">
+                                        <h6>Application Start</h6>
+                                        <p>{{exam_basic_info.exam_application_start_date}}</p>
+                                    </div>
+                                </div>
+                                <div class="exam-info-item">
+                                    <div class="exam-info-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="exam-info-content">
+                                        <h6>Application Close</h6>
+                                        <p>{{exam_basic_info.exam_application_end_date}}</p>
+                                    </div>
+                                </div>
+                                <div class="exam-info-item">
+                                    <div class="exam-info-icon">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                    <div class="exam-info-content">
+                                        <h6>Exam Fee</h6>
+                                        <p>{{exam_basic_info.exam_fee}}</p>
+                                    </div>
+                                </div>
+                                <div class="exam-info-item">
+                                    <div class="exam-info-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="exam-info-content">
+                                        <h6>Exam Center</h6>
+                                        <p>{{exam_basic_info.exam_center}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-3">
+                                {% if exam_basic_info.exam_application_link %}
+                                    <a href="{{ exam_basic_info.exam_application_link.application_form_or_website_link|safe }}"
+                                    target="_blank"
+                                    class="btn btn-primary btn-lg">
+                                        <i class="fas fa-edit me-2"></i>Apply Now
+                                    </a>
+                                {% else %}
+                                    <button class="btn btn-secondary btn-lg" disabled>
+                                        <i class="fas fa-ban me-2"></i>Application Link Not Available
+                                    </button>
+                                {% endif %}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificate Requirements -->
+    <section class="exam-certificate-section py-5">
+        <div class="container">
+            <h2 class="exam-section-title" data-aos="fade-up">COC Requirements and Eligibility Criteria</h2>
+            <p class="exam-section-subtitle" data-aos="fade-up" data-aos-delay="200">Complete qualifications and required documents for this exam</p>
+            
+            <div class="exam-certificate-grid">
+                {% if coc_requirements %}
+                <div class="exam-certificate-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="exam-cert-header">
+                        <div class="exam-cert-badge">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h4 class="exam-cert-title">{{coc_requirements.designation_role}}</h4>
+                            <p class="exam-cert-subtitle">{{coc_requirements.designation_role_short_description}}</p>
+                        </div>
+                    </div>
+                    <div class="exam-cert-content">
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-ship me-2"></i>Sea Experience</h6>
+                            <ul>
+                                {% for line in coc_requirements.sea_experience.splitlines%}
+                                <li>{{line}}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-graduation-cap me-2"></i>Educational Qualifications</h6>
+                            <ul>
+                                {% for line in coc_requirements.educational_qualification.splitlines%}
+                                <li>{{line}}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-heartbeat"></i> Medical Fitness</h6>
+                            <ul>
+                                {% for line in coc_requirements.medical_fitness.splitlines%}
+                                <li>{{line}}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-file-alt me-2"></i>Exam Readiness Tips</h6>
+                            <ul>
+                                {% for line in coc_requirements.exam_readiness_tips.splitlines%}
+                                <li>{{line}}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-file-alt me-2"></i>Others</h6>
+                            <ul>
+                                {{coc_requirements.others_qualifications|safe}}
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {%else%}
+                <h4>All requirements will available soon</h4>
+                {%endif%}
+
+                <!-- Second Engineer -->
+                <!-- <div class="exam-certificate-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="exam-cert-header">
+                        <div class="exam-cert-badge">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div>
+                            <h4 class="exam-cert-title">Second Engineer</h4>
+                            <p class="exam-cert-subtitle">সেকেন্ড ইঞ্জিনিয়ার অফিসার</p>
+                        </div>
+                    </div>
+                    <div class="exam-cert-content">
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-ship me-2"></i>সমুদ্র অভিজ্ঞতা</h6>
+                            <ul>
+                                <li>OICEW সার্টিফিকেট থাকতে হবে</li>
+                                <li>কমপক্ষে ১২ মাস OICEW হিসেবে</li>
+                                <li>মোট ৩৬ মাস ইঞ্জিন ডিপার্টমেন্ট অভিজ্ঞতা</li>
+                            </ul>
+                        </div>
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-graduation-cap me-2"></i>শিক্ষাগত যোগ্যতা</h6>
+                            <ul>
+                                <li>OICEW COC</li>
+                                <li>Advanced Training Courses</li>
+                                <li>Management Level কোর্স সম্পন্ন</li>
+                            </ul>
+                        </div>
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-file-alt me-2"></i>পরীক্ষার বিষয়</h6>
+                            <ul>
+                                <li>Advanced Marine Engineering</li>
+                                <li>Electrical & Electronic Engineering</li>
+                                <li>Management & Leadership</li>
+                                <li>Safety & Environmental Protection</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Chief Engineer -->
+                <!-- <div class="exam-certificate-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="exam-cert-header">
+                        <div class="exam-cert-badge">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div>
+                            <h4 class="exam-cert-title">Chief Engineer</h4>
+                            <p class="exam-cert-subtitle">চিফ ইঞ্জিনিয়ার অফিসার</p>
+                        </div>
+                    </div>
+                    <div class="exam-cert-content">
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-ship me-2"></i>সমুদ্র অভিজ্ঞতা</h6>
+                            <ul>
+                                <li>Second Engineer COC থাকতে হবে</li>
+                                <li>কমপক্ষে ১২-১৮ মাস Second Engineer হিসেবে</li>
+                                <li>মোট ৪৮-৬০ মাস ইঞ্জিন ডিপার্টমেন্ট</li>
+                            </ul>
+                        </div>
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-graduation-cap me-2"></i>শিক্ষাগত যোগ্যতা</h6>
+                            <ul>
+                                <li>Second Engineer COC</li>
+                                <li>Advanced Management Courses</li>
+                                <li>Leadership & Resource Management</li>
+                            </ul>
+                        </div>
+                        <div class="exam-requirement-box">
+                            <h6><i class="fas fa-file-alt me-2"></i>পরীক্ষার বিষয়</h6>
+                            <ul>
+                                <li>Ship Management & Operations</li>
+                                <li>Advanced Engineering Systems</li>
+                                <li>Maritime Law & Regulations</li>
+                                <li>Emergency Response Management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Process Timeline -->
+    <section class="exam-process-section">
+        <div class="container">
+            <h2 class="exam-section-title" data-aos="fade-up">Application Process</h2>
+            <p class="exam-section-subtitle" data-aos="fade-up" data-aos-delay="200">Complete process of applying for the exam step by step</p>
+            
+            <div class="exam-process-timeline">
+                <div class="exam-process-line"></div>
+                
+                {% if application_processes %}
+                    {% for process in application_processes %}
+                        <div class="exam-process-item" data-aos="{% if forloop.counter|divisibleby:2 %}fade-left{% else %}fade-right{% endif %}">
+                            <div class="exam-process-marker">
+                                {{ forloop.counter }}
+                            </div>
+
+                            <div class="exam-process-content">
+                                <h5 class="exam-process-step">
+                                    {{ process.process_title }}
+                                </h5>
+
+                                <p class="exam-process-desc">
+                                    {{ process.small_description_of_process_title }}
+                                </p>
+
+                                {% if process.importatnt_information %}
+                                    <div class="exam-process-docs">
+                                        <strong>What to check:</strong>
+                                        <ul>
+                                            {% for line in process.importatnt_information.splitlines %}
+                                                {% if line %}
+                                                    <li>{{ line }}</li>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center">
+                        Application process information is not available yet. See General Info..
+                    </p>
+                <div class="exam-process-item" data-aos="fade-right"> 
+                    <div class="exam-process-marker">1</div> 
+                    <div class="exam-process-content"> 
+                        <h5 class="exam-process-step">Verify eligibility</h5> 
+                        <p class="exam-process-desc">First, make sure you are eligible for the exam.</p> 
+                        <div class="exam-process-docs"> 
+                            <strong>What to check:</strong> 
+                            <ul> 
+                                <li>Sea experience required</li> 
+                                <li>Educational qualification</li> 
+                                <li>Previous Certificate</li> 
+                                <li>Completed STCW course</li> 
+                            </ul> 
+                        </div> 
+                    </div> 
+                </div>
+
+                <div class="exam-process-item" data-aos="fade-left">
+                    <div class="exam-process-marker">2</div>
+                    <div class="exam-process-content">
+                        <h5 class="exam-process-step">Collection of required documents</h5>
+                        <p class="exam-process-desc">Prepare all necessary documents.</p>
+                        <div class="exam-process-docs">
+                            <strong>Document List:</strong>
+                            <ul>
+                                <li>CDC (Continuous Discharge Certificate)</li>
+                                <li>Educational certificate</li>
+                                <li>Sea-book or service certificate</li>
+                                <li>STCW Certificate (Basic Safety, Advanced FF, etc.)</li>
+                                <li>Medical Fitness Certificate (New)</li>
+                                <li>Passport size photo</li>
+                                <li>National Identity Card</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exam-process-item" data-aos="fade-right">
+                    <div class="exam-process-marker">3</div>
+                    <div class="exam-process-content">
+                        <h5 class="exam-process-step">Online Application</h5>
+                        <p class="exam-process-desc">Apply on the official website of the Mercantile Marine Department</p>
+                        <div class="exam-process-docs">
+                            <strong>Online application steps:</strong>
+                            <ul>
+                                <li>Register (first time)</li>
+                                <li>Login</li>
+                                <li>Select the test type</li>
+                                <li>Fill in personal information</li>
+                                <li>Upload document (scanned copy)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exam-process-item" data-aos="fade-left">
+                    <div class="exam-process-marker">4</div>
+                    <div class="exam-process-content">
+                        <h5 class="exam-process-step">Payment of fees</h5>
+                        <p class="exam-process-desc">Pay fees online or through bank draft.</p>
+                        <div class="exam-process-docs">
+                            <strong>Payment Method:</strong>
+                            <ul>
+                                <li>Online payment (credit/debit card)</li>
+                                <li>Bank draft (in the name of MMD)</li>
+                                <li>Save payment slip</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exam-process-item" data-aos="fade-right">
+                    <div class="exam-process-marker">5</div>
+                    <div class="exam-process-content">
+                        <h5 class="exam-process-step">Verify Document</h5>
+                        <p class="exam-process-desc">Go to the MMD office and get the original documents verified.</p>
+                        <div class="exam-process-docs">
+                            <strong>What to take:</strong>
+                            <ul>
+                                <li>All original documents</li>
+                                <li>Print copy of online application</li>
+                                <li>Payment receipt</li>
+                                <li>Get a receipt when verification is complete.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exam-process-item" data-aos="fade-left">
+                    <div class="exam-process-marker">6</div>
+                    <div class="exam-process-content">
+                        <h5 class="exam-process-step">Admit Card Download</h5>
+                        <p class="exam-process-desc">You will receive the admit card 1-2 weeks before the exam.</p>
+                        <div class="exam-process-docs">
+                            <strong>Important:</strong>
+                            <ul>
+                                <li>Download from online</li>
+                                <li>Verify the information carefully</li>
+                                <li>If there is a mistake, report it immediately.</li>
+                                <li>Save the print copy</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Notes -->
+    
+    <section class="exam-notes-section">
+        <div class="container">
+            <h2 class="exam-section-title" data-aos="fade-up">Important Note</h2>
+            <p class="exam-section-subtitle" data-aos="fade-up" data-aos-delay="200">Must know for the exam</p>
+            {% if note %}
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="exam-alert-box info" data-aos="fade-up" data-aos-delay="100">
+                        <div class="exam-alert-icon info">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="exam-alert-content">
+                            <h5>{{note.note1_title}}</h5>
+                            <p>{{note.note1_description|safe}}</p>
+                        </div>
+                    </div>
+
+                    <div class="exam-alert-box warning" data-aos="fade-up" data-aos-delay="200">
+                        <div class="exam-alert-icon warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="exam-alert-content">
+                            <h5>{{note.note2_title}}</h5>
+                            <p>{{note.note2_description|safe}}</p>
+                        </div>
+                    </div>
+
+                    <div class="exam-alert-box success" data-aos="fade-up" data-aos-delay="300">
+                        <div class="exam-alert-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="exam-alert-content">
+                            {{note.others|safe}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {%else%}
+            <h4>Currently,note is not available </h4>
+            {%endif%}
+        </div>
+    </section>
+    
+
+    <!-- FAQ Section -->
+    {% if faqs %}
+    <section class="exam-faq-section py-5 bg-light">
+        <div class="container">
+            <h2 class="exam-section-title" data-aos="fade-up">Frequently Asked Questions (FAQ)</h2>
+            <p class="exam-section-subtitle" data-aos="fade-up" data-aos-delay="200">Answers to exam related questions</p>
+            
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    {% for faq in faqs%}
+                    <div class="exam-faq-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="exam-faq-header" onclick="toggleFAQ(this)">
+                            <h5 class="exam-faq-question">{{faq.question}}</h5>
+                            <i class="fas fa-chevron-down exam-faq-toggle"></i>
+                        </div>
+                        <div class="exam-faq-body">
+                            <p class="exam-faq-answer">{{faq.answer}}</p>
+                        </div>
+                    </div>
+                    {%endfor%}
+                </div>
+            </div>
+        </div>
+    </section>
+    {%else%}
+    <section class="exam-faq-section py-5 bg-light">
+        <div class="container">
+            <h2 class="exam-section-title" data-aos="fade-up">Frequently Asked Questions (FAQ)</h2>
+            <p class="exam-section-subtitle" data-aos="fade-up" data-aos-delay="200">Answers to exam related questions</p>
+            
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="exam-faq-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="exam-faq-header" onclick="toggleFAQ(this)">
+                            <h5 class="exam-faq-question">What is the medium of examination - English or Bengali?</h5>
+                            <i class="fas fa-chevron-down exam-faq-toggle"></i>
+                        </div>
+                        <div class="exam-faq-body">
+                            <p class="exam-faq-answer">The Marine COC exam is usually conducted in English, as English is the standard language in the international maritime industry. However, there may be an option to answer some questions in Bengali. The viva exam can be conducted in both Bengali and English.</p>
+                        </div>
+                    </div>
+
+                    <div class="exam-faq-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="exam-faq-header" onclick="toggleFAQ(this)">
+                            <h5 class="exam-faq-question">How many times can you sit the exam?</h5>
+                            <i class="fas fa-chevron-down exam-faq-toggle"></i>
+                        </div>
+                        <div class="exam-faq-body">
+                            <p class="exam-faq-answer">You can take the exam a maximum of 3 times in the same subject. If you fail 3 times, you will have to complete the entire course again and apply anew. You will have to pay the prescribed fee for each re-exam.</p>
+                        </div>
+                    </div>
+
+                    <div class="exam-faq-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="exam-faq-header" onclick="toggleFAQ(this)">
+                            <h5 class="exam-faq-question">Can I get tested without a CDC?</h5>
+                            <i class="fas fa-chevron-down exam-faq-toggle"></i>
+                        </div>
+                        <div class="exam-faq-body">
+                            <p class="exam-faq-answer">No, CDC (Continuous Discharge Certificate) is mandatory. Without it, you cannot apply for the exam. CDC contains your sea experience record which is proof of eligibility for the exam. For CDC, you have to apply first to the Mercantile Marine Department.</p>
+                        </div>
+                    </div>
+
+                    <div class="exam-faq-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="exam-faq-header" onclick="toggleFAQ(this)">
+                            <h5 class="exam-faq-question">How long does the viva exam take?</h5>
+                            <i class="fas fa-chevron-down exam-faq-toggle"></i>
+                        </div>
+                        <div class="exam-faq-body">
+                            <p class="exam-faq-answer">The viva (oral) exam is usually conducted 2-3 days after the written exam is completed. Only those who pass all the written exams are called for the viva. The viva exam tests practical knowledge and experience.</p>
+                        </div>
+                    </div>
+
+                    <div class="exam-faq-item" data-aos="fade-up" data-aos-delay="500">
+                        <div class="exam-faq-header" onclick="toggleFAQ(this)">
+                            <h5 class="exam-faq-question">How long does it take to get the exam results?</h5>
+                            <i class="fas fa-chevron-down exam-faq-toggle"></i>
+                        </div>
+                        <div class="exam-faq-body">
+                            <p class="exam-faq-answer">The results are released within 1-2 weeks of the completion of the entire examination (written + viva). The results are published on the official website of MMD and on the notice board. If passed, the date for collecting the certificate is informed.</p>
+                        </div>
+                    </div>
+
+                    <div class="exam-faq-item" data-aos="fade-up" data-aos-delay="600">
+                        <div class="exam-faq-header" onclick="toggleFAQ(this)">
+                            <h5 class="exam-faq-question">Can I take the exam from abroad?</h5>
+                            <i class="fas fa-chevron-down exam-faq-toggle"></i>
+                        </div>
+                        <div class="exam-faq-body">
+                            <p class="exam-faq-answer">The exam for Bangladeshi Mariners is conducted only in Bangladesh (Dhaka/Chittagong). However, you can apply and submit documents online from abroad. It is mandatory to be present in Bangladesh during the exam.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {%endif%}
+
+    <!-- Download Section -->
+    <section class="exam-download-section" id="download-docs">
+        <div class="container">
+            <h2 class="mb-2" data-aos="fade-up">Download the required documents</h2>
+            <p class="mb-4" data-aos="fade-up" data-aos-delay="200">{{pdfs.all_documents_title}}</p>
+            
+            <div class="exam-download-grid">
+                <div class="exam-download-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="exam-download-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h5 class="exam-download-title">Important Note/Guideline</h5>
+                    {% if pdfs.pdf_file_important_note_guideline %}
+                        <a href="{{ pdfs.pdf_file_important_note_guideline.url }}" 
+                        class="exam-download-btn" 
+                        download>
+                            <i class="fas fa-download me-2"></i>Download
+                        </a>
+                    {% else %}
+                        <p style="color: #999; font-size: 14px; margin-top: 10px;">
+                            No file uploaded yet.
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="exam-download-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="exam-download-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h5 class="exam-download-title">Syllabus</h5>
+                    {% if pdfs.pdf_file_syllabus %}
+                        <a href="{{ pdfs.pdf_file_syllabus.url }}" class="exam-download-btn">
+                            <i class="fas fa-download me-2"></i>Download
+                        </a>
+                    {% else %}
+                        <p style="color: #999; font-size: 14px; margin-top: 10px;">
+                            No file uploaded yet.
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="exam-download-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="exam-download-icon">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <h5 class="exam-download-title">Document Checklist</h5>
+                    {% if pdfs.pdf_file_others_document %}
+                        <a href="{{ pdfs.pdf_file_others_document.url }}" class="exam-download-btn">
+                            <i class="fas fa-download me-2"></i>Download
+                        </a>
+                    {% else %}
+                        <p style="color: #999; font-size: 14px; margin-top: 10px;">
+                            No file uploaded yet.
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="exam-download-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="exam-download-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h5 class="exam-download-title">Previous Question Bank</h5>
+                    {% if pdfs.pdf_file_previous_question_bank %}
+                        <a href="{{ pdfs.pdf_file_previous_question_bank.url }}" class="exam-download-btn">
+                            <i class="fas fa-download me-2"></i>Download
+                        </a>
+                    {% else %}
+                        <p style="color: #999; font-size: 14px; margin-top: 10px;">
+                            No file uploaded yet.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endblock %}
+
+{% block js_extra %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-quart',
+            once: true,
+            offset: 100
+        });
+
+        // FAQ Toggle
+        function toggleFAQ(header) {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.exam-faq-item').forEach(faqItem => {
+                faqItem.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Certificate card hover effects
+        document.querySelectorAll('.exam-certificate-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Exam type card click
+        document.querySelectorAll('.exam-type-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // You can add navigation or modal functionality here
+                console.log('Exam type selected:', this.querySelector('.exam-type-title').textContent);
+            });
+        });
+
+        // Schedule card apply button
+        document.querySelectorAll('.exam-schedule-card .btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                showExamNotification('The application form will be available soon. Please check back regularly.', 'info');
+            });
+        });
+
+        // Download button functionality
+        document.querySelectorAll('.exam-download-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // e.preventDefault();
+                const title = this.parentElement.querySelector('.exam-download-title').textContent;
+                showExamNotification(`${title} Download started...`, 'success');
+                // Here you can add actual download functionality
+            });
+        });
+
+        // Notification system
+        function showExamNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            const bgColor = type === 'success' ? 'success' : type === 'error' ? 'danger' : 'info';
+            notification.className = `alert alert-${bgColor} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 400px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Process timeline animation
+        const examProcessObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.exam-process-item').forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = index % 2 === 0 ? 'translateX(-50px)' : 'translateX(50px)';
+            item.style.transition = 'all 0.6s ease';
+            examProcessObserver.observe(item);
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.exam-hero-section');
+            if (hero) {
+                const speed = scrolled * 0.3;
+                hero.style.transform = `translateY(${speed}px)`;
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add loading animation
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+
+            // Show welcome notification
+            setTimeout(() => {
+                showExamNotification('Scroll down to get details information about this exam!', 'info');
+            }, 2000);
+        });
+
+        // Alert box hover effects
+        document.querySelectorAll('.exam-alert-box').forEach(box => {
+            box.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(5px)';
+            });
+            
+            box.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Download cards hover
+        document.querySelectorAll('.exam-download-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.exam-download-icon');
+                icon.style.transform = 'scale(1.2) rotate(5deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.exam-download-icon');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // Exam calculator (optional feature)
+        function calculateExamEligibility(seaServiceMonths, qualificationType) {
+            // Logic to check if candidate is eligible based on sea service
+            const requirements = {
+                'OICEW': 12,
+                'Second Engineer': 36,
+                'Chief Engineer': 60
+            };
+            
+            const requiredMonths = requirements[qualificationType] || 0;
+            return seaServiceMonths >= requiredMonths;
+        }
+
+        // Print functionality
+        function printExamInfo() {
+            window.print();
+        }
+
+        // Bookmark this page
+        function bookmarkPage() {
+            if (window.sidebar && window.sidebar.addPanel) {
+                window.sidebar.addPanel(document.title, window.location.href, '');
+            } else if (window.external && ('AddFavorite' in window.external)) {
+                window.external.AddFavorite(window.location.href, document.title);
+            } else {
+                showExamNotification('অনুগ্রহ করে Ctrl+D চাপুন বুকমার্ক করার জন্য', 'info');
+            }
+        }
+
+        // Add to calendar functionality
+        function addExamToCalendar(examDate, examTitle) {
+            // Create ICS file for calendar
+            const event = {
+                title: examTitle,
+                start: examDate,
+                duration: 7 // days
+            };
+            
+            showExamNotification('ক্যালেন্ডার ফিচার শীঘ্রই যুক্ত করা হবে', 'info');
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + P for print
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                printExamInfo();
+            }
+        });
+    </script>
+{% endblock %}
